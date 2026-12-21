@@ -195,6 +195,29 @@ button.catbtn:hover,button.catbtn[aria-expanded="true"]{border-color:var(--mana)
 .refresh{font-size:16px;width:30px;height:30px}
 .refresh.spin{animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.qe{position:fixed;z-index:34;background:var(--panel);border:1px solid var(--line-2);border-radius:11px;box-shadow:var(--shadow);overflow:auto;font-family:var(--f-ui);display:grid;gap:0}
+.qe-h{display:flex;align-items:center;gap:8px;padding:10px 8px 8px 10px;border-bottom:1px solid var(--line);box-shadow:inset 0 3px 0 var(--tc);border-radius:11px 11px 0 0}
+.qe-h .field{flex:1;font-weight:700;font-size:15px;padding:6px 8px}
+.qe-row{display:flex;gap:8px;align-items:center;padding:10px 10px 0}
+.seg-t{flex:1;grid-template-columns:repeat(4,1fr)}
+.seg-t button{padding:5px 2px;font-size:12.5px}
+.qe-cost{display:flex;align-items:center;gap:6px;width:108px}
+.qe-cost .field{width:100%;padding:6px 8px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.qe-derived{margin:6px 10px 0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.qe-derived .gold-t{color:var(--gold);font-variant-numeric:tabular-nums} .qe-derived .bad{color:var(--danger)}
+.qe-sec{display:grid;gap:5px;padding:10px;border-top:1px solid var(--line);margin-top:10px}
+.qe-sec+.qe-sec{margin-top:0}
+.qe-sec h5{margin:0;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.qe-sec h5 span{letter-spacing:0;text-transform:none;font-weight:600}
+.qe-stat{display:grid;grid-template-columns:1fr 84px auto;gap:6px;align-items:center;font-size:13.5px;font-weight:600}
+.qe-stat .field{padding:5px 8px;text-align:right;font-variant-numeric:tabular-nums}
+.qe-sec select.field{padding:6px 8px}
+.qe-part{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.qe-part .nm{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qe-part .gold{font-size:12.5px}
+.qe-empty{margin:0;font-size:12.5px}
+.qe-sec>.btn{justify-self:start}
+.qe-foot{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 10px 10px;border-top:1px solid var(--line);font-size:11.5px}
 .relbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .seg-sm{grid-template-columns:auto auto;width:auto}
 .seg-sm button{padding:4px 10px;font-size:12.5px}
@@ -347,7 +370,7 @@ pre.code{margin:0;font-family:var(--f-mono);font-size:12px;line-height:1.5;backg
           </div>
         </div>
       </div>
-      <div class="hint" id="hint">Right-click, press A, or drag a ● socket to add a part · drag library items onto cards · drag cards to move them · double-click to open · Ctrl+Z undo, Ctrl+X redo</div>
+      <div class="hint" id="hint">Right-click, press A, or drag a ● socket to add a part · drag library items onto cards · drag cards to move them · double-click a card to edit it · Ctrl+Z undo, Ctrl+X redo</div>
       <div class="zoom">
         <button class="btn primary" id="zAdd" title="Add a part to the selected card (A)">+ Add part</button>
         <button class="btn icon-btn" id="zOut" aria-label="Zoom out">−</button>
@@ -829,6 +852,7 @@ function draw(){
   if(pm && pm.kind!=="open" && (!canEdit() || !item(pm.host))) closePartMenu();
   drawHistoryButtons(); drawReleaseBar(); drawCrumbs(); drawList(items); drawGraph(); drawInspector();
   if(catMenu && $("#catmenu")) placeCatMenu($("#catmenu"));
+  if(qe) drawQuickEdit();
   applyView();
 }
 function drawCrumbs(){
@@ -1089,6 +1113,7 @@ function toPng(im){ const c=document.createElement("canvas"); c.width=ICON; c.he
 // ---------- graph ops ----------
 function openGraph(id, {push=true, fit:doFit=true}={}){
   if(!item(id)) return;
+  closeQuickEdit();
   if(push && S.open && S.open!==id){ S.history.push(S.open); if(S.history.length>20) S.history.shift(); }
   S.open=id; S.selPath="r"; S.selItem=id; S.armDelete=false; inspFor=null;
   try{ localStorage.setItem("fob-forge-open", id); }catch(e){}
@@ -1227,6 +1252,84 @@ function wirePartMenu(el){
   el.addEventListener("click",e=>{ const o=e.target.closest(".pm-row"); if(o) pickPart(o.dataset.pick, !!o.dataset.new); });
 }
 document.addEventListener("pointerdown",e=>{ if(pm && !e.target.closest("#partmenu")) closePartMenu(); },true);
+
+// ---------- quick edit: double-click a card to edit that item right on the graph ----------
+let qe=null;   // {path, id}
+function openQuickEdit(path){
+  const id=itemAtPath(path); if(!id||!canEdit()) return;
+  closePartMenu(); closeCatMenu();
+  qe={path,id}; selectPath(path); drawQuickEdit(true);
+}
+function closeQuickEdit(){ qe=null; $("#quickedit")?.remove(); }
+function drawQuickEdit(focusName){
+  if(!qe) return;
+  const it=item(qe.id);
+  if(!it || !canEdit() || itemAtPath(qe.path)!==qe.id){ closeQuickEdit(); return; }
+  let el=$("#quickedit");
+  if(!el){ el=document.createElement("div"); el.id="quickedit"; el.className="qe"; el.setAttribute("role","dialog"); document.body.appendChild(el); wireQuickEdit(el); }
+  el.setAttribute("aria-label",`Edit ${it.name}`);
+  // while you type, only reposition and refresh the numbers that follow from your typing
+  if(!qe.rebuild && el.contains(document.activeElement) && document.activeElement.matches("input")){ updateQuickDerived(it); placeQuickEdit(el); return; }
+  qe.rebuild=false;
+  const stats=Object.entries(it.stats||{}).filter(([k])=>STAT[k]);
+  const counts=countBy(it.components||[]);
+  const free=STATS.filter(s=>!(k=>k in (it.stats||{}))(s.k));
+  el.innerHTML=`<div class="qe-h tier-${esc(it.tier)}">${tile(it,34,34,12)}<input class="field" id="qe-name" value="${esc(it.name)}" aria-label="Name" spellcheck="false"><button class="x" data-qe="close" aria-label="Close">×</button></div>
+    <div class="qe-row"><div class="seg seg-t" role="group" aria-label="Tier">${TIERS.map(([t,l])=>`<button class="tier-${t} ${it.tier===t?"on":""}" data-qe="tier" data-v="${t}">${l}</button>`).join("")}</div>
+      <label class="qe-cost"><span class="gold"></span><input class="field" id="qe-cost" type="number" min="0" step="5" value="${num(it.cost)}" aria-label="Total cost"></label></div>
+    <p class="qe-derived" id="qe-derived"></p>
+    <div class="qe-sec"><h5>Stats</h5>
+      ${stats.map(([k,v])=>`<div class="qe-stat"><span>${STAT[k].label}${STAT[k].pct?" %":""}</span><input class="field" type="number" step="any" data-qe-stat="${k}" value="${esc(v)}" aria-label="${STAT[k].label}"><button class="x" data-qe="rmstat" data-k="${k}" aria-label="Remove ${STAT[k].label}">×</button></div>`).join("") || `<p class="note qe-empty">No stats yet.</p>`}
+      ${free.length?`<select class="field" id="qe-addstat" aria-label="Add a stat"><option value="">+ Add stat…</option>${free.map(s=>`<option value="${s.k}">${s.label}${s.rare?" (rare)":""}</option>`).join("")}</select>`:""}</div>
+    <div class="qe-sec"><h5>Recipe <span>${(it.components||[]).length} part${(it.components||[]).length===1?"":"s"}</span></h5>
+      ${Object.entries(counts).map(([c,n])=>{ const ci=item(c); if(!ci) return ""; return `<div class="qe-part">${tile(ci,24,24,9)}<span class="nm">${esc(ci.name)}</span><span class="gold">${fmt(num(ci.cost)*n)}</span><span class="qtyc"><button data-qe="less" data-c="${c}" aria-label="One fewer ${esc(ci.name)}">−</button><b>${n}</b><button data-qe="more" data-c="${c}" aria-label="One more ${esc(ci.name)}">+</button></span></div>`; }).join("") || `<p class="note qe-empty">Bought outright, no parts.</p>`}
+      <button class="btn sm" data-qe="addpart">+ Add part…</button></div>
+    <div class="qe-foot">${qe.path!=="r"?`<button class="btn sm ghost" data-qe="open">Open its graph ↗</button>`:""}<span class="muted">Everything else is in the side panel · Esc to close</span></div>`;
+  updateQuickDerived(it); placeQuickEdit(el);
+  if(qe.focusStat){ const f=el.querySelector(`[data-qe-stat="${qe.focusStat}"]`); qe.focusStat=null; if(f){ f.focus(); f.select(); } }
+  if(focusName) setTimeout(()=>{ const f=$("#qe-name"); if(f){ f.focus(); f.select(); } },20);
+}
+function updateQuickDerived(it){
+  const d=$("#qe-derived"); if(!d) return;
+  const cc=compCost(it), comb=num(it.cost)-cc, e=efficiency(it);
+  d.innerHTML=((it.components||[]).length?`Parts <b class="gold-t">${fmt(cc)}</b> · combine <b class="${comb<0?"bad":"gold-t"}">${fmt(comb)}</b>`:`Bought outright`)+(e?` · ${effPill(e)}`:"");
+}
+function placeQuickEdit(el){
+  const card=document.querySelector(`.node[data-path="${qe.path}"]`); const w=Math.min(320, innerWidth-24);
+  el.style.width=w+"px";
+  const r=card?card.getBoundingClientRect():{left:innerWidth/2-w/2,right:innerWidth/2+w/2,top:100};
+  let x=r.right+12; if(x+w>innerWidth-12) x=r.left-12-w; if(x<12) x=Math.min(Math.max(12,r.left), innerWidth-w-12);
+  const h=Math.min(el.scrollHeight, innerHeight-24);
+  let y=Math.min(Math.max(12, r.top), innerHeight-12-h);
+  el.style.left=x+"px"; el.style.top=y+"px"; el.style.maxHeight=(innerHeight-24)+"px";
+}
+function wireQuickEdit(el){
+  el.addEventListener("input",e=>{
+    const t=e.target, it=qe&&item(qe.id); if(!it) return;
+    if(t.id==="qe-name"){ const p={name:t.value}; if(!it.keyEdited) p.key=uniqueKeyFor(it.id,t.value); patch(it.id,p); }
+    else if(t.id==="qe-cost"){ patch(it.id,{cost:num(t.value)}); }
+    else if(t.dataset.qeStat){ patch(it.id,{stats:Object.assign({},it.stats,{[t.dataset.qeStat]:t.value===""?"":num(t.value)})}); }
+  });
+  el.addEventListener("change",e=>{
+    const t=e.target, it=qe&&item(qe.id); if(!it) return;
+    if(t.id==="qe-addstat" && t.value){ const k=t.value; t.blur(); qe.focusStat=k; qe.rebuild=true; patch(it.id,{stats:Object.assign({},it.stats,{[k]:0})},0); inspFor=null; render(); }
+  });
+  el.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b||!qe) return;
+    const it=item(qe.id); if(!it) return; const a=b.dataset.qe;
+    if(a==="close"){ closeQuickEdit(); return; }
+    if(a==="open"){ const id=it.id; closeQuickEdit(); openGraph(id); return; }
+    if(a==="tier") patch(it.id,{tier:b.dataset.v},0);
+    if(a==="rmstat"){ const st=Object.assign({},it.stats); delete st[b.dataset.k]; patch(it.id,{stats:st},0); }
+    if(a==="more") addPart(b.dataset.c, it.id);
+    if(a==="less"){ const c=[...(it.components||[])]; const i=c.lastIndexOf(b.dataset.c); if(i>=0){ c.splice(i,1); patch(it.id,{components:c},0); } }
+    if(a==="addpart"){ const r=b.getBoundingClientRect(); openPartMenu({host:it.id, kind:"in", path:qe.path, x:r.left+r.width/2, y:r.bottom, ctx:false}); return; }
+    qe.rebuild=true; inspFor=null; render();
+  });
+  el.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.stopPropagation(); closeQuickEdit(); } if(e.key==="Enter" && e.target.matches("input")) e.target.blur(); });
+}
+document.addEventListener("pointerdown",e=>{ if(qe && !e.target.closest("#quickedit,#partmenu,#catmenu")) closeQuickEdit(); },true);
+window.addEventListener("resize",()=>{ const el=$("#quickedit"); if(el&&qe) placeQuickEdit(el); });
 function applyView(){ world.style.transform=`translate(${S.view.x}px,${S.view.y}px) scale(${S.view.z})`; stage.style.backgroundPosition=`${S.view.x}px ${S.view.y}px`; stage.style.backgroundSize=`${24*S.view.z}px ${24*S.view.z}px`; }
 function cardAt(cx,cy){ for(const el of document.elementsFromPoint(cx,cy)){ const n=el.closest&&el.closest(".node"); if(n) return n.dataset.path; } return null; }
 
@@ -1330,7 +1433,13 @@ document.addEventListener("keydown", e=>{
   if(e.target.matches("input,textarea,select") || e.ctrlKey || e.metaKey || e.altKey) return;
   if((e.key==="a"||e.key==="A") && lastPointer){ e.preventDefault(); lastCtx=0; openContextAt(lastPointer.x, lastPointer.y, lastPointer.target); }
 });
-stage.addEventListener("dblclick", e=>{ const c=e.target.closest(".node"); if(c && c.dataset.path!=="r"){ const id=itemAtPath(c.dataset.path); if(id) openGraph(id); } });
+stage.addEventListener("dblclick", e=>{
+  // the stage captures the pointer while you click, so find what is really under the cursor
+  const under=document.elementFromPoint(e.clientX,e.clientY);
+  const c=under&&under.closest(".node"); if(!c || under.closest("button,.port")) return;
+  if(canEdit()){ openQuickEdit(c.dataset.path); return; }
+  if(c.dataset.path!=="r"){ const id=itemAtPath(c.dataset.path); if(id) openGraph(id); }
+});
 stage.addEventListener("wheel", e=>{
   e.preventDefault();
   const r=stage.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
