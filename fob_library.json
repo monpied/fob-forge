@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 54,
- "publishedAt": 1795040772684,
+ "version": 55,
+ "publishedAt": 1797887074312,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -12,11 +12,7 @@
    "health": "manual",
    "armor": "manual",
    "magic_resist": "manual",
-   "attack_speed": "manual",
-   "str": "manual",
-   "agi": "manual",
-   "all_stats": "manual",
-   "int": "manual"
+   "attack_speed": "manual"
   },
   "goldManual": {
    "affinity": 20,
@@ -24,11 +20,7 @@
    "health": 1,
    "armor": 80,
    "magic_resist": 40,
-   "attack_speed": 25,
-   "str": 50,
-   "agi": 50,
-   "all_stats": 150,
-   "int": 50
+   "attack_speed": 25
   },
   "bands": {
    "advanced": [
@@ -56,9 +48,7 @@
    "category": "Fighter",
    "cost": 500,
    "iconId": "",
-   "stats": {
-    "str": 10
-   },
+   "stats": {},
    "components": [],
    "passive": {
     "name": "",
@@ -88,9 +78,7 @@
    "category": "Fighter",
    "cost": 1100,
    "iconId": "",
-   "stats": {
-    "str": 20
-   },
+   "stats": {},
    "components": [
     "daa2bdd24db04e24"
    ],
@@ -124,7 +112,6 @@
    "cost": 3000,
    "iconId": "",
    "stats": {
-    "str": 50,
     "damage": 10
    },
    "components": [
@@ -226,9 +213,7 @@
    "category": "Fighter",
    "cost": 1850,
    "iconId": "",
-   "stats": {
-    "int": 35
-   },
+   "stats": {},
    "components": [
     "ced8bccf53e6423e",
     "ced8bccf53e6423e",
@@ -262,9 +247,7 @@
    "category": "Fighter",
    "cost": 500,
    "iconId": "",
-   "stats": {
-    "agi": 10
-   },
+   "stats": {},
    "components": [],
    "passive": {
     "name": "",
@@ -328,9 +311,7 @@
    "category": "",
    "cost": 3050,
    "iconId": "",
-   "stats": {
-    "all_stats": 20
-   },
+   "stats": {},
    "components": [
     "6681658337354095",
     "6681658337354095"
@@ -363,9 +344,7 @@
    "category": "Fighter",
    "cost": 10000,
    "iconId": "",
-   "stats": {
-    "all_stats": 65
-   },
+   "stats": {},
    "components": [
     "7c8096c50daf4e26",
     "7c8096c50daf4e26",
@@ -472,8 +451,7 @@
    "stats": {
     "damage": 20,
     "attack_speed": 25,
-    "move_speed": 10,
-    "agi": 15
+    "move_speed": 10
    },
    "components": [
     "ee9fbc4c9b40401c",
@@ -583,8 +561,7 @@
    "iconId": "",
    "stats": {
     "health": 666,
-    "hp_regen": 5,
-    "str": 10
+    "hp_regen": 5
    },
    "components": [
     "daa2bdd24db04e24",
@@ -622,8 +599,7 @@
     "health": 1200,
     "hp_regen": 15,
     "armor": 30,
-    "magic_resist": 30,
-    "str": 35
+    "magic_resist": 30
    },
    "components": [
     "d4e0e8cc72e64cad",
@@ -658,7 +634,6 @@
    "cost": 2500,
    "iconId": "",
    "stats": {
-    "str": 8,
     "damage": 30,
     "health": 100,
     "armor": 8
@@ -697,8 +672,6 @@
     "damage": 80,
     "attack_speed": 40,
     "move_speed": 20,
-    "str": 10,
-    "agi": 10,
     "health": 200,
     "armor": 10
    },
@@ -736,9 +709,7 @@
    "categories": [],
    "cost": 1525,
    "iconId": "",
-   "stats": {
-    "all_stats": 10
-   },
+   "stats": {},
    "components": [
     "6054edc8bce84d11",
     "6054edc8bce84d11"
@@ -771,9 +742,7 @@
    "category": "Fighter",
    "cost": 750,
    "iconId": "",
-   "stats": {
-    "all_stats": 5
-   },
+   "stats": {},
    "components": [],
    "passive": {
     "name": "",
@@ -929,7 +898,6 @@
    "iconId": "",
    "stats": {
     "spell_lifesteal": 25,
-    "all_stats": 25,
     "mana_regen": 50,
     "affinity": 125
    },
@@ -1000,7 +968,6 @@
    "cost": 5500,
    "iconId": "",
    "stats": {
-    "int": 60,
     "affinity": 100,
     "mana_regen": 10
    },
@@ -1038,7 +1005,6 @@
    "iconId": "",
    "stats": {
     "affinity": 60,
-    "int": 10,
     "mana_regen": 2.5,
     "spell_lifesteal": 15
    },
@@ -1209,9 +1175,7 @@
    "category": "Mage",
    "cost": 500,
    "iconId": "",
-   "stats": {
-    "int": 10
-   },
+   "stats": {},
    "components": [],
    "passive": {
     "name": "",
@@ -1243,7 +1207,6 @@
    "cost": 2600,
    "iconId": "",
    "stats": {
-    "agi": 25,
     "attack_speed": 50
    },
    "components": [
@@ -1283,7 +1246,6 @@
    "cost": 1150,
    "iconId": "",
    "stats": {
-    "agi": 12,
     "attack_speed": 20
    },
    "components": [
@@ -1344,6 +1306,139 @@
   }
  ],
  "releases": [
+  {
+   "version": 55,
+   "publishedAt": 1797887074312,
+   "by": "monpied",
+   "notes": "Attributes are out of the game: Strength, Agility, Intellect and All Attributes removed from every item. The items themselves stay.",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": " Ol'Mace",
+      "lines": [
+       "no longer gives Strength"
+      ]
+     },
+     {
+      "name": "Big Ol'Mace",
+      "lines": [
+       "no longer gives Strength"
+      ]
+     },
+     {
+      "name": "Big Ol'Trusty Mace",
+      "lines": [
+       "no longer gives Strength"
+      ]
+     },
+     {
+      "name": "Brain Amalgam",
+      "lines": [
+       "no longer gives Intellect"
+      ]
+     },
+     {
+      "name": "Brown Socks",
+      "lines": [
+       "no longer gives Agility"
+      ]
+     },
+     {
+      "name": "Charged Gemstone",
+      "lines": [
+       "no longer gives All Attributes"
+      ]
+     },
+     {
+      "name": "Cloak of Time",
+      "lines": [
+       "no longer gives All Attributes"
+      ]
+     },
+     {
+      "name": "Despair",
+      "lines": [
+       "no longer gives Agility"
+      ]
+     },
+     {
+      "name": "Heart of a Hero",
+      "lines": [
+       "no longer gives Strength"
+      ]
+     },
+     {
+      "name": "Heart of a Legend",
+      "lines": [
+       "no longer gives Strength"
+      ]
+     },
+     {
+      "name": "Hope",
+      "lines": [
+       "no longer gives Strength"
+      ]
+     },
+     {
+      "name": "Hope&despair",
+      "lines": [
+       "no longer gives Strength",
+       "no longer gives Agility"
+      ]
+     },
+     {
+      "name": "Mana Gemstone",
+      "lines": [
+       "no longer gives All Attributes"
+      ]
+     },
+     {
+      "name": "Mana Pearl",
+      "lines": [
+       "no longer gives All Attributes"
+      ]
+     },
+     {
+      "name": "NightSword",
+      "lines": [
+       "no longer gives All Attributes"
+      ]
+     },
+     {
+      "name": "Omniscient Brain ",
+      "lines": [
+       "no longer gives Intellect"
+      ]
+     },
+     {
+      "name": "Orb of Darkness",
+      "lines": [
+       "no longer gives Intellect"
+      ]
+     },
+     {
+      "name": "Smart Crow",
+      "lines": [
+       "no longer gives Intellect"
+      ]
+     },
+     {
+      "name": "Spear of the Folk Hero",
+      "lines": [
+       "no longer gives Agility"
+      ]
+     },
+     {
+      "name": "Villager's Hoe",
+      "lines": [
+       "no longer gives Agility"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 54,
    "publishedAt": 1795040772684,

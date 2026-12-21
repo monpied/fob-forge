@@ -380,17 +380,14 @@ const STATS = [
   {k:"magic_resist",label:"Magic Resistance",pct:true,kv:"bonus_magic_resist",prop:"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS",fn:"GetModifierMagicalResistanceBonus"},
   {k:"attack_speed",label:"Attack Speed",kv:"bonus_attack_speed",prop:"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT",fn:"GetModifierAttackSpeedBonus_Constant"},
   {k:"move_speed",label:"Move Speed",kv:"bonus_move_speed",prop:"MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT",fn:"GetModifierMoveSpeedBonus_Constant"},
-  {k:"hp_regen",label:"Health Regen",kv:"bonus_hp_regen",prop:"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT",fn:"GetModifierConstantHealthRegen"},
-  {k:"mana_regen",label:"Mana Regen",kv:"bonus_mana_regen",prop:"MODIFIER_PROPERTY_MANA_REGEN_CONSTANT",fn:"GetModifierConstantManaRegen"},
+  {k:"hp_regen",label:"Life Regeneration",kv:"bonus_hp_regen",prop:"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT",fn:"GetModifierConstantHealthRegen"},
+  {k:"mana_regen",label:"Mana Regeneration",kv:"bonus_mana_regen",prop:"MODIFIER_PROPERTY_MANA_REGEN_CONSTANT",fn:"GetModifierConstantManaRegen"},
   {k:"cdr",label:"Cooldown Reduction",pct:true,kv:"bonus_cooldown_reduction",prop:"MODIFIER_PROPERTY_COOLDOWN_PERCENTAGE",fn:"GetModifierPercentageCooldown"},
-  {k:"str",label:"Strength",kv:"bonus_strength",prop:"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS",fn:"GetModifierBonusStats_Strength"},
-  {k:"agi",label:"Agility",kv:"bonus_agility",prop:"MODIFIER_PROPERTY_STATS_AGILITY_BONUS",fn:"GetModifierBonusStats_Agility"},
-  {k:"int",label:"Intellect",kv:"bonus_intellect",prop:"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS",fn:"GetModifierBonusStats_Intellect"},
-  {k:"all_stats",label:"All Attributes",kv:"bonus_all_stats",attrs:true},
   {k:"crit_chance",label:"Critical Strike Chance",pct:true,kv:"crit_chance",crit:true},
   {k:"crit_mult",label:"Critical Strike Multiplier",pct:true,kv:"crit_multiplier",crit:true},
   {k:"lifesteal",label:"Lifesteal",pct:true,kv:"lifesteal",lifesteal:true},
   {k:"spell_lifesteal",label:"Spell Lifesteal",pct:true,kv:"spell_lifesteal",lifesteal:true},
+  {k:"growth",label:"Growth",kv:"bonus_growth",fn:"GetModifierFobGrowth",noPrice:true,rare:true},
 ];
 const STAT = Object.fromEntries(STATS.map(s=>[s.k,s]));
 const TIERS = [["component","T1"],["advanced","T2"],["legendary","T3"],["mythic","T4"]];
@@ -716,16 +713,12 @@ function goldValue(k){
   if(r==="manual") return m>0 ? {v:num(m), src:"manual"} : null;
   const ref = r && r!=="auto" ? item(r) : autoRef(k);
   if(ref && num((ref.stats||{})[k])>0 && num(ref.cost)>0) return {v:num(ref.cost)/num(ref.stats[k]), src:"ref", ref};
-  if(k==="all_stats" && (!r || r==="auto")){
-    const parts=["str","agi","int"].map(goldValue);
-    if(parts.every(Boolean)) return {v:parts.reduce((a,p)=>a+p.v,0), src:"sum"};
-  }
   return null;
 }
 function band(t){ const b=(S.config.bands||{})[t]||DEFAULT_BANDS[t]; return [num(b[0]),num(b[1])]; }
 function efficiency(it){
   const rows=[]; let worth=0; const unpriced=[];
-  for(const [k,v] of Object.entries(it.stats||{})){ if(!STAT[k]||!num(v)) continue;
+  for(const [k,v] of Object.entries(it.stats||{})){ if(!STAT[k]||!num(v)||STAT[k].noPrice) continue;
     const g=goldValue(k); if(!g){ unpriced.push(STAT[k].label); continue; }
     const w=num(v)*g.v; worth+=w; rows.push({k,v:num(v),per:g.v,w}); }
   if(!rows.length || !num(it.cost)) return null;
@@ -980,7 +973,7 @@ function drawInspector(){
   <div class="sec">
     <h4>Stats</h4>
     ${statKeys.map(k=>`<div class="statrow"><span class="nm">${STAT[k].label}${STAT[k].pct?" %":""}</span><input class="field" type="number" step="any" data-stat="${k}" value="${esc(it.stats[k])}" ${ro}><button class="x" data-rmstat="${k}" aria-label="Remove ${STAT[k].label}" ${ro}>×</button></div>`).join("")}
-    ${canEdit()?`<select class="field" id="f-addstat"><option value="">+ Add stat…</option>${STATS.filter(s=>!statKeys.includes(s.k)).map(s=>`<option value="${s.k}">${s.label}${s.custom?" (fob custom stat)":""}</option>`).join("")}</select>`:""}
+    ${canEdit()?`<select class="field" id="f-addstat"><option value="">+ Add stat…</option>${STATS.filter(s=>!statKeys.includes(s.k)).map(s=>`<option value="${s.k}">${s.label}${s.custom?" (fob custom stat)":s.rare?" (rare, not priced)":""}</option>`).join("")}</select>`:""}
   </div>
   <div class="sec">
     <h4>Passive</h4>
@@ -1026,7 +1019,7 @@ function updateDerived(it){
   ef.innerHTML = `<h4>Gold efficiency ${effPill(e)}</h4>` + (e ? `
     <table class="efft"><tbody>${e.rows.map(r=>`<tr><td>${esc(STAT[r.k].label)}</td><td>${r.v}${STAT[r.k].pct?"%":""} × ${r.per.toFixed(2)}</td><td class="gold">${fmt(r.w)}</td></tr>`).join("")}
     <tr class="tot"><td>Stat value</td><td>for ${fmt(num(it.cost))} cost</td><td class="gold">${fmt(e.worth)}</td></tr></tbody></table>
-    <p class="note" style="margin:0">${verdict}${e.unpriced.length?` Not counted: ${esc(e.unpriced.join(", "))} (no gold value set).`:""}</p>`
+    <p class="note" style="margin:0">${verdict}${e.unpriced.length?` Not counted: ${esc(e.unpriced.join(", "))} (no gold value set).`:""}${num((it.stats||{}).growth)?` Growth (+${esc(it.stats.growth)}) is never priced.`:""}</p>`
     : `<p class="note" style="margin:0">${Object.keys(it.stats||{}).length?"None of this item's stats have a gold value yet.":"Add stats to see how much they're worth."} <button class="btn sm" data-act="gold">Set gold values</button></p>`);
 }
 
@@ -1940,9 +1933,8 @@ function buildLua(it){
   L.push(`function ${mod}:IsHidden() return true end`,`function ${mod}:IsPurgable() return false end`,`function ${mod}:RemoveOnDeath() return false end`,`function ${mod}:GetAttributes() return MODIFIER_ATTRIBUTE_MULTIPLE end`,"");
   L.push(`local function sv(m, name)`,`\tlocal ab = m:GetAbility()`,`\treturn ab and ab:GetSpecialValueFor(name) or 0`,`end`,"");
   // All Attributes adds to Strength, Agility and Intellect, so those three getters sum both values
-  const hasAll=stats.some(([k])=>k==="all_stats"), hasSls=stats.some(([k])=>k==="spell_lifesteal"), hasAls=stats.some(([k])=>k==="lifesteal"), hasLs=hasSls||hasAls;
-  const ATTR=["str","agi","int"];
-  const props=[...new Set([...stats.map(([k])=>STAT[k]).filter(s=>s.prop), ...(hasAll?ATTR.map(k=>STAT[k]):[])])];
+  const hasSls=stats.some(([k])=>k==="spell_lifesteal"), hasAls=stats.some(([k])=>k==="lifesteal"), hasLs=hasSls||hasAls;
+  const props=stats.map(([k])=>STAT[k]).filter(s=>s.prop);
   L.push(`function ${mod}:DeclareFunctions()`,`\treturn {`);
   props.forEach(s=>L.push(`\t\t${s.prop},`));
   if(hasLs) L.push(`\t\tMODIFIER_EVENT_ON_TAKEDAMAGE,`);
@@ -1951,12 +1943,10 @@ function buildLua(it){
   if(it.passive&&it.passive.name) L.push(`\t\t-- add events for ${it.passive.name} here, e.g. MODIFIER_EVENT_ON_ATTACK_LANDED`);
   L.push(`\t}`,"end","");
   stats.forEach(([k])=>{ const s=STAT[k];
-    if(s.attrs || s.lifesteal || s.crit) return;
-    if(hasAll && ATTR.includes(k)) return;
+    if(s.lifesteal || s.crit) return;
+    if(s.k==="growth"){ L.push(`-- Growth: fob's growth system adds this to the hero's Growth (see libraries/fob_growth.lua)`); }
     if(s.custom) L.push(`-- Affinity is a fob stat, not an engine property: read it from your damage code`,`-- by summing GetModifierAffinity() over the hero's item modifiers.`);
     L.push(`function ${mod}:${s.fn}() return sv(self, "${s.kv}") end`); });
-  if(hasAll) ATTR.forEach(k=>{ const s=STAT[k]; const own=stats.some(([x])=>x===k);
-    L.push(`function ${mod}:${s.fn}() return sv(self, "bonus_all_stats")${own?` + sv(self, "${s.kv}")`:""} end`); });
   if(hasLs){
     L.push("",`-- ${[hasAls&&"Lifesteal (attacks)",hasSls&&"Spell Lifesteal (abilities)"].filter(Boolean).join(" and ")}: heal for a % of the damage dealt`,
       `function ${mod}:OnTakeDamage(params)`,
@@ -2119,12 +2109,12 @@ function drawGold(){
   if(!dlg) return;
   const ro=!canEdit()?"disabled":"";
   const ref=S.config.goldRef||{}, man=S.config.goldManual||{};
-  const rows=STATS.map(st=>{
+  const rows=STATS.filter(st=>!st.noPrice).map(st=>{
     const cands=allItems().filter(i=>num((i.stats||{})[st.k])>0&&num(i.cost)>0).sort((a,b)=>num(a.cost)-num(b.cost));
     const cur=ref[st.k]||"auto"; const g=goldValue(st.k); const au=autoRef(st.k);
     return `<tr><td><b>${st.label}</b>${st.pct?" %":""}</td>
       <td><select class="field" data-gref="${st.k}" ${ro}>
-        <option value="auto" ${cur==="auto"?"selected":""}>Auto${au?` · ${esc(au.name)}`:st.k==="all_stats"?" · Strength + Agility + Intellect":" · no pure T1 item"}</option>
+        <option value="auto" ${cur==="auto"?"selected":""}>Auto${au?` · ${esc(au.name)}`:" · no pure T1 item"}</option>
         ${cands.map(i=>`<option value="${i.id}" ${cur===i.id?"selected":""}>${esc(i.name)} (${TIER_LABEL[i.tier]}, ${fmt(num(i.cost))}g / ${num(i.stats[st.k])})</option>`).join("")}
         <option value="manual" ${cur==="manual"?"selected":""}>Type a value</option></select></td>
       <td>${cur==="manual"?`<input class="field" type="number" min="0" step="any" data-gman="${st.k}" value="${esc(man[st.k]??"")}" placeholder="gold" ${ro}>`:`<span class="gold">${g?g.v.toFixed(2):"—"}</span>`}</td></tr>`;
