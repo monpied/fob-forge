@@ -104,6 +104,12 @@ button{cursor:pointer}
 .edges path.temp{fill:none;stroke:var(--mana);stroke-width:2;stroke-dasharray:6 5}
 .edges .qty rect{fill:var(--mana)} .edges .qty text{font-family:var(--f-ui);font-weight:700;font-size:12px;fill:var(--bg);text-anchor:middle;dominant-baseline:central}
 .node{position:absolute;left:0;top:0;width:184px;background:var(--panel);border:1px solid var(--line-2);border-radius:9px;box-shadow:var(--shadow);cursor:grab;user-select:none;-webkit-user-select:none}
+.stage,.stage *{-webkit-user-select:none;user-select:none}
+.app:not(.ro) .node [data-edit]{cursor:text;border-radius:3px}
+.app:not(.ro) .node [data-edit]:hover{outline:1px dashed color-mix(in srgb,var(--mana) 70%,transparent);outline-offset:1px}
+.inline-edit{position:fixed;z-index:40;margin:0;padding:2px 6px;border:2px solid var(--mana);border-radius:6px;background:var(--panel);color:var(--fg);font-family:var(--f-ui);font-weight:600;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.35);outline:none}
+textarea.inline-edit{font-weight:400;font-family:var(--f-body);resize:none}
+.inline-edit.gold-in{color:var(--gold);font-variant-numeric:tabular-nums}
 .node::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;border-radius:9px 9px 0 0;background:var(--tc)}
 .node.sel{border-color:var(--mana);box-shadow:0 0 0 2px var(--mana-soft),var(--shadow)}
 .node.dim{opacity:.38}
@@ -233,7 +239,7 @@ ul.chg li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .rel-v{font-family:var(--f-display);font-size:20px}
 .rel-notes{margin:0;line-height:1.5;max-width:65ch}
 ol.steps{margin:0;padding-left:20px;display:grid;gap:6px;line-height:1.5;max-width:64ch}
-.sel{font-family:var(--f-mono);font-size:12.5px;user-select:all;background:var(--panel-2);padding:0 4px;border-radius:4px}
+.copytext{font-family:var(--f-mono);font-size:12.5px;user-select:all;background:var(--panel-2);padding:0 4px;border-radius:4px}
 .linkbtn{background:none;border:0;padding:0;color:var(--mana);text-decoration:underline;text-underline-offset:3px;font:inherit}
 .gh-msg{margin:0;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--gold) 14%,var(--panel));border:1px solid var(--line);font-family:var(--f-ui)}
 .conf{display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:9px}
@@ -370,7 +376,7 @@ pre.code{margin:0;font-family:var(--f-mono);font-size:12px;line-height:1.5;backg
           </div>
         </div>
       </div>
-      <div class="hint" id="hint">Right-click, press A, or drag a ● socket to add a part · drag library items onto cards · drag cards to move them · double-click a card to edit it · Ctrl+Z undo, Ctrl+X redo</div>
+      <div class="hint" id="hint">Right-click, press A, or drag a ● socket to add a part · drag library items onto cards · drag cards to move them · double-click a name, price, tier, stat or passive to edit it · Ctrl+Z undo, Ctrl+X redo</div>
       <div class="zoom">
         <button class="btn primary" id="zAdd" title="Add a part to the selected card (A)">+ Add part</button>
         <button class="btn icon-btn" id="zOut" aria-label="Zoom out">−</button>
@@ -884,15 +890,15 @@ function drawGraph(){
     const stats=Object.entries(it.stats||{}).filter(([k,v])=>STAT[k]&&num(v));
     const comb=(it.components||[]).length ? num(it.cost)-compCost(it) : null;
     const fx=[];
-    if(it.passive && it.passive.name) fx.push(`<div class="n-pas"><div class="n-pas-h"><em>Passive</em>${esc(it.passive.name)}</div>${it.passive.desc?`<p title="${esc(it.passive.desc)}">${fillValues(it,it.passive.desc)}</p>`:""}</div>`);
+    if(it.passive && it.passive.name) fx.push(`<div class="n-pas"><div class="n-pas-h"><em>Passive</em><span data-edit="pname">${esc(it.passive.name)}</span></div>${it.passive.desc?`<p data-edit="pdesc" title="${esc(it.passive.desc)}">${fillValues(it,it.passive.desc)}</p>`:""}</div>`);
     if(it.active && it.active.on) fx.push(`<span><em>Active</em>${esc(it.active.name||"Unnamed")}</span>`);
     const foot = n.path!=="r" && n.partCount
       ? `<div class="n-foot"><button data-toggle="${n.path}">${n.collapsed?`▸ Show ${n.partCount} part${n.partCount===1?"":"s"}`:"▾ Hide parts"}</button><button data-open="${n.item}" title="Open ${esc(it.name)}'s own build graph">Open ↗</button></div>`
       : n.path!=="r" ? `<div class="n-foot"><button data-open="${n.item}" title="Open ${esc(it.name)}'s own build graph">Open ↗</button></div>` : "";
     const html=`<span class="port in" data-port="in" title="Drag to add a part to ${esc(it.name)}"></span><span class="port out" data-port="out" title="Drag to use ${esc(it.name)} in another item"></span>
-      <div class="n-head">${tile(it,44,32,15)}<div style="min-width:0"><div class="n-name">${esc(it.name)}</div>
-      <div class="n-sub"><span class="tier-tag">${TIER_LABEL[it.tier]||""}</span><span class="gold">${fmt(num(it.cost))}</span>${effPill(efficiency(it))}</div>${comb!==null?`<div class="n-sub"><small>combine ${fmt(comb)}</small></div>`:""}</div></div>
-      ${stats.length?`<ul>${stats.map(([k,v])=>{const s=STAT[k];return `<li><b>+${esc(v)}${s.pct?"%":""}</b> ${s.label}</li>`}).join("")}</ul>`:""}
+      <div class="n-head">${tile(it,44,32,15)}<div style="min-width:0"><div class="n-name" data-edit="name">${esc(it.name)}</div>
+      <div class="n-sub"><span class="tier-tag" data-edit="tier">${TIER_LABEL[it.tier]||""}</span><span class="gold" data-edit="cost">${fmt(num(it.cost))}</span>${effPill(efficiency(it))}</div>${comb!==null?`<div class="n-sub"><small>combine ${fmt(comb)}</small></div>`:""}</div></div>
+      ${stats.length?`<ul>${stats.map(([k,v])=>{const s=STAT[k];return `<li><b data-edit="stat" data-k="${k}">+${esc(v)}${s.pct?"%":""}</b> ${s.label}</li>`}).join("")}</ul>`:""}
       ${fx.length?`<div class="n-fx">${fx.join("")}</div>`:""}${foot}`;
     if(nodeCache[n.path]!==html){ el.innerHTML=html; nodeCache[n.path]=html; }
     el.className=`node tier-${it.tier}${n.path==="r"?" root":""}${S.selPath===n.path?" sel":""}${rel&&!rel.has(n.path)?" dim":""}`;
@@ -1394,7 +1400,12 @@ stage.addEventListener("pointerup", e=>{
   const op=d.target.closest&&d.target.closest("[data-open]");
   if(tog){ setCollapsed(tog.dataset.toggle,!isCollapsed(tog.dataset.toggle)); render(); return; }
   if(op){ openGraph(op.dataset.open); return; }
-  if(d.path) selectPath(d.path); else if(S.open) selectPath("r");
+  if(d.path){
+    const now=Date.now();
+    if(lastTap && lastTap.path===d.path && now-lastTap.t<400 && Math.abs(e.clientX-lastTap.x)+Math.abs(e.clientY-lastTap.y)<8){ lastTap=null; cardDouble(d.path, e); return; }
+    lastTap={path:d.path, t:now, x:e.clientX, y:e.clientY};
+    selectPath(d.path);
+  } else if(S.open) selectPath("r");
 });
 stage.addEventListener("pointercancel", ()=>{ drag=null; liveNudge=null; portDrag=null; document.querySelectorAll(".port.live,.node.drop-target").forEach(n=>n.classList.remove("live","drop-target")); stage.classList.remove("panning"); render(); });
 // Right-click on the graph opens the Forge menu. Firefox (and some privacy settings) can refuse to let a page
@@ -1433,12 +1444,71 @@ document.addEventListener("keydown", e=>{
   if(e.target.matches("input,textarea,select") || e.ctrlKey || e.metaKey || e.altKey) return;
   if((e.key==="a"||e.key==="A") && lastPointer){ e.preventDefault(); lastCtx=0; openContextAt(lastPointer.x, lastPointer.y, lastPointer.target); }
 });
+let lastTap=null, lastDouble=0, inl=null;
+// ---------- edit in place: the double-clicked part of a card becomes an input ----------
+function startInline(field, path){
+  endInline(true);
+  const id=itemAtPath(path), it=item(id); if(!it) return;
+  const kind=field.dataset.edit, k=field.dataset.k;
+  const r=field.getBoundingClientRect(), z=S.view.z;
+  let el;
+  if(kind==="tier"){
+    el=document.createElement("select");
+    el.innerHTML=TIERS.map(([t,l])=>`<option value="${t}" ${it.tier===t?"selected":""}>${l}</option>`).join("");
+  } else if(kind==="pdesc"){
+    el=document.createElement("textarea"); el.value=(it.passive||{}).desc||"";
+  } else {
+    el=document.createElement("input");
+    if(kind==="cost"||kind==="stat"){ el.type="number"; el.step=kind==="cost"?"5":"any"; }
+    el.value = kind==="name"?it.name : kind==="cost"?num(it.cost) : kind==="stat"?((it.stats||{})[k]??"") : kind==="pname"?((it.passive||{}).name||"") : "";
+    el.spellcheck=false;
+  }
+  el.className="inline-edit"+(kind==="cost"?" gold-in":"");
+  const w = kind==="pdesc" ? Math.max(r.width, 170*z) : kind==="name"||kind==="pname" ? Math.max(r.width+24, 150*z) : Math.max(r.width+28, 64*z);
+  el.style.cssText=`left:${r.left-4}px;top:${r.top-3}px;width:${w}px;${kind==="pdesc"?`height:${Math.max(r.height+10, 70*z)}px;`:""}font-size:${Math.max(12,(kind==="name"?15:13)*z)}px`;
+  el.setAttribute("aria-label",{name:"Name",cost:"Total cost",tier:"Tier",stat:STAT[k]?STAT[k].label:"Stat",pname:"Passive name",pdesc:"Passive description"}[kind]);
+  document.body.appendChild(el);
+  inl={el, kind, k, id};
+  el.focus(); if(el.select) el.select();
+  el.addEventListener("keydown",ev=>{
+    if(ev.key==="Escape"){ ev.preventDefault(); ev.stopPropagation(); endInline(false); }
+    else if(ev.key==="Enter" && !(kind==="pdesc" && ev.shiftKey)){ ev.preventDefault(); endInline(true); }
+  });
+  el.addEventListener("blur",()=>endInline(true));
+  if(kind==="tier") el.addEventListener("change",()=>endInline(true));
+}
+function endInline(save){
+  if(!inl) return; const {el, kind, k, id}=inl; inl=null;
+  const it=item(id);
+  if(save && it){
+    const v=el.value;
+    if(kind==="name"){ const n=v.trim(); if(n && n!==it.name){ const p={name:n}; if(!it.keyEdited) p.key=uniqueKeyFor(id,n); patch(id,p,0); } }
+    else if(kind==="cost"){ if(v!=="" && num(v)!==num(it.cost)) patch(id,{cost:num(v)},0); }
+    else if(kind==="tier"){ if(v!==it.tier) patch(id,{tier:v},0); }
+    else if(kind==="stat"){ if(v===""){ const st=Object.assign({},it.stats); delete st[k]; patch(id,{stats:st},0); } else if(num(v)!==num((it.stats||{})[k])) patch(id,{stats:Object.assign({},it.stats,{[k]:num(v)})},0); }
+    else if(kind==="pname"||kind==="pdesc"){ const pa=Object.assign({name:"",desc:""},it.passive); const key=kind==="pname"?"name":"desc"; if(v!==pa[key]){ pa[key]=kind==="pname"?v.trim():v; patch(id,{passive:pa},0); } }
+    inspFor=null;
+  }
+  el.remove(); render();
+}
+stage.addEventListener("wheel",()=>endInline(true),{passive:true});
+function cardDouble(path, e){
+  if(Date.now()-lastDouble<500) return;   // the browser's own dblclick may follow ours
+  lastDouble=Date.now();
+  try{ window.getSelection().removeAllRanges(); }catch(err){}
+  if(canEdit()){
+    const under=document.elementFromPoint(e.clientX,e.clientY);
+    const field=under&&under.closest("[data-edit]");
+    if(field && field.closest(".node")) startInline(field, path);
+    return;
+  }
+  if(path!=="r"){ const id=itemAtPath(path); if(id) openGraph(id); }
+}
 stage.addEventListener("dblclick", e=>{
   // the stage captures the pointer while you click, so find what is really under the cursor
   const under=document.elementFromPoint(e.clientX,e.clientY);
   const c=under&&under.closest(".node"); if(!c || under.closest("button,.port")) return;
-  if(canEdit()){ openQuickEdit(c.dataset.path); return; }
-  if(c.dataset.path!=="r"){ const id=itemAtPath(c.dataset.path); if(id) openGraph(id); }
+  e.preventDefault(); cardDouble(c.dataset.path, e);
 });
 stage.addEventListener("wheel", e=>{
   e.preventDefault();
