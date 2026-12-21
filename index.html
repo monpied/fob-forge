@@ -376,7 +376,7 @@ pre.code{margin:0;font-family:var(--f-mono);font-size:12px;line-height:1.5;backg
           </div>
         </div>
       </div>
-      <div class="hint" id="hint">Right-click, press A, or drag a ● socket to add a part · drag library items onto cards · drag cards to move them · double-click a name, price, tier, stat or passive to edit it · Ctrl+Z undo, Ctrl+X redo</div>
+      <div class="hint" id="hint">Right-click, press A, or drag a ● socket to add a part · drag library items onto cards · drag cards to move them · click a name, price, tier, stat or passive to edit it · Ctrl+Z undo, Ctrl+X redo</div>
       <div class="zoom">
         <button class="btn primary" id="zAdd" title="Add a part to the selected card (A)">+ Add part</button>
         <button class="btn icon-btn" id="zOut" aria-label="Zoom out">−</button>
@@ -1401,6 +1401,12 @@ stage.addEventListener("pointerup", e=>{
   if(tog){ setCollapsed(tog.dataset.toggle,!isCollapsed(tog.dataset.toggle)); render(); return; }
   if(op){ openGraph(op.dataset.open); return; }
   if(d.path){
+    // one click on a name, price, tier, stat or passive edits it right there
+    if(canEdit()){
+      const under=document.elementFromPoint(e.clientX,e.clientY);
+      const field=under&&under.closest(".node [data-edit]");
+      if(field){ lastTap=null; if(S.selPath!==d.path) selectPath(d.path); startInline(field, d.path); return; }
+    }
     const now=Date.now();
     if(lastTap && lastTap.path===d.path && now-lastTap.t<400 && Math.abs(e.clientX-lastTap.x)+Math.abs(e.clientY-lastTap.y)<8){ lastTap=null; cardDouble(d.path, e); return; }
     lastTap={path:d.path, t:now, x:e.clientX, y:e.clientY};
