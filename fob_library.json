@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 55,
- "publishedAt": 1797887074312,
+ "version": 56,
+ "publishedAt": 1797893663911,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -12,7 +12,11 @@
    "health": "manual",
    "armor": "manual",
    "magic_resist": "manual",
-   "attack_speed": "manual"
+   "attack_speed": "manual",
+   "move_speed": "8ee0f6d6ff074b96",
+   "cdr": "ced8bccf53e6423e",
+   "mana": "manual",
+   "mana_regen": "manual"
   },
   "goldManual": {
    "affinity": 20,
@@ -20,7 +24,9 @@
    "health": 1,
    "armor": 80,
    "magic_resist": 40,
-   "attack_speed": 25
+   "attack_speed": 25,
+   "mana": 1,
+   "mana_regen": 55
   },
   "bands": {
    "advanced": [
@@ -39,36 +45,6 @@
   "nodesV": 2
  },
  "items": [
-  {
-   "id": "daa2bdd24db04e24",
-   "name": " Ol'Mace",
-   "key": "olmace",
-   "keyEdited": false,
-   "tier": "component",
-   "category": "Fighter",
-   "cost": 500,
-   "iconId": "",
-   "stats": {},
-   "components": [],
-   "passive": {
-    "name": "",
-    "desc": ""
-   },
-   "active": {
-    "on": false,
-    "name": "",
-    "desc": "",
-    "behavior": "no_target",
-    "cooldown": 20,
-    "mana": 0,
-    "range": 0
-   },
-   "values": [],
-   "lore": "Never underestimate an old weapon that outlived so many victims.",
-   "createdAt": 1793502045657,
-   "updatedAt": 1793502045657,
-   "dotaId": 8028
-  },
   {
    "id": "def981e4c2704334",
    "name": "Big Ol'Mace",
@@ -245,9 +221,11 @@
    "keyEdited": false,
    "tier": "component",
    "category": "Fighter",
-   "cost": 500,
+   "cost": 360,
    "iconId": "",
-   "stats": {},
+   "stats": {
+    "move_speed": 30
+   },
    "components": [],
    "passive": {
     "name": "",
@@ -740,9 +718,12 @@
    "keyEdited": false,
    "tier": "component",
    "category": "Fighter",
-   "cost": 750,
+   "cost": 350,
    "iconId": "",
-   "stats": {},
+   "stats": {
+    "mana_regen": 2,
+    "mana": 240
+   },
    "components": [],
    "passive": {
     "name": "",
@@ -924,6 +905,39 @@
    "createdAt": 1793502372185,
    "updatedAt": 1793502372185,
    "dotaId": 8032
+  },
+  {
+   "id": "daa2bdd24db04e24",
+   "name": "Ol'Mace",
+   "key": "olmace",
+   "keyEdited": false,
+   "tier": "component",
+   "category": "Fighter",
+   "cost": 500,
+   "iconId": "",
+   "stats": {
+    "damage": 12,
+    "health": 145
+   },
+   "components": [],
+   "passive": {
+    "name": "",
+    "desc": ""
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "Never underestimate an old weapon that outlived so many victims.",
+   "createdAt": 1793502045657,
+   "updatedAt": 1793502045657,
+   "dotaId": 8028
   },
   {
    "id": "1d4bfcba3dad4c9b",
@@ -1173,9 +1187,11 @@
    "keyEdited": false,
    "tier": "component",
    "category": "Mage",
-   "cost": 500,
+   "cost": 135,
    "iconId": "",
-   "stats": {},
+   "stats": {
+    "cdr": 5
+   },
    "components": [],
    "passive": {
     "name": "",
@@ -1279,10 +1295,11 @@
    "tier": "component",
    "category": "",
    "categories": [],
-   "cost": 180,
+   "cost": 185,
    "iconId": "",
    "stats": {
-    "move_speed": 15
+    "move_speed": 5,
+    "attack_speed": 5
    },
    "components": [],
    "passive": {
@@ -1306,6 +1323,68 @@
   }
  ],
  "releases": [
+  {
+   "version": 56,
+   "publishedAt": 1797893663911,
+   "by": "monpied",
+   "notes": "Components updated to fit the new system",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Big Ol'Mace",
+      "lines": [
+       "recipe:  Ol'Mace → Ol'Mace"
+      ]
+     },
+     {
+      "name": "Brown Socks",
+      "lines": [
+       "cost 500 → 360",
+       "now gives +30 Move Speed"
+      ]
+     },
+     {
+      "name": "Heart of a Hero",
+      "lines": [
+       "recipe:  Ol'Mace, Sentient Heart → Ol'Mace, Sentient Heart"
+      ]
+     },
+     {
+      "name": "Mana Pearl",
+      "lines": [
+       "cost 750 → 350",
+       "now gives +2 Mana Regeneration",
+       "now gives +240 Mana"
+      ]
+     },
+     {
+      "name": "Ol'Mace",
+      "lines": [
+       "renamed from  Ol'Mace",
+       "now gives +12 Damage",
+       "now gives +145 Health"
+      ]
+     },
+     {
+      "name": "Smart Crow",
+      "lines": [
+       "cost 500 → 135",
+       "now gives +5% Cooldown Reduction"
+      ]
+     },
+     {
+      "name": "Wind-Blessed bean",
+      "lines": [
+       "cost 180 → 185",
+       "Move Speed 15 → 5",
+       "now gives +5 Attack Speed"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 55,
    "publishedAt": 1797887074312,
