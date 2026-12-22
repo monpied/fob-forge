@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 56,
- "publishedAt": 1797893663911,
+ "version": 57,
+ "publishedAt": 1797907466608,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -1250,6 +1250,37 @@
    "dotaId": 8066
   },
   {
+   "id": "9d68782d369c42d9",
+   "name": "The Fool's Mask",
+   "key": "the_fools_mask",
+   "keyEdited": false,
+   "tier": "component",
+   "category": "",
+   "categories": [],
+   "cost": 6666,
+   "iconId": "",
+   "stats": {},
+   "components": [],
+   "passive": {
+    "name": "Stonks",
+    "desc": "Gain +5 Affinity and +5 Damage per 1998 gold owned."
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "",
+   "createdAt": 1797906846291,
+   "updatedAt": 1797906846291,
+   "dotaId": 8086
+  },
+  {
    "id": "ee9fbc4c9b40401c",
    "name": "Villager's Hoe",
    "key": "villagers_hoe",
@@ -1323,6 +1354,19 @@
   }
  ],
  "releases": [
+  {
+   "version": 57,
+   "publishedAt": 1797907466608,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [
+     "The Fool's Mask"
+    ],
+    "removed": [],
+    "changed": []
+   }
+  },
   {
    "version": 56,
    "publishedAt": 1797893663911,
