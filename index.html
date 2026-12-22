@@ -230,6 +230,9 @@ button.catbtn:hover,button.catbtn[aria-expanded="true"]{border-color:var(--mana)
 .pas-row{display:flex;gap:6px;align-items:center}
 .pas-row .field{flex:1;min-width:0}
 .uniq-t{font-size:12.5px;white-space:nowrap}
+.cdchip{margin-left:6px;font-family:var(--f-ui);font-size:11px;font-weight:600;color:var(--mana);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd-in{display:flex;align-items:center;gap:3px;font-family:var(--f-ui);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.cd-in .field{width:52px;padding:5px 6px;text-align:right;font-variant-numeric:tabular-nums}
 .relbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .seg-sm{grid-template-columns:auto auto;width:auto}
 .seg-sm button{padding:4px 10px;font-size:12.5px}
@@ -382,7 +385,7 @@ pre.code{margin:0;font-family:var(--f-mono);font-size:12px;line-height:1.5;backg
           </div>
         </div>
       </div>
-      <div class="hint" id="hint">Right-click, press A, or drag a ● socket to add a part · drag library items onto cards · drag cards to move them · click a name, price, tier, stat or passive to edit it · Ctrl+Z undo, Ctrl+X redo</div>
+      <div class="hint" id="hint">Right-click, press A, or drag a ● socket to add a part · drag library items onto cards · drag cards to move them · click a name, price, tier, stat or passive to edit it · Ctrl+Z undo, Ctrl+X redo, Ctrl+C / Ctrl+V copy and paste cards</div>
       <div class="zoom">
         <button class="btn primary" id="zAdd" title="Add a part to the selected card (A)">+ Add part</button>
         <button class="btn icon-btn" id="zOut" aria-label="Zoom out">−</button>
@@ -722,6 +725,7 @@ const rawPassives = it => Array.isArray(it.passives) ? it.passives : passivesOf(
 // keep the old single "passive" field filled with the first one, for older copies of the page
 const setPassives = (id, list, delay=0) => { const real=list.filter(p=>p.name||p.desc); patch(id,{passives:list, passive:real[0]?{name:real[0].name,desc:real[0].desc}:{name:"",desc:""}}, delay); };
 const uniqueKey = p => slug(p.name||"passive");
+const fmtCd = v => { const n=num(v); return (Number.isInteger(n)?n:n.toFixed(1))+"s"; };
 
 function fillValues(it, text){
   const vals={}; (it.values||[]).forEach(v=>{ if(v.key) vals[v.key]=v.value; });
@@ -909,13 +913,13 @@ function drawGraph(){
     const stats=Object.entries(it.stats||{}).filter(([k,v])=>STAT[k]&&num(v));
     const comb=(it.components||[]).length ? num(it.cost)-compCost(it) : null;
     const fx=[];
-    passivesOf(it).forEach((pa,pi)=>fx.push(`<div class="n-pas"><div class="n-pas-h"><em${pa.unique?' class="u"':""}>${pa.unique?"Unique passive":"Passive"}</em><span data-edit="pname" data-i="${pi}">${esc(pa.name||"Unnamed")}</span></div>${pa.desc?`<p data-edit="pdesc" data-i="${pi}" title="${esc(pa.desc)}">${fillValues(it,pa.desc)}</p>`:""}</div>`));
-    if(it.active && it.active.on) fx.push(`<span><em>Active</em>${esc(it.active.name||"Unnamed")}</span>`);
+    passivesOf(it).forEach((pa,pi)=>fx.push(`<div class="n-pas"><div class="n-pas-h"><em${pa.unique?' class="u"':""}>${pa.unique?"Unique passive":"Passive"}</em><span data-edit="pname" data-i="${pi}">${esc(pa.name||"Unnamed")}</span>${num(pa.cd)?`<span class="cdchip" data-edit="pcd" data-i="${pi}" title="Cooldown">⟳ ${fmtCd(pa.cd)}</span>`:""}</div>${pa.desc?`<p data-edit="pdesc" data-i="${pi}" title="${esc(pa.desc)}">${fillValues(it,pa.desc)}</p>`:""}</div>`));
+    if(it.active && it.active.on) fx.push(`<span><em>Active</em>${esc(it.active.name||"Unnamed")}<span class="cdchip" data-edit="acd" title="Cooldown">⟳ ${fmtCd(it.active.cooldown)}</span></span>`);
     const foot = n.path!=="r" && n.partCount
       ? `<div class="n-foot"><button data-toggle="${n.path}">${n.collapsed?`▸ Show ${n.partCount} part${n.partCount===1?"":"s"}`:"▾ Hide parts"}</button><button data-open="${n.item}" title="Open ${esc(it.name)}'s own build graph">Open ↗</button></div>`
       : n.path!=="r" ? `<div class="n-foot"><button data-open="${n.item}" title="Open ${esc(it.name)}'s own build graph">Open ↗</button></div>` : "";
     const html=`<span class="port in" data-port="in" title="Drag to add a part to ${esc(it.name)}"></span><span class="port out" data-port="out" title="Drag to use ${esc(it.name)} in another item"></span>
-      <div class="n-head">${tile(it,44,32,15)}<div style="min-width:0"><div class="n-name" data-edit="name">${esc(it.name)}</div>
+      <div class="n-head">${tile(it,44,32,15)}<div style="min-width:0"><div class="n-name"><span data-edit="name">${esc(it.name)}</span></div>
       <div class="n-sub"><span class="tier-tag" data-edit="tier">${TIER_LABEL[it.tier]||""}</span><span class="gold" data-edit="cost">${fmt(num(it.cost))}</span>${effPill(efficiency(it))}</div>${comb!==null?`<div class="n-sub"><small>combine ${fmt(comb)}</small></div>`:""}</div></div>
       ${stats.length?`<ul>${stats.map(([k,v])=>{const s=STAT[k];return `<li><b data-edit="stat" data-k="${k}">+${esc(v)}${s.pct?"%":""}</b> ${s.label}</li>`}).join("")}</ul>`:""}
       ${fx.length?`<div class="n-fx">${fx.join("")}</div>`:""}${foot}`;
@@ -1028,6 +1032,7 @@ function drawInspector(){
     <h4>Passives <span>${pas.length||""}</span></h4>
     ${pas.map((pa,i)=>`<div class="pas-ed${pa.unique?" uniq":""}">
       <div class="pas-row"><input class="field" data-pas="name" data-i="${i}" placeholder="Passive name" value="${esc(pa.name)}" ${ro}>
+        <label class="cd-in" title="Cooldown in seconds; leave 0 for none">⟳<input class="field" type="number" min="0" step="0.5" data-pas="cd" data-i="${i}" value="${num(pa.cd)||""}" placeholder="0" aria-label="Cooldown (seconds)" ${ro}>s</label>
         <label class="toggle uniq-t" title="Unique: owning it twice, from two copies or two items with this passive, still gives the effect once"><input type="checkbox" data-pas="unique" data-i="${i}" ${pa.unique?"checked":""} ${ro}> Unique</label>
         ${canEdit()?`<button class="x" data-rmpas="${i}" aria-label="Remove ${esc(pa.name||"passive")}">×</button>`:""}</div>
       <textarea class="field" data-pas="desc" data-i="${i}" placeholder="What it does. Use %value_name% to show a value from Values below." ${ro}>${esc(pa.desc)}</textarea></div>`).join("") || `<p class="note" style="margin:0">No passives.</p>`}
@@ -1086,6 +1091,7 @@ insp.addEventListener("input", e=>{
   else if(t.id==="f-key"){ patch(id,{key:slug(t.value), keyEdited:true}); }
   else if(t.id==="f-cost"){ patch(id,{cost:num(t.value)}); }
   else if(t.dataset.stat){ patch(id,{stats:Object.assign({},it.stats,{[t.dataset.stat]:t.value===""?"":num(t.value)})}); }
+  else if(t.dataset.pas==="cd"){ const list=rawPassives(it).map(x=>Object.assign({},x)); const i=num(t.dataset.i); if(list[i]){ list[i].cd=t.value===""?0:Math.max(0,num(t.value)); setPassives(id,list,450); } }
   else if(t.dataset.pas==="name"||t.dataset.pas==="desc"){ const list=rawPassives(it).map(x=>Object.assign({},x)); const i=num(t.dataset.i); if(list[i]){ list[i][t.dataset.pas]=t.value; setPassives(id,list,450); } }
   else if(["f-aname","f-adesc","f-acd","f-amana","f-arange"].includes(t.id)){
     patch(id,{active:Object.assign({},it.active,{name:$("#f-aname").value,desc:$("#f-adesc").value,cooldown:num($("#f-acd").value),mana:num($("#f-amana").value),range:num($("#f-arange").value)})});
@@ -1478,6 +1484,41 @@ document.addEventListener("keydown", e=>{
   if((e.key==="a"||e.key==="A") && lastPointer){ e.preventDefault(); lastCtx=0; openContextAt(lastPointer.x, lastPointer.y, lastPointer.target); }
 });
 let lastTap=null, lastDouble=0, inl=null;
+// ---------- copy / paste cards ----------
+// Ctrl+C copies the selected card's item. Ctrl+V adds it as a part of the selected card; pasting onto the
+// card you copied (or anywhere it can't go) puts it beside it, under the same parent. Ctrl+Shift+V pastes
+// a brand-new copy of the item ("… copy") instead, to start a variant.
+let clip=null;
+function copyCard(){
+  if(!S.open || !S.selPath) return false;
+  const id=itemAtPath(S.selPath); if(!id) return false;
+  clip={id}; toast(`Copied ${item(id).name}. Ctrl+V adds it as a part of the selected card, Ctrl+Shift+V pastes a new copy.`);
+  return true;
+}
+async function pasteCard(asNew){
+  if(!clip || !canEdit() || !S.open) return false;
+  if(!item(clip.id)){ toast("The copied item was deleted."); clip=null; return true; }
+  let src=clip.id;
+  if(asNew){
+    const o=JSON.parse(JSON.stringify(item(src))); delete o.id; delete o.dotaId; delete o.createdAt; delete o.updatedAt; delete o.example;
+    o.name=o.name+" copy"; o.key=uniqueKeyFor(null,o.name); o.keyEdited=false;
+    src=await createItem(o); if(!src) return true;
+  }
+  // where it goes: the selected card, else its parent if that card can't hold it
+  let path=S.selPath && itemAtPath(S.selPath) ? S.selPath : "r";
+  let target=itemAtPath(path);
+  while(path && (target===clip.id || wouldCycle(src,target))){ path=parentPath(path); target=path?itemAtPath(path):null; }
+  if(!target){
+    if(asNew){ openGraph(src); toast(`Created ${item(src).name}`); }
+    else toast(`${item(src).name} can't go anywhere in this graph without being part of itself.`);
+    return true;
+  }
+  if(addPart(src,target)){
+    setCollapsed(path,false);
+    const n=(item(target).components||[]).length-1; selectPath(path==="r"?"r."+n:path+"."+n);
+  }
+  return true;
+}
 // ---------- edit in place: the double-clicked part of a card becomes an input ----------
 function startInline(field, path){
   endInline(true);
@@ -1492,17 +1533,20 @@ function startInline(field, path){
     el=document.createElement("textarea"); el.value=pa.desc||"";
   } else {
     el=document.createElement("input");
-    if(kind==="cost"||kind==="stat"){ el.type="number"; el.step=kind==="cost"?"5":"any"; }
-    el.value = kind==="name"?it.name : kind==="cost"?num(it.cost) : kind==="stat"?((it.stats||{})[k]??"") : kind==="pname"?(pa.name||"") : "";
+    if(kind==="cost"||kind==="stat"||kind==="pcd"||kind==="acd"){ el.type="number"; el.step=kind==="cost"?"5":kind==="stat"?"any":"0.5"; if(kind!=="stat") el.min="0"; }
+    el.value = kind==="name"?it.name : kind==="cost"?num(it.cost) : kind==="stat"?((it.stats||{})[k]??"") : kind==="pname"?(pa.name||"") : kind==="pcd"?(num(pa.cd)||"") : kind==="acd"?num((it.active||{}).cooldown) : "";
     el.spellcheck=false;
   }
   el.className="inline-edit"+(kind==="cost"?" gold-in":"");
-  const w = kind==="pdesc" ? Math.max(r.width, 170*z) : kind==="name"||kind==="pname" ? Math.max(r.width+24, 150*z) : Math.max(r.width+28, 64*z);
+  const w = kind==="pdesc" ? Math.max(r.width, 170*z) : kind==="name"||kind==="pname" ? Math.max(r.width+18, 48*z) : Math.max(r.width+28, 64*z);
   el.style.cssText=`left:${r.left-4}px;top:${r.top-3}px;width:${w}px;${kind==="pdesc"?`height:${Math.max(r.height+10, 70*z)}px;`:""}font-size:${Math.max(12,(kind==="name"?15:13)*z)}px`;
-  el.setAttribute("aria-label",{name:"Name",cost:"Total cost",tier:"Tier",stat:STAT[k]?STAT[k].label:"Stat",pname:"Passive name",pdesc:"Passive description"}[kind]);
+  el.setAttribute("aria-label",{name:"Name",cost:"Total cost",tier:"Tier",stat:STAT[k]?STAT[k].label:"Stat",pname:"Passive name",pdesc:"Passive description",pcd:"Passive cooldown (seconds)",acd:"Active cooldown (seconds)"}[kind]);
   document.body.appendChild(el);
   inl={el, kind, k, id, pi};
-  el.focus(); if(el.select) el.select();
+  el.focus();
+  if(kind==="name"||kind==="pname"||kind==="pdesc"){ const n=el.value.length; try{ el.setSelectionRange(n,n); }catch(err){} }
+  else if(el.select) el.select();
+  if(kind==="name"||kind==="pname"){ const base=w; el.addEventListener("input",()=>{ el.style.width=base+"px"; el.style.width=Math.max(base, el.scrollWidth+10)+"px"; }); }
   el.addEventListener("keydown",ev=>{
     if(ev.key==="Escape"){ ev.preventDefault(); ev.stopPropagation(); endInline(false); }
     else if(ev.key==="Enter" && !(kind==="pdesc" && ev.shiftKey)){ ev.preventDefault(); endInline(true); }
@@ -1519,6 +1563,8 @@ function endInline(save){
     else if(kind==="cost"){ if(v!=="" && num(v)!==num(it.cost)) patch(id,{cost:num(v)},0); }
     else if(kind==="tier"){ if(v!==it.tier) patch(id,{tier:v},0); }
     else if(kind==="stat"){ if(v===""){ const st=Object.assign({},it.stats); delete st[k]; patch(id,{stats:st},0); } else if(num(v)!==num((it.stats||{})[k])) patch(id,{stats:Object.assign({},it.stats,{[k]:num(v)})},0); }
+    else if(kind==="pcd"){ const list=passivesOf(it).map(x=>Object.assign({},x)); const n=v===""?0:Math.max(0,num(v)); if(list[pi] && n!==num(list[pi].cd)){ list[pi].cd=n; setPassives(id,list); } }
+    else if(kind==="acd"){ const n=Math.max(0,num(v)); if(n!==num((it.active||{}).cooldown)) patch(id,{active:Object.assign({},it.active,{cooldown:n})},0); }
     else if(kind==="pname"||kind==="pdesc"){ const list=passivesOf(it).map(x=>Object.assign({},x)); const key=kind==="pname"?"name":"desc"; if(list[pi] && v!==list[pi][key]){ list[pi][key]=kind==="pname"?v.trim():v; setPassives(id,list); } }
     inspFor=null;
   }
@@ -1570,6 +1616,8 @@ document.addEventListener("keydown", e=>{
   if((e.ctrlKey||e.metaKey) && !e.altKey){
     const k=e.key.toLowerCase();
     if(k==="z" && !e.shiftKey){ e.preventDefault(); undo(); return; }
+    if(k==="c" && !e.shiftKey){ if(copyCard()) e.preventDefault(); return; }
+    if(k==="v"){ if(pasteCard(e.shiftKey)) e.preventDefault(); return; }
     if(k==="x" || k==="y" || (k==="z" && e.shiftKey)){ e.preventDefault(); redo(); return; }
   }
   if(e.ctrlKey||e.metaKey||e.altKey) return;
@@ -1674,7 +1722,7 @@ function describeChanges(oldArr, newArr){
     if(recipe(A,a)!==recipe(B,b)) lines.push(`recipe: ${recipe(A,a)} → ${recipe(B,b)}`);
     { const pa=passivesOf(a), pb=passivesOf(b), na=new Map(pa.map(x=>[x.name,x])), nb=new Map(pb.map(x=>[x.name,x]));
       pb.forEach(x=>{ const o=na.get(x.name); if(!o) lines.push(`new ${x.unique?"unique ":""}passive: ${x.name||"unnamed"}`);
-        else { if(!!o.unique!==!!x.unique) lines.push(`${x.name} is ${x.unique?"now":"no longer"} unique`); if((o.desc||"")!==(x.desc||"")) lines.push(`${x.name} reworked`); } });
+        else { if(!!o.unique!==!!x.unique) lines.push(`${x.name} is ${x.unique?"now":"no longer"} unique`); if((o.desc||"")!==(x.desc||"")) lines.push(`${x.name} reworked`); if(num(o.cd)!==num(x.cd)) lines.push(num(x.cd)?`${x.name} cooldown ${num(o.cd)?fmtCd(o.cd)+" → ":""}${fmtCd(x.cd)}`:`${x.name} no longer has a cooldown`); } });
       pa.forEach(x=>{ if(!nb.has(x.name)) lines.push(`passive removed: ${x.name||"unnamed"}`); }); }
     if(!same(a.active,b.active)) lines.push(b.active&&b.active.on?(a.active&&a.active.on?"active reworked":`new active: ${b.active.name||"unnamed"}`):"active removed");
     if(!same(a.values,b.values)) lines.push("effect values tuned");
@@ -2097,6 +2145,7 @@ function buildKV(){
     L.push(`\t\t"ItemPurchasable"\t\t"1"`,`\t\t"ItemSellable"\t\t\t"1"`,`\t\t"ItemDroppable"\t\t\t"1"`);
     const vals=[]; Object.entries(it.stats||{}).forEach(([k,v])=>{ if(STAT[k]&&v!=="") vals.push([STAT[k].kv,num(v)]); });
     (it.values||[]).forEach(v=>{ if(v.key) vals.push([v.key,v.value]); });
+    passivesOf(it).forEach(pa=>{ if(num(pa.cd)) vals.push([uniqueKey(pa)+"_cooldown", num(pa.cd)]); });
     if(vals.length){ L.push(`\t\t"AbilityValues"`,"\t\t{"); vals.forEach(([k,v])=>L.push(`\t\t\t${q(k)}\t${q(v)}`)); L.push("\t\t}"); }
     L.push("\t}","");
     if((it.components||[]).length){
@@ -2117,7 +2166,7 @@ function buildTokens(){
     L.push(`\t${q(T)}\t${q(it.name)}`);
     const parts=[];
     if(it.active&&it.active.on) parts.push(`<h1>Active: ${it.active.name||"Active"}</h1>${it.active.desc||""}`);
-    passivesOf(it).forEach(pa=>{ if(pa.name) parts.push(`<h1>${pa.unique?"Unique Passive":"Passive"}: ${pa.name}</h1>${pa.desc||""}`); });
+    passivesOf(it).forEach(pa=>{ if(pa.name) parts.push(`<h1>${pa.unique?"Unique Passive":"Passive"}: ${pa.name}</h1>${pa.desc||""}${num(pa.cd)?`<br><font color='#9b97b2'>Cooldown: ${fmtCd(pa.cd)}</font>`:""}`); });
     if(parts.length) L.push(`\t${q(T+"_Description")}\t${q(parts.join("<br><br>"))}`);
     if(it.lore) L.push(`\t${q(T+"_Lore")}\t${q(it.lore)}`);
     Object.entries(it.stats||{}).forEach(([k])=>{ const s=STAT[k]; if(s) L.push(`\t${q(T+"_"+s.kv)}\t${q((s.pct?"%+":"+")+s.label)}`); });
@@ -2236,10 +2285,27 @@ function buildLua(it){
       `\treturn true`,
       `end`);
   }
+  if(pasList.some(p=>num(p.cd))){
+    const hasActive=!!(it.active&&it.active.on);
+    L.push("",
+      `-- Passive cooldowns (seconds) come from the item's AbilityValues "<key>_cooldown".`,
+      `-- In a passive's code:  if not self:FobPassiveReady("key") then return end  -- true, then starts the cooldown`,
+      `function ${mod}:FobPassiveReady(key)`,
+      `\tlocal ab = self:GetAbility()`,
+      `\tlocal cd = ab and ab:GetSpecialValueFor(key .. "_cooldown") or 0`,
+      `\tlocal now = GameRules:GetGameTime()`,
+      `\tself.fob_cd = self.fob_cd or {}`,
+      `\tif self.fob_cd[key] and now < self.fob_cd[key] then return false end`,
+      `\tself.fob_cd[key] = now + cd`,
+      ...(hasActive?[`\t-- this item also has an active, so the slot shows the active's cooldown, not this one`]:[`\tif cd > 0 then ab:StartCooldown(cd) end  -- shows the cooldown on the item slot`]),
+      `\treturn true`,
+      `end`);
+  }
   pasList.forEach(pa=>{
-    L.push("",`-- ${pa.unique?"Unique passive":"Passive"}: ${pa.name||"unnamed"}${pa.unique?`  (key "${uniqueKey(pa)}")`:""}`);
+    L.push("",`-- ${pa.unique?"Unique passive":"Passive"}: ${pa.name||"unnamed"}${pa.unique?`  (key "${uniqueKey(pa)}")`:""}${num(pa.cd)?`  cooldown ${fmtCd(pa.cd)}`:""}`);
     if(pa.desc) L.push(`-- ${pa.desc.replace(/\n/g," ")}`);
-    L.push(pa.unique?`-- TODO: implement with the events declared above; guard with  if not self:FobUniqueOk("${uniqueKey(pa)}") then return end`:`-- TODO: implement with the events declared above`);
+    const guards=[pa.unique&&`if not self:FobUniqueOk("${uniqueKey(pa)}") then return end`, num(pa.cd)&&`if not self:FobPassiveReady("${uniqueKey(pa)}") then return end`].filter(Boolean);
+    L.push(guards.length?`-- TODO: implement with the events declared above; start with  ${guards.join("  then  ")}`:`-- TODO: implement with the events declared above`);
   });
   return L.join("\n")+"\n";
 }
