@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 59,
- "publishedAt": 1797980048217,
+ "version": 60,
+ "publishedAt": 1797981276329,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -136,14 +136,16 @@
    "keyEdited": false,
    "tier": "advanced",
    "category": "Mage",
-   "cost": 650,
+   "cost": 999,
    "iconId": "",
    "stats": {
-    "spell_lifesteal": 15
+    "spell_lifesteal": 15,
+    "health": 350
    },
    "components": [
     "daff29b71f7d4eb7",
-    "daff29b71f7d4eb7"
+    "daff29b71f7d4eb7",
+    "40f8a46fa6fe4c6e"
    ],
    "passive": {
     "name": "Blood Weave",
@@ -499,7 +501,7 @@
    ],
    "passive": {
     "name": "Spell Barrier",
-    "desc": "After taking damage, gain a 200-point Barrier. (30s cooldown)"
+    "desc": "After taking magical damage, gain a 200-point Magical Barrier. (30s cooldown)"
    },
    "active": {
     "on": false,
@@ -518,7 +520,7 @@
    "passives": [
     {
      "name": "Spell Barrier",
-     "desc": "After taking damage, gain a 200-point Barrier. (30s cooldown)",
+     "desc": "After taking magical damage, gain a 200-point Magical Barrier. (30s cooldown)",
      "unique": false
     }
    ]
@@ -530,21 +532,20 @@
    "keyEdited": false,
    "tier": "advanced",
    "category": "Fighter",
-   "cost": 1450,
+   "cost": 1175,
    "iconId": "",
    "stats": {
-    "affinity": 40,
+    "affinity": 25,
     "damage": 20
    },
    "components": [
     "db3b2bc3c5304cb0",
     "233c58f1c9f64feb",
-    "233c58f1c9f64feb",
     "db3b2bc3c5304cb0"
    ],
    "passive": {
-    "name": "Mana Starvation",
-    "desc": "Steal 4 mana on attack."
+    "name": "Martial Affinity",
+    "desc": "Your attacks deal additional magical damage based on your affinity. (5% Affinity)"
    },
    "active": {
     "on": false,
@@ -566,8 +567,8 @@
    ],
    "passives": [
     {
-     "name": "Mana Starvation",
-     "desc": "Steal 4 mana on attack.",
+     "name": "Martial Affinity",
+     "desc": "Your attacks deal additional magical damage based on your affinity. (5% Affinity)",
      "unique": false
     }
    ]
@@ -613,22 +614,22 @@
    "key": "farmers_lost_hacky",
    "keyEdited": false,
    "tier": "advanced",
-   "category": "Fighter",
-   "categories": [
-    "Fighter"
-   ],
-   "cost": 550,
+   "category": "",
+   "categories": [],
+   "cost": 1075,
    "iconId": "",
    "stats": {
-    "attack_speed": 20
+    "attack_speed": 25,
+    "damage": 12
    },
    "components": [
     "b7d7fa84fe9741b9",
-    "b7d7fa84fe9741b9"
+    "b7d7fa84fe9741b9",
+    "db3b2bc3c5304cb0"
    ],
    "passive": {
-    "name": "",
-    "desc": ""
+    "name": "Kick it",
+    "desc": "When attacking a target, you throw the hacky at a nearby target at 20% efficiency."
    },
    "active": {
     "on": false,
@@ -643,7 +644,14 @@
    "lore": "Can be use for farming or for stabing",
    "createdAt": 1793520026415,
    "updatedAt": 1793520026415,
-   "dotaId": 8070
+   "dotaId": 8070,
+   "passives": [
+    {
+     "name": "Kick it",
+     "desc": "When attacking a target, you throw the hacky at a nearby target at 20% efficiency.",
+     "unique": false
+    }
+   ]
   },
   {
    "id": "fd3b85afccdd4e98",
@@ -719,7 +727,7 @@
    "keyEdited": false,
    "tier": "advanced",
    "category": "Tank",
-   "cost": 666,
+   "cost": 1333,
    "iconId": "",
    "stats": {
     "health": 666,
@@ -730,8 +738,8 @@
     "40f8a46fa6fe4c6e"
    ],
    "passive": {
-    "name": "",
-    "desc": ""
+    "name": "Heroic Might",
+    "desc": "Gain 20% Poise."
    },
    "active": {
     "on": false,
@@ -746,7 +754,14 @@
    "lore": "\"The heart is what make a Hero\" -Balthazar The HopeBringer",
    "createdAt": 1793503622163,
    "updatedAt": 1793503622163,
-   "dotaId": 8036
+   "dotaId": 8036,
+   "passives": [
+    {
+     "name": "Heroic Might",
+     "desc": "Gain 20% Poise.",
+     "unique": true
+    }
+   ]
   },
   {
    "id": "d4080b0e750f4424",
@@ -921,7 +936,7 @@
    ],
    "passive": {
     "name": "Better Than Nothing",
-    "desc": "Take 5 reduced damage from attacks"
+    "desc": "Take 10 reduced damage from attacks"
    },
    "active": {
     "on": false,
@@ -940,7 +955,7 @@
    "passives": [
     {
      "name": "Better Than Nothing",
-     "desc": "Take 5 reduced damage from attacks",
+     "desc": "Take 10 reduced damage from attacks",
      "unique": false
     }
    ]
@@ -990,15 +1005,16 @@
    "keyEdited": false,
    "tier": "advanced",
    "category": "Fighter",
-   "cost": 750,
+   "cost": 1350,
    "iconId": "",
    "stats": {
-    "damage": 12,
+    "damage": 30,
     "health": 350
    },
    "components": [
     "db3b2bc3c5304cb0",
-    "40f8a46fa6fe4c6e"
+    "40f8a46fa6fe4c6e",
+    "db3b2bc3c5304cb0"
    ],
    "passive": {
     "name": "Splash!",
@@ -1167,41 +1183,6 @@
    "createdAt": 1793504114986,
    "updatedAt": 1793504114986,
    "dotaId": 8046
-  },
-  {
-   "id": "aa76f80ceeca48c1",
-   "name": "Reforged Crystal",
-   "key": "reforged_crystal",
-   "keyEdited": false,
-   "tier": "advanced",
-   "category": "Mage",
-   "cost": 1025,
-   "iconId": "",
-   "stats": {
-    "affinity": 50
-   },
-   "components": [
-    "233c58f1c9f64feb",
-    "233c58f1c9f64feb"
-   ],
-   "passive": {
-    "name": "",
-    "desc": ""
-   },
-   "active": {
-    "on": false,
-    "name": "",
-    "desc": "",
-    "behavior": "no_target",
-    "cooldown": 20,
-    "mana": 0,
-    "range": 0
-   },
-   "values": [],
-   "lore": "",
-   "createdAt": 1793517982026,
-   "updatedAt": 1793517982026,
-   "dotaId": 8068
   },
   {
    "id": "fbf0b51ab9c04856",
@@ -1420,9 +1401,134 @@
      "unique": false
     }
    ]
+  },
+  {
+   "id": "aa76f80ceeca48c1",
+   "name": "Unstable Crystal",
+   "key": "unstable_crystal",
+   "keyEdited": false,
+   "tier": "advanced",
+   "category": "Mage",
+   "cost": 1075,
+   "iconId": "",
+   "stats": {
+    "affinity": 50
+   },
+   "components": [
+    "233c58f1c9f64feb",
+    "233c58f1c9f64feb"
+   ],
+   "passive": {
+    "name": "Current Discharge",
+    "desc": "Hitting an enemy with a spell with hit twice at 10% efficiency, prioritizing another nearby enemy unit."
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "",
+   "createdAt": 1793517982026,
+   "updatedAt": 1793517982026,
+   "dotaId": 8068,
+   "passives": [
+    {
+     "name": "Current Discharge",
+     "desc": "Hitting an enemy with a spell with hit twice at 10% efficiency, prioritizing another nearby enemy unit.",
+     "unique": false,
+     "cd": 30
+    }
+   ]
   }
  ],
  "releases": [
+  {
+   "version": 60,
+   "publishedAt": 1797981276329,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Blood Crystal",
+      "lines": [
+       "cost 650 → 999",
+       "now gives +350 Health",
+       "recipe: BloodStone ×2 → BloodStone ×2, Sentient Heart"
+      ]
+     },
+     {
+      "name": "Enchanted Cloak",
+      "lines": [
+       "Spell Barrier reworked"
+      ]
+     },
+     {
+      "name": "Enchanted Stick",
+      "lines": [
+       "cost 1,450 → 1,175",
+       "Affinity 40 → 25",
+       "recipe: Crystal Fragments ×2, Handy Whetstone ×2 → Crystal Fragments, Handy Whetstone ×2",
+       "new passive: Martial Affinity",
+       "passive removed: Mana Starvation"
+      ]
+     },
+     {
+      "name": "Farmer's Lost Hacky",
+      "lines": [
+       "cost 550 → 1,075",
+       "Attack Speed 20 → 25",
+       "now gives +12 Damage",
+       "recipe: Cafi Bean ×2 → Cafi Bean ×2, Handy Whetstone",
+       "new passive: Kick it",
+       "shop categories Fighter → none"
+      ]
+     },
+     {
+      "name": "Heart of a Hero",
+      "lines": [
+       "cost 666 → 1,333",
+       "new unique passive: Heroic Might"
+      ]
+     },
+     {
+      "name": "Mass-Produced Armor",
+      "lines": [
+       "Better Than Nothing reworked"
+      ]
+     },
+     {
+      "name": "Ol'Mace",
+      "lines": [
+       "cost 750 → 1,350",
+       "Damage 12 → 30",
+       "recipe: Handy Whetstone, Sentient Heart → Handy Whetstone ×2, Sentient Heart"
+      ]
+     },
+     {
+      "name": "Orb of Darkness",
+      "lines": [
+       "recipe: Blood Crystal, Reforged Crystal → Blood Crystal, Unstable Crystal"
+      ]
+     },
+     {
+      "name": "Unstable Crystal",
+      "lines": [
+       "renamed from Reforged Crystal",
+       "cost 1,025 → 1,075",
+       "new passive: Current Discharge"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 59,
    "publishedAt": 1797980048217,
