@@ -19,7 +19,7 @@
   --mana:#6ec3ff; --mana-soft:rgba(110,195,255,.16);
   --gold:#e8c060; --danger:#ef7070; --ok:#7fd6a4;
   --t-comp:#8e9ab4; --t-adv:#5fb0f4; --t-leg:#e89a4e; --t-myth:#e2679f;
-  --grid:rgba(155,151,178,.16);
+  --grid:rgba(155,151,178,.16); --stat-ic:#c8b48e;
   --shadow:0 10px 30px rgba(0,0,0,.45);
   --f-display:"Marcellus SC","Cinzel",Georgia,serif;
   --f-ui:"Barlow Semi Condensed","Barlow","Segoe UI",system-ui,sans-serif;
@@ -33,7 +33,7 @@
   --mana:#1c7dd0; --mana-soft:rgba(28,125,208,.12);
   --gold:#9c7112; --danger:#c43c3c; --ok:#1f8a52;
   --t-comp:#66728c; --t-adv:#1c7dd0; --t-leg:#c56a12; --t-myth:#b8336e;
-  --grid:rgba(60,62,90,.14); --shadow:0 10px 26px rgba(30,30,60,.14);
+  --grid:rgba(60,62,90,.14); --shadow:0 10px 26px rgba(30,30,60,.14); --stat-ic:#7a6648;
   color-scheme:light;
 }}
 :root[data-theme="light"]{
@@ -42,7 +42,7 @@
   --mana:#1c7dd0; --mana-soft:rgba(28,125,208,.12);
   --gold:#9c7112; --danger:#c43c3c; --ok:#1f8a52;
   --t-comp:#66728c; --t-adv:#1c7dd0; --t-leg:#c56a12; --t-myth:#b8336e;
-  --grid:rgba(60,62,90,.14); --shadow:0 10px 26px rgba(30,30,60,.14);
+  --grid:rgba(60,62,90,.14); --shadow:0 10px 26px rgba(30,30,60,.14); --stat-ic:#7a6648;
   color-scheme:light;
 }
 html,body{height:100%}
@@ -233,6 +233,44 @@ button.catbtn:hover,button.catbtn[aria-expanded="true"]{border-color:var(--mana)
 .cdchip{margin-left:6px;font-family:var(--f-ui);font-size:11px;font-weight:600;color:var(--mana);white-space:nowrap;font-variant-numeric:tabular-nums}
 .cd-in{display:flex;align-items:center;gap:3px;font-family:var(--f-ui);font-size:12.5px;color:var(--muted);white-space:nowrap}
 .cd-in .field{width:52px;padding:5px 6px;text-align:right;font-variant-numeric:tabular-nums}
+.node .nx{display:none;margin-left:auto;background:none;border:0;color:var(--faint);font-size:15px;line-height:1;padding:0 4px;border-radius:4px;cursor:pointer}
+.node.sel .nx{display:inline-block}
+.node .nx:hover{color:var(--danger);background:var(--panel-2)}
+.node ul li{display:flex;align-items:baseline;gap:4px}
+.node .n-pas{position:relative}
+.node .n-pas>.nx{position:absolute;right:-4px;top:-2px}
+.node.sel .n-pas-h{padding-right:16px}
+.node .n-act .n-pas-h em{color:var(--mana)}
+.node [data-nact="uniq"]{cursor:pointer}
+.node .cdchip.add{display:none;color:var(--faint)}
+.node.sel .cdchip.add{display:inline}
+.node p.ph{display:none;font-style:italic;color:var(--faint)}
+.node.sel p.ph{display:-webkit-box}
+.node .sel-only{display:none}
+.node.sel .sel-only{display:flex}
+.n-add{gap:10px;padding-top:3px}
+.n-add [data-nact="addact"]{margin-left:auto;padding:2px 0 2px 12px}
+.n-add button,.n-add select{border:0;background:none;padding:0;font-family:var(--f-ui);font-size:12px;font-weight:600;color:var(--mana);cursor:pointer}
+.n-add select{appearance:none;-webkit-appearance:none;max-width:100%}
+.n-add button:hover,.n-add select:hover{text-decoration:underline}
+.n-add select option{color:var(--fg);background:var(--panel)}
+.node.sel ul.sel-only,.node.sel .n-fx.sel-only{display:grid}
+.statmenu{position:fixed;z-index:37;width:230px;overflow:auto;display:grid;padding:5px;background:var(--panel);border:1px solid var(--line-2);border-radius:9px;box-shadow:var(--shadow)}
+.statmenu button{text-align:left;border:0;background:none;padding:6px 9px;border-radius:6px;font-family:var(--f-ui);font-size:13.5px;font-weight:600;color:var(--fg);cursor:pointer}
+.statmenu button:hover,.statmenu button:focus{background:var(--mana-soft);outline:none}
+.statmenu small{color:var(--faint);font-weight:500}
+.choice{position:fixed;z-index:41;display:grid;gap:8px;padding:8px;background:var(--panel);border:1px solid var(--line-2);border-radius:10px;box-shadow:var(--shadow);font-family:var(--f-ui);max-width:280px}
+.ch-h{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ch-row{display:flex;gap:5px}
+.ch-wrap{flex-wrap:wrap}
+.choice button.ch{cursor:pointer;border:1px solid var(--line-2);background:var(--panel-2);color:var(--fg);border-radius:6px;padding:4px 9px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.choice button.ch:hover,.choice button.ch:focus-visible{border-color:var(--mana);background:var(--mana-soft)}
+.choice button.ch.on{border-color:var(--mana);box-shadow:inset 0 -2px 0 var(--mana)}
+.choice button.tier-tag.ch{font-size:13px;line-height:20px;padding:3px 12px;color:var(--tc);border-color:color-mix(in srgb,var(--tc) 55%,transparent);background:color-mix(in srgb,var(--tc) 14%,transparent)}
+.ch-other{display:flex;gap:6px;align-items:center}
+.ch-other label{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted)}
+.ch-other .field{width:70px;padding:4px 7px;text-align:right}
+.app:not(.ro) .node [data-edit="cost"],.app:not(.ro) .node [data-edit="tier"],.app:not(.ro) .node [data-edit="pcd"],.app:not(.ro) .node [data-edit="acd"]{cursor:pointer}
 .relbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .seg-sm{grid-template-columns:auto auto;width:auto}
 .seg-sm button{padding:4px 10px;font-size:12.5px}
@@ -314,6 +352,19 @@ textarea.field{min-height:64px;resize:vertical;line-height:1.45}
 .x{background:none;border:0;color:var(--faint);font-size:16px;line-height:1;padding:2px 5px;border-radius:4px}
 .x:hover{color:var(--danger)}
 .statrow{display:grid;grid-template-columns:1fr 92px auto;gap:6px;align-items:center}
+.sic{display:inline-block;flex:none;width:15px;height:15px;vertical-align:-3px;background:var(--stat-ic,#c8b48e);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.node ul li .sic{align-self:center;margin-right:1px}
+.statrow .nm{display:flex;align-items:center;gap:7px} .statrow .sic{width:17px;height:17px}
+.statmenu button{display:flex;align-items:center;gap:8px}
+.efft .sic,.goldt .sic{margin-right:6px}
+.costfield{display:flex;gap:6px} .costfield .field{flex:1;min-width:0}
+.ch-auto{display:grid;gap:4px}
+.choice button.ch-a{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;text-align:left;align-items:baseline;cursor:pointer;border:1px solid var(--line-2);background:var(--panel-2);color:var(--fg);border-radius:7px;padding:6px 10px;font-family:var(--f-ui)}
+.choice button.ch-a:hover,.choice button.ch-a:focus-visible{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.ch-a b{font-size:13.5px} .ch-a .gold{justify-self:end;font-size:14px}
+.ch-a small{grid-column:1/-1;color:var(--muted);font-size:12px;line-height:1.35}
+.ch-a small .sic{width:13px;height:13px;vertical-align:-2px;margin-right:2px}
+.ch-none{margin:0;font-size:12.5px;color:var(--muted);max-width:250px;line-height:1.4}
 .statrow .nm{font-family:var(--f-ui);font-weight:600}
 .statrow input{text-align:right;font-variant-numeric:tabular-nums}
 .valrow{display:grid;grid-template-columns:1fr 90px auto;gap:6px;align-items:center}
@@ -428,6 +479,11 @@ const STATS = [
   {k:"growth",label:"Growth",kv:"bonus_growth",fn:"GetModifierFobGrowth",noPrice:true,rare:true},
 ];
 const STAT = Object.fromEntries(STATS.map(s=>[s.k,s]));
+// stat icons: fob's own shop filter icons (panorama/images/custom_game/shop), drawn as masks so they take the theme's colour.
+// Mana Regeneration and Spell Lifesteal had none, so they were made from the same shapes (drop + regen plus, lifesteal heart + magic star).
+const STAT_ICONS = {damage:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAAB4ElEQVR4Xp2Vv0rEQBCHZ5MTBCvBwkIRfAwbOwu7az1L8Q18CW31wErkWmsbazttFMFK8A0sRPAuySczu5tc7k8uXkIg2ez32/nNzu46ZInLiUgAkyXwVBBMRGQJgURyWZMNIbAq1vp21vOAJ17ZQvS7PSwkOFKu8dcbmzhcewGPD4CcERnvrP9HoMJHFIyAQ4S0rYVxHMNvzJLOZYsETuMDOtbaSsCV3nVkfQak1mqDL4pAE9ex1NVxC3+xgOLC1Xy8OQJn45w34XUBdRWc2VvEMwqy0nsZ/KSFiPr0TOOXlroJvIpAsYQ7+ja/evvg4+gXJlrFVyY/viShTOHcV1gN920z8CoCLYtThuZVu4+Prt+hbKbLrmrSoI/JyIFHoAipa8Trs9AxCQUV988CfLIOVKLLNyNycoaWurnBezuz9kQkFREnz3IW9r+mK6RFMxwtaN3rqv9tE4EXiHjPwIwuXfIyB40LLv7cRDgKu82xITojOql9VmaXUCxlnb59PujzY8Er3jE7PYbAHatNifQF+mD7bMEXvZALn5ETbkuLc4x4gV1erO51JSjo77hwZpbw+IaiHbZ5BT7ZqvlV8UY8FpIunh3u2VsMTFrRw8mfkcUSx6zWW3m862nr/i/zB+K/7JwgZh/eAAAAAElFTkSuQmCC",affinity:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAADCUlEQVR4XqWVX4hNaxjGn7XWntGOkn/DjEL+lOZiiOKkEye5RIoL+XshXDn3uFCaJOWGcKdzRUe4cHdCqcEg7SnZxORqYlLIpJnhrL2/n753fXvvWXt2UvOsdnutb73vs973+Z71rghNDfHU0qVCS4KkvlqVmq6aEDW1EEnKL0W560n38xVkwWt0TBU7b9c5fdJZqwMVdFElqYmSxhEjurnAXEbIMMRMIp6HqxHmcoFuZJHhaKRHxBR5DHRxkgpjOLaxk0Ospso4FU7SBTymSEw0mSBBXAUcvSxknCovSXjBEOIujjEW0osDriKLtqNWQQFxHPgfGKbINWAHW6z4rWwErlNkOEQcR5ZRJ/B820n5bj/HLjYziOgjJaUPUWILO3EhImV7rQrP4iXZFITK8JouejhQXzvICjp5nYvZlGX6bUSxenRZad2XkZxeaIMuykmKVdSgFuie7gYXObWpR32+g4wgUVmlerq/7tQ3vVE5JCSark7dVNWM5OE0TbEqlm2b0psrD8p08KG+NkwH5aaIXtv4sAtehX9NYYejCvxgKdeBlApwgyV8B6p2PwVuhQeHslGko3qlNjlFiuXUrm49NGP7verXSk2TU2zqFDSow2ZovEAenuCr9mjEAnyH0h8qKVJiSQNaG1Z95Lj26kv9jai72htjnxWdNXGfTr5a36Ms4g5QwVlDh1s50RN5O50PFPCZ+TwwgmfMMw9m3V+ZmN6wsieISGjjXngWrOesEVxilf37p/dTJGm8SjURMyCnVAc1pESpzYUntt6vbsls9lH7NJ6JV0N+JnoLvdcBpWaYP1U2q7zUhiD0Eb1TYhI3MGGgZOdezL+t47fM4h0jzOGpyXq68Q62GiiNRS/mP2amFdymP+zGHeJ891lGq7HuDXNMJbVrmQb0XIs106wTBkAerQi8RN+0W2P6SwN6pHWS9uhjMFkzJmnQUGI/JTqYzX+caNV9fqRNJvJKnGI5szmTt04+tvnDMhGRCpqhVGi06VswAb8i+C38+uMamaFqU6glplzBT4u3D+jOEkqOAAAAAElFTkSuQmCC",health:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAACCklEQVR4XqVVPUsDQRB9e4lipyAWIv4ACws7CyWNIBYWiq1/QKyCvb2Fnb2/wFZ/gIWxSWEh/oFYiIgiIiR3T2bmLreb7Hl+vC1ym5l5O7P7dtYR/0Pyv3CgGRA4JHAgHIAUfnIODUAtROZbnOfVQBrQlfNqi0eQIMMUtrCKObziDpd41EwExDy2sIxpPOEGl/hU78JGGQnBbXZZosc2QUdHsM2eZ+lyO4+QWobhbXVJ2dcx0Nm5Epzr9yC3pDoTcllUCRoENzTYwgwZ+yQPeUiyz8yzDJRkwyKFwHGSHV0jRMaUH/xgGoRbNmSHk1Kerd/SFX8D8W5JDnLuwIqeewxaZgTiLVHOhDRbqcfiIGPQKJPy858ErVGJptgFVKo/h3hLlKqg6hSqEZyCrwMTSR3SUR2YpkyJ9YdpHoESCzXu8IVZDYXYX7mT5z28C0LRJLjJfkR3vrzlRuzm3iYS+9ExQXBfhVpViGzeQe6ZR/kEtp1HkVthkMt17K8+mkGxFydRCgk/K2uPZyCakCykA0hACZldsMmGNhhvhCWYrBJO8CqgkPBrTuf9qYbA2tgMb4eFyNbdc6FsY99nUHTIRT4ohaizx6Xx6seP0WeWnVjSVpryjeuje1/6ju9B8Y8Ia43vJPeqwxk8LKNoYoB9zOFUvyrgv0zjsOejfEQi+J7AOlbxBkVRR1CLL+vJvoYbJTRqAAAAAElFTkSuQmCC",mana:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAACRklEQVR4XoWVP2hTURTGv/cSiRqSpQU3QVwcxEWXgotTIR0chaKDUKGTi0un7oKjs4trIUOlKLi5dNRJB6UoFAdLtxY1yfvJOXlJ3n33vvhdSODec77z/7wM/ReZlgjlS9RzZbqje2KpFM2nhXjPZy6QkzXJLVcfMAGeICdLniaCjJzLfAIKfrBC1uRDE4FZfAaMGQPPm31IE1jMV/lF4WfCOTcReSqINIHZf+X2DfY7bPIhRWDqdxkxpnACmFCwnqaICTJatPkwtz8lgI9cTJUzJjD7jwP1WRhPUz7UCaxcK3z31FVhQfzkipc30KkTmP0Xkf2ZDy9jH0ICY7/Fmdurw3z6ze16OWOCN0n7Mx/eLiMw9x+UObcWjmF52QzDqI5zIemhu2SOpbaAvW1KLlki3Adt9ZUpk5Tpq/+HsLee2sHlvCgWwJq7PmHEFh22GEWBWGBr1SAWBG3EDvAHOChpD5INtYNc2s8iBIv8WhnfoXJdUq5Dz0YVM6n5bT0HFr3UU6FMhXpRFgxBDhYEpnjs2ZcG6uhcHQ2kaKGi49LMFEESN7wLrNpD7jOc98QClsSNdBKNqsuRV2HWRPVmspcjutVxqrayFXIb+Fv6Ec6jwV62w06sEtgqydlzwbpt6w9T3yOnVd3Q4TDZNuiz79ZG7vBsrY78bp9+fcHHC8W27y6n0SSdsuvjXvtGZdF308qIruuR1nVDXUln+qJ3eq1v5VuAmMDQ0sQ7YFWrkk504vM3va3PV+TBFLlyjSuybRXVIV7gHw+d5DxTbo+GAAAAAElFTkSuQmCC",armor:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAAC0klEQVR4XpVVTU/UUBQ9ry1+IGJIBiO68CMkJgRdkBgTZ4GEBVvjSrfEyF/QBUtdsVCXRo1xpb+ABYOuJ/IDgBgDrCQkCIMaptP2mHtf+6btVIinmUn63r3nnXvefa+GqICBgYcoNxMgAVER7KVBBoE+PjwYEImmz2ARi5gBECmB0PpppEkzhbbnOcUxznGZGZY5xzGeroo1hK54GY9B9KMfA6jhKq7gBJDqCFRnG1vYwDZ+oY3fAF5jUzMJegQn3WoWMQ8ZubGIh4xLEZM2M0gr6SDUdbJ3DycBfMc7ALO4Bj9nqLiToGNHsgQxUQjWsIc/2MNPfMNXNHEA4BVu4xZGMYQh9OMcritBzkQpoZ5KnKahnzPLL715nE5LrBdLyGBzZSvtZsYQk+3WyiObWUBWQhciLSnEUGkEQlRC1khdVLZmTuGxBP+JsoKj1xeUIjICGZbfWTXtX5AZibCGprZYtBDr0MVjCS4pQYL9LoEk/sC+8t/sFVkyeFyXaGHbRkoJQrCLdSWoo89tWi9iBLijBGvY7RJIQydYARFhHBMwhc7vwofBBG4gArGCxPaQNVE0NLTbPDw4YieIh/D1Ymm4UtVQQ3CQG0yYcIcXaPR8FB+PhiPc0ZgNDqZZToGPFj7CIEQNT1VJb8sRT1BDCINPaKkSq95dKqM8YMyIbT1p+TNp3+psM2LMA46m15BwOKESskAyJLnO8wUKmRvmejq7kJ/rEhga1rhJskNyiQMEA6WX/zNspDNbHNbYrB0Llwd4T8OE4gtHNFnSR/hZx+WWvF8sr+i0SH3uQld5V+mnuEoyUtpnZXeKBPY6++BUkC/5Qq8wq+q9pjv5RROzjjAM+IZkonZahExIvmWQrz49kj0NYw2a15QOQ4Zaecx513KFnKoPm+3DKTadgqa6Ib3YE1/9bbSN08dZLrHBR7oTxcZyefJtrIafHms5YnBvPfgL5vu/Md9O/hQAAAAASUVORK5CYII=",magic_resist:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAADSElEQVR4XoWVzYsVVxDFT/frmZhx1BhHx1klkYGg0YUD+gizUBEx2YWskq2EiH+AG8FdFCMuVNCFRBH/CQXHZKEunoqSuDEicTSLECYQYfyYefO6f1J1b/f0+xCrN933Vp1bderU7QQNsESJUnVqO5kKoQHOaXRKlPnTUKpEqPDw/bqqq9ovqeMABtuInkmMNNi+ZwVbOMgNSrvBQbbw4SDfBPmJn+hHoRGNaFRj+kyfaliKeWSe56Kea1b/6qUW9UrSBT3zSESK2FWdFixngU611mGBvMdjV4jMYiVLavs55XeqDyT9pUuSDmiTGjVCjZ1CS2GlDDASDeBPvdBrvdD/eqK7amle0lk1tUOTWqu1GtEafe4ANRKthOmY4l4SGjWyUt8tnwYpe2OJ090llBZ8rZV2Qq7tGtEtZRWGNbPLyhKWzQKLWB76Wh/ppoiiMuAe6wcwuQQzmJ1a45ksZ/heADMroKFcK7VDQ1qlV8qUDxKyKinXTzAWrE2FvtS4PlYzfoVZeAcHYSvRKklDGtWEmmrqKy/noq6ppZb+0Uu13SNQHSwqcSttb+QhxDgnedqjO3jKScYRh1ynbb4IkQaQIMaYowDOIzKGWcc+jnDfYe5zhH2sY5gMcQ4o+I+xEFk2OOW2O//OUE04TQpymrWVjAfud7sUWLgP7Lq4593eqinvQLgf/tDfmtNDfw+rU9qmjtA9FUECAcAImfHhTPVdJNTc3uiOHuq1j3Wg+Xs1nOyZqh+enrGwmlkKCubYSOIJWsWH+Sm+pSRMOFMFs6yOURUHNkAngAXgTAwx2M1MxT4Z3Jno8TMqR26ZRDHJPDkdFn3S6jMZvqZZpEPOPJMR1Oqqjao4BbSBx2yIQYnnYeHreRx3T9XhlwHMdYxnwBJwndFYSOBiJTNx5znrI2yQY9d1Ib5xN4P4jQkPtvAJfvV1uyW/7S6v+0q3VI9Xro/Y7fB7eAR0HPZYLzvdAOE6u1JlYR057coLWV32cGOlenp/KsZExi+ud6MzWNvn5CJZvfp+DkpR2QlHPWSJNm2vPOdoJbmuQwf92IIO99CqMmg5G6bFPv9BALZmXAxxgOvM8IN3oltYVZxN9GCzOzHcj+ZSfvXZW/Qbdsn8ZowzAAAAAElFTkSuQmCC",attack_speed:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAACAklEQVR4XpWVu2sUURTGv5lZ2YgPMEFSiUUQQQhaiRaptFLwb4ivXks7G0sbwc50Fgr2gkXEUquYJmAj2lgqIato9s5Pzp3ZzczeR9hzyrnnO+f7zmMKdKgVah6VqsO35aHhpdBjvdMbnZJUBO/Je4VYx+wDFWX4Oh9uARf4yRjHPcRgPoCCiiEfAcdvVtC8FVj5T4G/wCYlRYxumoKF3wLG7AMP4wRIAli2M/ygxgF/OB8nkAIw9gVvfX4D2KSIE0gBWPmPwBc/zhGIA1j4Gv8YU/sJcFyiYkDVek/MUMSCkkW++MAm//vcsA2C0Szl9Ezn5FS1377rmobtHjgt6Ju2p/sRVGDl328zx23E1W5H+hRsdFfZxbXsJ1a3bqLe6Te0C2CtOsonn38S0jXT4wXyVU69C2D5nycKbyTd4sTsSBfTg2Ln4qZea6Sy3fpaQ51shbSUI63pc3BWei1a4jSLLHlf5jhPpnJa+Xdny7fY/D141ZnGgH2Tug9gMjZuy7vADrTrFGEfAziAs3E9y54Xz7HLxfm2sWnVDR+eZN+kS11lu76rkvZVaUMbquQS9zuxKDYTL/1MJNnnNRBH2KLOsc8BNBL+aie/N7qzFccpWMj12OSHhOMimoSX9VUP4v/DrsUBapVa0W3t+YORt0QXjnEFpS5xN+ZgG0Ob/Naz9h8PArhkv93ZvQAAAABJRU5ErkJggg==",move_speed:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAACQUlEQVR4XrWVP2gVQRDGZ+8lASWPGLCwsBBJBCGgIBY2Fqm0MI2N2thb2EUEtbIQ7G0sJF0qi1RWIhameYUiimAKLSIEH/gHBTHvbn8ys/vOPW9fIad3zd3c3DfffPNnHdLtKrr9LjJVA7gGWGX2Qlz9HfG5YO4vUihyEIGBE2RJDssP6dl7KU/ESyHLxsqJl2nZkrdZCPQuEE7wmd/XXbPeBKpo3GYxeoZ/4j1+6CGco2JEZTdcNJc1YBdPCQyYpcDlAYQphBvAyKJWfOE4Qp8B2O9qX0MsVIaBmvTTeg0Br5lHWGQnJqIwqzFUK4WgRMEcL6K7Rnxo6pylpMRbIiVnmiwadMz9KEO8qaARbxn0tfim1h0WUjGbAEGJFYsVInpWajGVU0vMPwEChJZPXSs8Q45MENPq0QZoizmgX4vpI3QtZg4giPky0V7Lp2Iqo1TMIs8giLnAe3MOyVw3wlcjqNo/ckw98+OsE/ZVRjYjSlJkn83IsB4npC+zZmv2lb05eszwNOmHDeN0iu91CnApMJ0k4r2k8m/Yj3CQd2ApaTlvjzsyX8YrrZmY4XGEVEU2jGW2jDoPy+xaCwX5LlhaymjcSK+Yx1lSrT5Q4yE+JNnfMTdlNG6sTyyl05CmoKh72EyoPmIa4TQ/69aG8815TAGU/oNknLc4YIy2k5bS4dJmz4yzmlcT8b5xEmEvz5KFsj55oYS5HyUr7bJFuZ+stOfMWZtnNlKHpRrOhQ5r/R8dLIFFOlj/5WjLXp1P518U6tWyPd92mQAAAABJRU5ErkJggg==",hp_regen:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAACoUlEQVR4XqVVPWsUURQ9b2Z2YxdBUqgkbhdSpLCzcNkmTYo0wTIptIilsKRLEWyFbGefX5A0QhRBEISYbVKkCNbCphBBg8gmOzNH7n0z897M7K5K7hAyb+89593vMcTNJLgZHIhKBAYBDAgDIIHvnEEIqIZIfY3xrEIkJTp3nqzxCAKkuIVVPMIcfuIMR7hQT0SIu1jFMmbxDZ9xhKFa5zrKExBc4ymdDNglaGgIdjnwNKdcyxASSwHvqknCkT6xnvZVu6/vcaZJ9CTkcqkShARXFGxhVlKOSG5zm+SIqaeJlWTFIoXAsMkTvcOXhCn32Gabe0yze3MRyxM2JTx7f0dvLIsYbWgIGzVya90RH6TuwEOtu5MUiT4zCBBgJjvleRcRa0EZ20h3Kv0o/SmN01RQE6GeqqIoS/C90EmvxXiJgfbeR/39A55rX97DLqKsTx2qkgOJ7Yotjb36tHhV5MrLQQKDY/RhvCw0xo6Y+1UwfRwLRkIIcI0dvIdBqtEbdNBCiABn+ApgHsua1geacLGS/zu41hmpdKIrprxtqXarVGRrUXSi3QcpQvSwjh86OLa/hTvRMto37Vv9u8Q6eghtWfN9kCDCIX7jTRaEuCr1EKNY38Vtuwue4hARYpsnt5FiNPAOz3RQ5R4BLGARi1jITtbTFzhAI4dn3hYFk7aW4cmnIuaQw+Ikw7VLMPILXK21ULwa0/sykeTrbHY9VJXAKIVsAAHI0Nisy+mAEUNdMFMIZLgDNvi2oMjhnzib7ae/ENg1dpv9IhDJyDnvuzU23YN8Q87zi1LI9hlwqR69pRk3NPmaW9JVmvCS7WrunQ+TCGyxHvMXySeT4Sx9WKoi3baJOfRc39XF/zLVxX4+3Efkvwlsq/u7sCbTPfgH+QPUJB6kqbAvwAAAAABJRU5ErkJggg==",mana_regen:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAACa0lEQVR4XqWVv2sUURDHP7t3Hrk0AY1iGkMQbYKHbUTQTtRKsEssBEuxsEqRvyCCYJ3CQstUCYhYiCB2NgGrgEGxUCSJiOCZu9v9yrzd233760D8PjjYe/NmvjPzvvMC8X8IJxwPCeixBJOsggkMWkS8Zo4LiJgmQzWtltBNxZLuCfdVu5qOBwo1pR1Jsb7ouAIF/+bAIj6UNNJI0qNmDvUMQgU6o33FbkX6o57jVGPd5AA9c/EN9rvdxKHOgdG/nJJPMFKs6/Uu6h209DaLb4gk7WjKpVY6UXVg8VfSQzksjQd1HMoOrF2z+uxK5yNSrK86XS1l2YHFf1ygP4ZxeFLlUHRgjeqp7+KVYZz6uiiK7aw62PbiJ/fA5/BykgOjf7tSvmIlpOViGr6cY+AuRsoQE/GDayxzROT2Erp33F6GdmEehExn3+b6iFecpEOQ/RvQIfSlnTsIibnEFUQLEbDLdw7o0OYNLeaZT3eussQ7Z50gu1ltoTVJw7QKtwp37n66Y7trwlm7lTOwzOe8hM6xSMgH2iwyYAGyRMwqn09ZHOvBRhonEdBQn9TVgn5pkOoy4bfh9yFnYIX65jGwkSr6/KTFscJENKusrMUU3hcmsDjFU6bpeMetN2ZVk4IJtau9iozKktpTV+Syzi+Sta/POgGRl0hU+gpYp+8aPYbXLJt6oTYlDWrFNJC06Wy8sVIUk02DGW051kOnyfFYtepLW5opD/jqQLH8VnVYkfOhVl3k0lCrPm3WIHGWFW5w3mnjN7u84Dkf070C6t9GexXtST3BLLDPgbv5yb8lND2uISEjz7ZN7Is4x193tn6MoN5eSAAAAABJRU5ErkJggg==",cdr:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAACR0lEQVR4XqWVvWtTURjGn3OT1EYSdXTrFEqzqHQQO3dssUsd3TqqCEIXEaWDpZs4+g8UNyu0xbWoiC5BaEMDYhcd/aqkbT5+ct7bm1zuvSlpfQ7kHk7ej+c87znvcej/kD92d0IljQ0ZbE/75iH1AgTqaEqvRG9lENpyuqk35hEL4HFOo0MwKJhlD9EWupLqeqgxLRi1bkgwBqdAktML7aluFiFIjk2gQxb86mbS3sUSOY2opapq+qTnKvZyeAQ60B1N6oq2VdBRjF8iYg6xQotqitkELVaQWcRGMoAjoMw3dikzQoG8jRGKfOY7ZQLcyQHCDPPAU0TejP3KI2A+nZ8MEUOHNeCGzQPEVTq8znLPDuBdxvlLjfME5MizRZNxZP8kRrqMEenHx9sQD4An2fmzGcikLLFDi2tcZp9dSmn5Qi7ZDEId5oC3bABzg/IPDuBDOFbtQK7iktXvKxHdhSygP2bpfwcjrWtPxmm6dOjQZfq0W/AiFqkBXbpAjeLpRPQSLgJtjmjSBhZPU0Z/3iv8pGWOty3QDyrGK7Vl3ySS8N1uWReV15a+Cq0pp0taFnIZ1qmYnv6MZW0yxUe+MMkvayYzw1ym8DrXrf6LLNj3PnftWx/mOvv8S2a+TpF3NGjwnlHWbW0pzSHd0ib0QUU5PdO2Lqhtnfu3qron1NR17Zzc0mRn3xcuDb+6MaipeuUrutVr6+Eti1T3s3AetvWXakQvU1QFv/fZzLxZmO1rEb9MhzoY8mk77J+HSMQzP67xKpwJ/wCAgzPEExwDMAAAAABJRU5ErkJggg==",crit_chance:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAACgElEQVR4Xq2VTUtUURjH//fOTYUwCYqIdFPrSEFXIgSJm6jWfoEWJX4BIcFFexcFtnPhR2ilIYpLCSJwV7uoUESlkXRm7i+e5x7vnDuBVtNzGOace57X/3leEnQuJUqUn8eRdlwm0dn2E3okVbhijo4rIyLmmqQHeljhStXhclbxINNlHaqmln8110d1Uwpn+c2A6mpGUrRXSsYCk4gaIkFc4Rt1boSTfZ1kgYy0LRUrMIYpjpl2FRniPjnwGJH57TTHTAUDQTJWYFYTtoE5Z0p5gdFLUhefA7adJ5KqKjC2GRdaph+x7vsNRD/Lvp+p2uc3D8QQBzSBTcbYc6E9xtgEmhwwFPAoDRebxGO21UPKCnAC1F2RCdbDlxVSegJnrQjFxA2ueE3QoEXLheP/BhMdnBmeB316prv6pFPtKteeGvquW0It1UJatZQq0Vf164muKdV19eiOPuq1fhSWh1hye2dk1u0BT9hgw8OxU+HTGS05Hh5C8SzjbHm8jeA67DBKSsooO6V4w3HZYjxgF4EoepnnNFjLqTOMXIEYpu4+2O+UeXr9MUsQizAsB8QIq+TuxXpgshcqMqJBziojEXel9oo63NVRZ8FWCvxIu16d7Zos88B2s+xfGMI+s8GHMoQCxGHWHL6LQDRac3wc/uINBln862dcZNBUJCTq03Pd02edlIn0xhMp955kVCTSFz3VpZBIvbqtD3qln23828n856lci/Ogi2Jq2zY8/qmcz1T8h4bSVUvruql23datNw1ETdPq8C3voy5oPg5UO1h1MjV1qLScQ6lybftkqoVZZAl1WJ2mVQWqzGIbcO90NQy5gnIl1elo5XAeXTjefwGo+veG+AZ8kwAAAABJRU5ErkJggg==",crit_mult:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAACtklEQVR4Xq2VQUhUURSGv/fmmUWaVAwR6ibXgQs3plGQuChy00KFQFq0SWnZxlCQiBA3BgUSWEIQBi3bWRKYFAwtaikFLYJUAgUVbcb54553m3lvIk3sDAzv3nvOPef+5/znBGJHCQgo7qQRVhwGibX7PstlSGklNSqOnCihnAEucCmlFVIRcpSKIOIwq2TYtl0Xegsnwa+xkzrWKSSsVP6FijSiDqGMUCB0RN+1rhN+5XY7NKJIYdkqeYFT6NSGeu2KSOi8ipK6hCI77dWGOr0Db5m8wHkNlJM0aEqhhuTkrkIzH5SUM52EVfoCpzZgRlOqFZpRXnm9FqrVlO0PpP3rjwhQo1ZUkDSrVm2Z0aZaNSupoBU1ejxKjgPLSkDo8xtS4Cm9bFHNN97yBWjiDPW284yrRL6wRNFSagClH9Ju0I2qobTfoFFJRbVXaEayOjjIDU7zmZ8sU2SZPMvc5pFVwRXgBTluscAdaukiS0iWAzTxiYesxb4bNWGv/S2jQjWq8oAOqEo1wqIoy4ThYU+I09KmOclQX1TWh9pt626/ymrR1tKc2mzPIeg/XAKrNaxNSdNCLepXnybN4aT61K8WoWnLybCqLZnmuAyfuwI1a15jCirCdTKqQGOaV7Ppxdop7sU8XGK9krApgq+zZOwscTJmo6sDx8CbDHGcH4jnfGWNc1wDHvOGGt4j6ungIyPcN2aW6iAGsVkzluvdQHQ1MuMfYiA68waN7zmN41ZogXvCIXo4xghbpUJ6woIV0jvu2X+ePNfp4yJVvpCqOUUPD9hMIeqR/fdSzuj/kKlcCw6PPdL5vzeUfbW0fTfVfbd115vqEkRx3f+lPiS6oIuxLt3B0pOpwKpnRTz2iuRsMmX8LNomZDU9TdMXOFqVZ7Gj1yuO+iEXS5EgPR3jrvx32XW8/wK8IXRQBpE4PgAAAABJRU5ErkJggg==",lifesteal:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAACKUlEQVR4XoVVPU8cMRB99p6AKkcFlEmHRJAoaOiTH5BrjpRJhcQfyK+gIr+ACCll6pyuoKCIklTpECglQkJKR+Bu90Uz9q7t/XDeNv6YeR6/mfEaIoGBhQFAlOkGCr9eIXExyaxI3CwqTxJGgsQqJhCzdbzGS/zFd8xA7yjrBq+wjzX8wlf8SQhZfwXBCa9Y44K7BC0twV1eNOtXnBBqrV/sfqhGSy64YEnylttKsM1bkqWuL9XmMFA4AkNwi3ckF81JjyRnujsjdeYgFnfc8l6eQAI6TtwFFclznvtRgFAc1zGMmmTtpekBNG1vdV9GMYi9emqb9XbeHcrBdQ8XgZxw3TnH5bwPBtdNXCqTpGqH96y8yjksWfGeO96rSaNQTH0a8+6Cae0eCFxpTHijlTAE2bnpL6T6Ipuck3zqZZD0zbkZTo8r0WkxIjhWilBQcQHNOfZWTQuEXghyjvmlQ+FOF3dRK/raBM6g4FlCMegeixioLA0tPzUUGfd+AonC+CikN8nPfNYNPm3nrhaGhieq4Jleq3X32iN90mIYGFT4iA1MQR33V3XrUW1TEAWWMJ1ObRC6sQt5C9/jA5CzykVgYfEDG3iBR33o+9GRL34l36iI7+JHtG0/RCA5WOU3JfjJVZ332g4RSG8eaWdKBx4Nx5AT8QAlKlQocTBw/7y+uESBEUYocDlMkNNghad84ANPuTKsQS6NgucAfmfO/w+B+yun/+YW/gEzuUrt281nfQAAAABJRU5ErkJggg==",spell_lifesteal:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAACkUlEQVR4XpVWv2tTURT+7k1MWhxskSKBgouLBDoIBcFNdHBwiWDBRXArtotOOvkPCA5FxLUuTu5JBimiQiVDFylkKAjNUAQDUklf8j4559333r0veRG/C+/dd3LOd+49v4ghAhhYGABEDP+nMjlMQFDBxKOziN1XvhMEWj6BqF3EbVzFCD10MXaGIq/iFq6hju/o4GdAyHRZgi0eMsUe1whala9xL5MfsqVyZ+ebb3BMcsyIke4GbKpak4NAPuZGTpEQGIKrPFa1FCOSbVoatkn9SiAax1x1Vo6gQnCbZJSppap3eD+gFYjWNqFWsFnUm0HahNkgximiLBc5iGb6Uc2kacoEMWJYWAzxBZfUyUSd5e4y7UQkpXOkzwQWVVj8xkucYYA3GKGikhQGR87KxSBJ1YneNib5kU94gytpoNjgTT5jj2SsQTxxKc5iEKOCA2zpW2qxDoMaosxj5CRylQpibOFA34KskCSmLfa9mA/5gmCVb3nqpbCvhaQZkJUTJMIGu5r1pJR+sc7LLqURz0h22fDNQwLxBi5r4USMOeGE13mXEyWT7He45LQyx/4JZC+nWOIHNRCTx3ye7TtcDr0Xr5CQSUZqfOfK9zM/ud1M8+IVUgrjKJLSlmd7lvfZJ0hOIRS76lva6D0vTB9+Ogt+PISiyld6gl3W/AkQ6BVGmg+jzfQaK3iAqDDUPIQzsThgZf6dwx+YQqcGg7McFsRDPNXmKkd4o0IcauzxB8/T6MyaucoJpKTuaW8+KlafT1VGYGi5yK+ahW9cLD9DGYH439TOlD7YLKsCfyZOY10HGTHB+rxIl2MfFbf2/z8LEvcF7nDIIXe4UB6DeYUkuAKgP8f/PyrR6oSU6Vf4F5DjL1OYO4FNxuPfAAAAAElFTkSuQmCC",growth:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAADzUlEQVR4XoWVbWhWZRjHf+c87nFU82W6pJlGNc0pab5SVhZhlgmBUIqKCI0iCEoiahFCSV/8YN9crqQUIcXI7A0UsrCiSOlDLJXQtGlJa5a2tllue35x3+c4H/Nl1/lyzrn/1/v/um7kik9iYqVfqg3ioIuxKVeWFLmfuyhx26WBAxlIgLFAyvHLeBoghVS8xT5bHGVq0o8OqUXdgQwQgYscWeYoiWbzJ/HKNUiQ8fxJH1M4xK+kpPQCw+ilM6hergYFCgwiiTWYynMc5HPmk1Cil6tZxwkWAgUGTCF1pDsMctgR4lifsVlttSZLL8vkfHGy79RGm1zp9eKjfuxutzpBrPWQutEm68XC5YpYMPGT6PWEt9vsfWVm9aiV5Z3LPI62WPYzWJ7uGfvUNg86PHoLaqvs9GGxwtSio89FMNQdVpUlEg4TV3gyRvFt7HmFOMq1To64kPIQ33dIVoP5fniJOuB1LnWP201ifOPc6xF3usaK3MRHPiCDgDvoig3ti5SoYDJ3M5R2tvMODbQhZ3mEt7kGuJGjERfQXcxmVzBQF6kROh5oM4ydjIymXuYFJvEu0MxMnudeimxjS8QFdA91xAiq+QsoRVKktPMib0bC1PAWPVTzNRXM4ySvR7PBiRE9mKqMiQm10UCwWiJlA4/TTjHCT/MQx5jFSSqi30KYn8hIqI0a4lY7YpXP0SmMSq3LfcImz3prTq3ysQt9KNrlthAy/EwVU0n65yJYP8Fm3uA0CQfiSfgXPKf5jMh0BtOS1aAFWMLefCwDeAbPUs8eZnGYEkbF8D+8ZzKKTsbQThznOg7SRT2/xdyK9LKUzTnwPRaT0pN/FbiJO5nMYL7hR8byGacyXu1W11+wNCf4tCssuTqvwDgb3GKbHX7qSmt80lb3BUplm3ap2uNCsdJljs8LNlVd4VxfsyWSutVXnRjPFsTvxcFlFkHR79R2p4ndnnKmC1zlenv8PUK73eS8/i7N9pQl98WJiawIbbsnzt4Z612n7vfvqKh97vIxr41+CzHaudFor3Myzay7YYAb/cAG57ghmgpywNVOytMJPMGijf4bz166cKEEClW53E32xuMfXO2M/y38Kpe5L/rWdVE9Ei+0MXR4PpsZAbSxla/oZCbD+Ilj/EGJam5mGnMZkzdzDY3xxso4ke/EKp9yo4sd7hL35ylkNTiXUCZHXBRz79+iF18sE13rL2UmzstxX4m7uOxayVLIJJvLjKxDeJA5TOGGuEQ6aeV7vmAnHfEuyBZPLhffTIH3GSThKiqBf+jO8y2UTUMu/wHO8mB+Q/op0QAAAABJRU5ErkJggg=="};
+(()=>{ const st=document.createElement("style"); st.textContent=Object.entries(STAT_ICONS).map(([k,u])=>`.sic-${k}{--ic:url(${u})}`).join(""); document.head.appendChild(st); })();
+const sic = k => STAT_ICONS[k] ? `<i class="sic sic-${k}" aria-hidden="true"></i>` : "";
 const TIERS = [["component","T1"],["advanced","T2"],["legendary","T3"],["mythic","T4"]];
 const TIER_LABEL = Object.fromEntries(TIERS);
 const DEFAULT_BANDS = {component:[95,105], advanced:[105,115], legendary:[100,120], mythic:[100,125]};
@@ -500,6 +556,8 @@ function record(op){
   if(same){ same.after=op.after; same.kind="patch"; } else H.open.ops.push(op);
   H.redo=[]; drawHistoryButtons();
 }
+// a finished edit (a choice picked, a box closed) is its own undo step, never merged into the last one
+function sealHistory(){ const last=H.undo[H.undo.length-1]; if(last) last.fields="#sealed"; H.open=null; }
 function quietly(fn){ H.off++; try{ return fn(); } finally{ H.off--; } }
 function restoreDoc(col,id,data){
   const c=C[col]; clearTimeout(c.timers[id]); delete c.queued[id];
@@ -653,7 +711,7 @@ function catChips(it){
 
 // popup menu, opened from the item panel
 let catMenu=null; // {itemId, editing, armed}
-function openCatMenu(itemId){ catMenu={itemId, editing:null, armed:null}; drawCatMenu(); setTimeout(()=>$("#cm-new")?.focus(),30); }
+function openCatMenu(itemId, anchor){ catMenu={itemId, editing:null, armed:null, anchor:anchor||null}; drawCatMenu(); setTimeout(()=>$("#cm-new")?.focus(),30); }
 function closeCatMenu(){ catMenu=null; $("#catmenu")?.remove(); }
 function drawCatMenu(){
   if(!catMenu) return;
@@ -673,7 +731,7 @@ function drawCatMenu(){
   if(catMenu.editing) setTimeout(()=>{ const f=$("#cm-ren"); if(f){ f.focus(); f.select(); } },20);
 }
 function placeCatMenu(el){
-  const b=$("#f-catbtn"); const r=b?b.getBoundingClientRect():{left:innerWidth/2-150,bottom:120,right:innerWidth/2+150};
+  const b=(catMenu&&catMenu.anchor&&document.body.contains(catMenu.anchor))?catMenu.anchor:$("#f-catbtn"); const r=b?b.getBoundingClientRect():{left:innerWidth/2-150,bottom:120,right:innerWidth/2+150};
   const w=Math.min(340, innerWidth-24);
   let left=Math.min(Math.max(12,r.right-w), innerWidth-w-12), top=r.bottom+6;
   el.style.width=w+"px"; el.style.left=left+"px"; el.style.top=top+"px"; el.style.maxHeight=Math.max(220, innerHeight-top-16)+"px";
@@ -710,7 +768,7 @@ function wireCatMenu(el){
     inspFor=null; render(); drawCatMenu(); setTimeout(()=>{ const f=$("#cm-new"); if(f){ f.value=""; f.focus(); } },30);
   });
 }
-document.addEventListener("pointerdown",e=>{ if(catMenu && !e.target.closest("#catmenu,#f-catbtn")) closeCatMenu(); },true);
+document.addEventListener("pointerdown",e=>{ if(catMenu && !e.target.closest("#catmenu,#f-catbtn,[data-nact='cats']")) closeCatMenu(); },true);
 window.addEventListener("resize",()=>{ const el=$("#catmenu"); if(el) placeCatMenu(el); });
 
 // ---------- passives ----------
@@ -777,6 +835,28 @@ function efficiency(it){
   const pct = worth/num(it.cost)*100; const [lo,hi]=band(it.tier);
   return {pct, worth, rows, unpriced, state: pct<lo-0.05?"under":pct>hi+0.05?"over":"ok", lo, hi};
 }
+// Auto cost: what the stats are worth at the current gold values, rounded to 5.
+// From the item's own stats, or (for a new item with only a recipe) from the stats its parts give.
+function statWorth(stats){
+  let w=0; const rows=[], miss=[];
+  for(const [k,v] of Object.entries(stats||{})){ if(!STAT[k]||!num(v)||STAT[k].noPrice) continue;
+    const g=goldValue(k); if(!g){ miss.push(STAT[k].label); continue; }
+    w+=num(v)*g.v; rows.push({k,v:num(v),per:g.v,w:num(v)*g.v}); }
+  return {w, rows, miss, cost:Math.round(w/5)*5};
+}
+function partStats(it){
+  const t={};
+  for(const c of it.components||[]){ const p=item(c); if(!p) continue;
+    for(const [k,v] of Object.entries(p.stats||{})) if(STAT[k]&&num(v)) t[k]=num(t[k])+num(v); }
+  return t;
+}
+function autoCosts(it){
+  const own=statWorth(it.stats), out=[];
+  if(own.rows.length) out.push(Object.assign({from:"stats", label:"From its stats"}, own));
+  if((it.components||[]).length){ const p=statWorth(partStats(it)); if(p.rows.length) out.push(Object.assign({from:"parts", label:"From its parts' stats"}, p)); }
+  return out;   // first entry is the one the Auto button uses
+}
+const worthLine = a => a.rows.map(r=>`${sic(r.k)}${r.v}${STAT[r.k].pct?"%":""} ${esc(STAT[r.k].label)} × ${+r.per.toFixed(2)}`).join(" + ") + (a.miss.length?` · not priced: ${esc(a.miss.join(", "))}`:"");
 const effPill = e => e ? `<span class="eff ${e.state}" title="${e.state==="ok"?"Within":e.state==="over"?"Above":"Below"} the ${e.lo}–${e.hi}% target">${Math.round(e.pct)}%</span>` : "";
 
 // ---------- build graph model ----------
@@ -910,19 +990,21 @@ function drawGraph(){
     const it=item(n.item); keep.add(n.path);
     let el=host.querySelector(`[data-path="${n.path}"]`);
     if(!el){ el=document.createElement("div"); el.dataset.path=n.path; host.appendChild(el); }
-    const stats=Object.entries(it.stats||{}).filter(([k,v])=>STAT[k]&&num(v));
+    const stats=Object.entries(it.stats||{}).filter(([k,v])=>STAT[k]&&v!==""&&v!=null);
+    const ed=canEdit();
     const comb=(it.components||[]).length ? num(it.cost)-compCost(it) : null;
     const fx=[];
-    passivesOf(it).forEach((pa,pi)=>fx.push(`<div class="n-pas"><div class="n-pas-h"><em${pa.unique?' class="u"':""}>${pa.unique?"Unique passive":"Passive"}</em><span data-edit="pname" data-i="${pi}">${esc(pa.name||"Unnamed")}</span>${num(pa.cd)?`<span class="cdchip" data-edit="pcd" data-i="${pi}" title="Cooldown">⟳ ${fmtCd(pa.cd)}</span>`:""}</div>${pa.desc?`<p data-edit="pdesc" data-i="${pi}" title="${esc(pa.desc)}">${fillValues(it,pa.desc)}</p>`:""}</div>`));
-    if(it.active && it.active.on) fx.push(`<span><em>Active</em>${esc(it.active.name||"Unnamed")}<span class="cdchip" data-edit="acd" title="Cooldown">⟳ ${fmtCd(it.active.cooldown)}</span></span>`);
+    passivesOf(it).forEach((pa,pi)=>fx.push(`<div class="n-pas">${ed?`<button class="nx" data-nact="rmpas" data-i="${pi}" title="Remove this passive" aria-label="Remove ${esc(pa.name||"passive")}">×</button>`:""}<div class="n-pas-h"><em${pa.unique?' class="u"':""}${ed?` data-nact="uniq" data-i="${pi}" title="Click to make it ${pa.unique?"stack normally":"unique"}"`:""}>${pa.unique?"Unique passive":"Passive"}</em><span data-edit="pname" data-i="${pi}">${esc(pa.name||"Unnamed")}</span>${num(pa.cd)?`<span class="cdchip" data-edit="pcd" data-i="${pi}" title="Cooldown">⟳ ${fmtCd(pa.cd)}</span>`:ed?`<span class="cdchip add" data-edit="pcd" data-i="${pi}" title="Add a cooldown">⟳ +</span>`:""}</div>${pa.desc?`<p data-edit="pdesc" data-i="${pi}" title="${esc(pa.desc)}">${fillValues(it,pa.desc)}</p>`:ed?`<p class="ph" data-edit="pdesc" data-i="${pi}">Add a description…</p>`:""}</div>`));
+    if(it.active && it.active.on) fx.push(`<div class="n-pas n-act">${ed?`<button class="nx" data-nact="rmact" title="Remove the active" aria-label="Remove the active">×</button>`:""}<div class="n-pas-h"><em>Active</em><span data-edit="aname">${esc(it.active.name||"Unnamed")}</span><span class="cdchip" data-edit="acd" title="Cooldown">⟳ ${fmtCd(it.active.cooldown)}</span></div>${it.active.desc?`<p data-edit="adesc" title="${esc(it.active.desc)}">${fillValues(it,it.active.desc)}</p>`:ed?`<p class="ph" data-edit="adesc">Add a description…</p>`:""}</div>`);
     const foot = n.path!=="r" && n.partCount
       ? `<div class="n-foot"><button data-toggle="${n.path}">${n.collapsed?`▸ Show ${n.partCount} part${n.partCount===1?"":"s"}`:"▾ Hide parts"}</button><button data-open="${n.item}" title="Open ${esc(it.name)}'s own build graph">Open ↗</button></div>`
       : n.path!=="r" ? `<div class="n-foot"><button data-open="${n.item}" title="Open ${esc(it.name)}'s own build graph">Open ↗</button></div>` : "";
     const html=`<span class="port in" data-port="in" title="Drag to add a part to ${esc(it.name)}"></span><span class="port out" data-port="out" title="Drag to use ${esc(it.name)} in another item"></span>
       <div class="n-head">${tile(it,44,32,15)}<div style="min-width:0"><div class="n-name"><span data-edit="name">${esc(it.name)}</span></div>
       <div class="n-sub"><span class="tier-tag" data-edit="tier">${TIER_LABEL[it.tier]||""}</span><span class="gold" data-edit="cost">${fmt(num(it.cost))}</span>${effPill(efficiency(it))}</div>${comb!==null?`<div class="n-sub"><small>combine ${fmt(comb)}</small></div>`:""}</div></div>
-      ${stats.length?`<ul>${stats.map(([k,v])=>{const s=STAT[k];return `<li><b data-edit="stat" data-k="${k}">+${esc(v)}${s.pct?"%":""}</b> ${s.label}</li>`}).join("")}</ul>`:""}
-      ${fx.length?`<div class="n-fx">${fx.join("")}</div>`:""}${foot}`;
+      ${stats.length||ed?`<ul${stats.length?"":' class="sel-only"'}>${stats.map(([k,v])=>{const s=STAT[k];return `<li>${sic(k)}<b data-edit="stat" data-k="${k}">+${esc(v)}${s.pct?"%":""}</b> ${s.label}${ed?`<button class="nx" data-nact="rmstat" data-k="${k}" title="Remove ${s.label}" aria-label="Remove ${s.label}">×</button>`:""}</li>`}).join("")}${ed?`<li class="n-add sel-only"><select data-addstat aria-label="Add a stat to ${esc(it.name)}"><option value="">+ stat</option>${STATS.filter(st=>!stats.some(([k])=>k===st.k)).map(st=>`<option value="${st.k}">${st.label}${st.rare?" (rare)":""}</option>`).join("")}</select></li>`:""}</ul>`:""}
+      ${fx.length||ed?`<div class="n-fx${fx.length?"":" sel-only"}">${fx.join("")}${ed?`<div class="n-add sel-only"><button data-nact="addpas">+ passive</button>${it.active&&it.active.on?"":`<button data-nact="addact">+ active</button>`}</div>`:""}</div>`:""}${foot}
+      `;
     if(nodeCache[n.path]!==html){ el.innerHTML=html; nodeCache[n.path]=html; }
     el.className=`node tier-${it.tier}${n.path==="r"?" root":""}${S.selPath===n.path?" sel":""}${rel&&!rel.has(n.path)?" dim":""}`;
   }
@@ -944,7 +1026,7 @@ function relatedPaths(){
 // shop layout: leaves get one column each, every item centred over its parts, rows sized to the tallest card
 function layout(host){
   if(S.open) pruneNudges();
-  const H={}; host.querySelectorAll(".node").forEach(el=>H[el.dataset.path]=el.offsetHeight);
+  const H={}; host.querySelectorAll(".node").forEach(el=>{ let h=el.offsetHeight; el.querySelectorAll(".sel-only:not(.sel-only .sel-only)").forEach(x=>h-=x.offsetHeight); H[el.dataset.path]=h; });
   const byPath=Object.fromEntries(tree.map(n=>[n.path,n]));
   let cursor=0; const col={};
   const lay=n=>{ if(!n.kids.length){ col[n.path]=cursor++; return col[n.path]; }
@@ -1008,7 +1090,7 @@ function drawInspector(){
     <label class="lbl">Name<input class="field" id="f-name" value="${esc(it.name)}" ${ro}></label>
     <label class="lbl">Internal name<div class="keyfield"><span>${esc(S.config.prefix)}</span><input id="f-key" value="${esc(it.key||slug(it.name))}" spellcheck="false" ${ro}></div></label>
     <div class="lbl">Tier<div class="seg">${TIERS.map(([t,l])=>`<button class="tier-${t} ${it.tier===t?"on":""}" data-tier="${t}" ${ro}>${l}</button>`).join("")}</div></div>
-    <label class="lbl">Total cost<input class="field" id="f-cost" type="number" min="0" step="5" value="${num(it.cost)}" ${ro}></label>
+    <div class="lbl"><label for="f-cost">Total cost</label><div class="costfield"><input class="field" id="f-cost" type="number" min="0" step="5" value="${num(it.cost)}" ${ro}>${canEdit()?`<button class="btn sm" data-act="autocost" id="f-autocost">Auto</button>`:""}</div></div>
     <div class="costline" id="d-cost"></div>
     <div><div class="lbl">Shop categories${canEdit()?`<button class="catbtn" id="f-catbtn" aria-haspopup="dialog" aria-expanded="${catMenu&&catMenu.itemId===it.id?"true":"false"}">${catChips(it)}<span class="caret">▾</span></button>`:`<div class="catbtn ro">${catChips(it)}</div>`}</div>
     </div>
@@ -1025,7 +1107,7 @@ function drawInspector(){
   </div>
   <div class="sec">
     <h4>Stats</h4>
-    ${statKeys.map(k=>`<div class="statrow"><span class="nm">${STAT[k].label}${STAT[k].pct?" %":""}</span><input class="field" type="number" step="any" data-stat="${k}" value="${esc(it.stats[k])}" ${ro}><button class="x" data-rmstat="${k}" aria-label="Remove ${STAT[k].label}" ${ro}>×</button></div>`).join("")}
+    ${statKeys.map(k=>`<div class="statrow"><span class="nm">${sic(k)}${STAT[k].label}${STAT[k].pct?" %":""}</span><input class="field" type="number" step="any" data-stat="${k}" value="${esc(it.stats[k])}" ${ro}><button class="x" data-rmstat="${k}" aria-label="Remove ${STAT[k].label}" ${ro}>×</button></div>`).join("")}
     ${canEdit()?`<select class="field" id="f-addstat"><option value="">+ Add stat…</option>${STATS.filter(s=>!statKeys.includes(s.k)).map(s=>`<option value="${s.k}">${s.label}${s.custom?" (fob custom stat)":s.rare?" (rare, not priced)":""}</option>`).join("")}</select>`:""}
   </div>
   <div class="sec">
@@ -1070,13 +1152,16 @@ function updateDerived(it){
   el.innerHTML = (it.components||[]).length
     ? `<span>Components <b>${fmt(cc)}</b></span><span class="${comb<0?"bad":""}">Combine cost <b>${fmt(comb)}</b>${comb<0?" · total is lower than its parts":""}</span>`
     : `<span>Bought outright for <b>${fmt(num(it.cost))}</b></span>`;
+  const ab=$("#f-autocost"); if(ab){ const a=autoCosts(it)[0];
+    ab.disabled=!a; ab.textContent=a?`Auto · ${fmt(a.cost)}`:"Auto";
+    ab.title=a?`Set the cost to what ${a.from==="parts"?"its parts' stats":"its stats"} are worth: ${a.rows.map(r=>`${r.v}${STAT[r.k].pct?"%":""} ${STAT[r.k].label} × ${+r.per.toFixed(2)}`).join(" + ")}`:"Add stats with a gold value first"; }
   const ef=$("#d-eff"); if(!ef) return;
   const e=efficiency(it);
   const verdict = !e ? "" : e.state==="ok" ? `Within the ${TIER_LABEL[it.tier]} target of ${e.lo}–${e.hi}%.`
     : e.state==="over" ? `Above the ${TIER_LABEL[it.tier]} target of ${e.lo}–${e.hi}%. Fine if it has no strong passive or active; otherwise raise the cost or trim stats.`
     : `Below the ${TIER_LABEL[it.tier]} target of ${e.lo}–${e.hi}%. Its passive or active needs to make up about ${fmt(num(it.cost)*e.lo/100-e.worth)} gold of value.`;
   ef.innerHTML = `<h4>Gold efficiency ${effPill(e)}</h4>` + (e ? `
-    <table class="efft"><tbody>${e.rows.map(r=>`<tr><td>${esc(STAT[r.k].label)}</td><td>${r.v}${STAT[r.k].pct?"%":""} × ${r.per.toFixed(2)}</td><td class="gold">${fmt(r.w)}</td></tr>`).join("")}
+    <table class="efft"><tbody>${e.rows.map(r=>`<tr><td>${sic(r.k)}${esc(STAT[r.k].label)}</td><td>${r.v}${STAT[r.k].pct?"%":""} × ${r.per.toFixed(2)}</td><td class="gold">${fmt(r.w)}</td></tr>`).join("")}
     <tr class="tot"><td>Stat value</td><td>for ${fmt(num(it.cost))} cost</td><td class="gold">${fmt(e.worth)}</td></tr></tbody></table>
     <p class="note" style="margin:0">${verdict}${e.unpriced.length?` Not counted: ${esc(e.unpriced.join(", "))} (no gold value set).`:""}${num((it.stats||{}).growth)?` Growth (+${esc(it.stats.growth)}) is never priced.`:""}</p>`
     : `<p class="note" style="margin:0">${Object.keys(it.stats||{}).length?"None of this item's stats have a gold value yet.":"Add stats to see how much they're worth."} <button class="btn sm" data-act="gold">Set gold values</button></p>`);
@@ -1120,6 +1205,7 @@ insp.addEventListener("click", e=>{
   if(b.dataset.act==="open"){ if(it) openGraph(it.id); return; }
   if(b.id==="f-catbtn"){ if(catMenu&&catMenu.itemId===it.id) closeCatMenu(); else openCatMenu(it.id); return; }
   if(b.dataset.act==="gold"){ openGold(); return; }
+  if(b.dataset.act==="autocost"){ const a=it&&autoCosts(it)[0]; if(a&&canEdit()){ sealHistory(); if(a.cost!==num(it.cost)) patch(it.id,{cost:a.cost},0); inspFor=null; render(); } return; }
   if(!it || !canEdit()) return;
   const id = it.id;
   if(b.dataset.tier){ patch(id,{tier:b.dataset.tier},0); inspFor=null; }
@@ -1374,7 +1460,7 @@ function cardAt(cx,cy){ for(const el of document.elementsFromPoint(cx,cy)){ cons
 
 stage.addEventListener("pointerdown", e=>{
   if(e.button!==0 && e.pointerType==="mouse") return;
-  if(e.target.closest(".zoom,.empty,.crumbs")) return;
+  if(e.target.closest(".zoom,.empty,.crumbs,select")) return;
   const port=e.target.closest(".port");
   if(port && canEdit()){
     e.preventDefault(); closePartMenu();
@@ -1437,6 +1523,8 @@ stage.addEventListener("pointerup", e=>{
     // one click on a name, price, tier, stat or passive edits it right there
     if(canEdit()){
       const under=document.elementFromPoint(e.clientX,e.clientY);
+      const act=under&&under.closest(".node [data-nact]");
+      if(act){ lastTap=null; if(S.selPath!==d.path) selectPath(d.path); cardAction(act, d.path); return; }
       const field=under&&under.closest(".node [data-edit]");
       if(field){ lastTap=null; if(S.selPath!==d.path) selectPath(d.path); startInline(field, d.path); return; }
     }
@@ -1468,6 +1556,12 @@ function openContextAt(x, y, target){
   openPartMenu({host, kind:"in", path, x, y, ctx:true, dropAt: card || target===null ? null : toWorld(x,y)});
 }
 const skipCtx = e => !!(e.target.closest(".zoom,.crumbs,.empty .card") || e.shiftKey);
+stage.addEventListener("change", e=>{
+  const sel=e.target.closest("select[data-addstat]"); if(!sel || !sel.value || !canEdit()) return;
+  const card=sel.closest(".node"), path=card&&card.dataset.path, id=path&&itemAtPath(path), it=id&&item(id); if(!it) return;
+  const k=sel.value; sel.value="";
+  patch(id,{stats:Object.assign({},it.stats,{[k]:0})},0); inspFor=null; editAfterRender(path,`[data-edit="stat"][data-k="${k}"]`);
+});
 stage.addEventListener("contextmenu", e=>{
   if(skipCtx(e)) return;            // Shift+right-click still gives the browser's menu
   e.preventDefault();
@@ -1484,6 +1578,98 @@ document.addEventListener("keydown", e=>{
   if((e.key==="a"||e.key==="A") && lastPointer){ e.preventDefault(); lastCtx=0; openContextAt(lastPointer.x, lastPointer.y, lastPointer.target); }
 });
 let lastTap=null, lastDouble=0, inl=null;
+// ---------- choice lists for tier and cooldowns ----------
+const CD_PRESETS=[3,5,8,10,12,15,20,30,45,60,90,120];
+let choice=null;
+function openChoice(field, id, kind, pi){
+  closeChoice();
+  const it=item(id); if(!it) return;
+  const el=document.createElement("div"); el.id="choice"; el.className="choice"; el.setAttribute("role","listbox");
+  let cur, opts;
+  if(kind==="tier"){
+    cur=it.tier;
+    el.setAttribute("aria-label","Tier");
+    el.innerHTML=`<div class="ch-row">${TIERS.map(([t,l])=>`<button class="tier-tag ch tier-${t}${t===cur?" on":""}" data-v="${t}" role="option" aria-selected="${t===cur}">${l}</button>`).join("")}</div>`;
+  } else if(kind==="cost"){
+    cur=num(it.cost); const autos=autoCosts(it);
+    el.setAttribute("aria-label","Total cost"); el.classList.add("ch-cost");
+    el.innerHTML=`<div class="ch-h">Total cost</div>
+      ${autos.length?`<div class="ch-auto">${autos.map((a,i)=>`<button class="ch-a" data-v="${a.cost}" title="Set the cost to what these stats are worth"><b>Auto${autos.length>1?" · "+(a.from==="parts"?"parts":"own stats"):""}</b><span class="gold">${fmt(a.cost)}</span><small>${worthLine(a)}</small></button>`).join("")}</div>`
+        :`<p class="ch-none">${Object.keys(it.stats||{}).some(k=>num(it.stats[k]))||(it.components||[]).length?"None of these stats have a gold value yet.":"Add stats or parts and Auto prices them here."}</p>`}
+      <form class="ch-other"><label>Gold<input class="field" type="number" min="0" step="any" value="${cur}" aria-label="Total cost in gold"></label><button class="btn sm primary" type="submit">Set</button></form>`;
+  } else {
+    cur=kind==="pcd" ? num((passivesOf(it)[pi]||{}).cd) : num((it.active||{}).cooldown);
+    el.setAttribute("aria-label","Cooldown");
+    el.innerHTML=`<div class="ch-h">Cooldown</div><div class="ch-row ch-wrap">${kind==="pcd"?`<button class="ch${!cur?" on":""}" data-v="0">None</button>`:""}${CD_PRESETS.map(v=>`<button class="ch${v===cur?" on":""}" data-v="${v}">${v}s</button>`).join("")}</div>
+      <form class="ch-other"><label>Other<input class="field" type="number" min="0" step="0.5" value="${CD_PRESETS.includes(cur)||!cur?"":cur}" placeholder="${cur||""}" aria-label="Other cooldown in seconds">s</label><button class="btn sm primary" type="submit">Set</button></form>`;
+  }
+  document.body.appendChild(el);
+  const r=field.getBoundingClientRect(), w=el.offsetWidth, h=el.offsetHeight;
+  el.style.left=Math.min(Math.max(12, r.left-6), innerWidth-w-12)+"px";
+  el.style.top=(r.bottom+6+h>innerHeight-12 ? Math.max(12, r.top-6-h) : r.bottom+6)+"px";
+  choice={id, kind, pi};
+  const apply=v=>{
+    const cur=item(id); if(!cur) return;
+    sealHistory();
+    if(kind==="tier"){ if(v!==cur.tier) patch(id,{tier:v},0); }
+    else if(kind==="cost"){ const n=Math.max(0,num(v)); if(n!==num(cur.cost)) patch(id,{cost:n},0); }
+    else if(kind==="acd"){ const n=Math.max(0,num(v)); if(n!==num((cur.active||{}).cooldown)) patch(id,{active:Object.assign({},cur.active,{cooldown:n})},0); }
+    else { const list=passivesOf(cur).map(x=>Object.assign({},x)); const n=Math.max(0,num(v)); if(list[pi] && n!==num(list[pi].cd)){ list[pi].cd=n; setPassives(id,list); } }
+    inspFor=null; closeChoice(); render();
+  };
+  el.addEventListener("click",e=>{ const b=e.target.closest("button[data-v]"); if(b) apply(b.dataset.v); });
+  el.addEventListener("submit",e=>{ e.preventDefault(); const v=el.querySelector("input").value; if(v!=="") apply(v); });
+  el.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.stopPropagation(); closeChoice(); } });
+  if(kind==="cost"){ const inp=el.querySelector("input"); inp.focus(); inp.select(); }
+  else (el.querySelector("button.on")||el.querySelector("button"))?.focus();
+}
+function closeChoice(){ choice=null; $("#choice")?.remove(); }
+document.addEventListener("pointerdown",e=>{ if(choice && !e.target.closest("#choice")) closeChoice(); },true);
+// ---------- card controls ----------
+// after a change, open the new line's box for typing once the card has been redrawn
+function editAfterRender(path, sel){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ const f=document.querySelector(`.node[data-path="${path}"] ${sel}`); if(f) startInline(f, path); }));
+}
+function cardAction(btn, path){
+  const id=itemAtPath(path), it=item(id); if(!it) return;
+  const a=btn.dataset.nact, i=num(btn.dataset.i), r=btn.getBoundingClientRect();
+  inspFor=null;
+  if(a==="rmstat"){ const st=Object.assign({},it.stats); delete st[btn.dataset.k]; patch(id,{stats:st},0); }
+  else if(a==="uniq"){ const list=passivesOf(it).map(x=>Object.assign({},x)); if(list[i]){ list[i].unique=!list[i].unique; setPassives(id,list); } }
+  else if(a==="rmpas"){ const list=passivesOf(it).map(x=>Object.assign({},x)); list.splice(i,1); setPassives(id,list); }
+  else if(a==="addpas"){ const list=[...passivesOf(it).map(x=>Object.assign({},x)),{name:"New passive",desc:"",unique:false}]; setPassives(id,list); editAfterRender(path,`[data-edit="pname"][data-i="${list.length-1}"]`); }
+  else if(a==="addact"){ patch(id,{active:Object.assign({behavior:"no_target",cooldown:20,mana:0,range:0,desc:""},it.active,{on:true,name:(it.active&&it.active.name)||"New active"})},0); editAfterRender(path,`[data-edit="aname"]`); }
+  else if(a==="rmact"){ patch(id,{active:Object.assign({},it.active,{on:false})},0); }
+  else if(a==="addpart"){ openPartMenu({host:id, kind:"in", path, x:r.left+r.width/2, y:r.bottom}); return; }
+  else if(a==="cats"){ openCatMenu(id, btn); return; }
+  else if(a==="icon"){ S.selItem=id; $("#iconFile").click(); return; }
+  else if(a==="rmpart"){ removePart(path); return; }
+  else if(a==="addstat"){ openStatMenu(id, path, r); return; }
+  render();
+}
+// small list of the stats an item doesn't have yet
+let statMenu=null;
+function openStatMenu(id, path, r){
+  closeStatMenu();
+  const it=item(id); const free=STATS.filter(s=>!((it.stats||{})[s.k]!==undefined && (it.stats||{})[s.k]!==""));
+  const el=document.createElement("div"); el.id="statmenu"; el.className="statmenu"; el.setAttribute("role","menu");
+  el.innerHTML=free.map(s=>`<button role="menuitem" data-k="${s.k}">${sic(s.k)}${s.label}${s.pct?" %":""}${s.rare?" <small>rare</small>":""}</button>`).join("") || `<p class="note" style="margin:8px">It has every stat already.</p>`;
+  document.body.appendChild(el);
+  const w=230, h=Math.min(el.scrollHeight, innerHeight-24);
+  el.style.left=Math.min(Math.max(12,r.left), innerWidth-w-12)+"px";
+  el.style.top=(r.bottom+6+h>innerHeight-12 ? Math.max(12,r.top-6-h) : r.bottom+6)+"px";
+  el.style.maxHeight=(innerHeight-24)+"px";
+  statMenu={id,path};
+  el.addEventListener("click",e=>{ const b=e.target.closest("button[data-k]"); if(!b) return; const k=b.dataset.k, cur=item(id);
+    closeStatMenu(); patch(id,{stats:Object.assign({},cur.stats,{[k]:0})},0); inspFor=null; editAfterRender(path,`[data-edit="stat"][data-k="${k}"]`); });
+  el.querySelector("button")?.focus();
+  el.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.stopPropagation(); closeStatMenu(); }
+    const bs=[...el.querySelectorAll("button")], at=bs.indexOf(document.activeElement);
+    if(e.key==="ArrowDown"){ e.preventDefault(); bs[Math.min(bs.length-1,at+1)]?.focus(); }
+    if(e.key==="ArrowUp"){ e.preventDefault(); bs[Math.max(0,at-1)]?.focus(); } });
+}
+function closeStatMenu(){ statMenu=null; $("#statmenu")?.remove(); }
+document.addEventListener("pointerdown",e=>{ if(statMenu && !e.target.closest("#statmenu")) closeStatMenu(); },true);
 // ---------- copy / paste cards ----------
 // Ctrl+C copies the selected card's item. Ctrl+V adds it as a part of the selected card; pasting onto the
 // card you copied (or anywhere it can't go) puts it beside it, under the same parent. Ctrl+Shift+V pastes
@@ -1521,35 +1707,39 @@ async function pasteCard(asNew){
 }
 // ---------- edit in place: the double-clicked part of a card becomes an input ----------
 function startInline(field, path){
-  endInline(true);
+  endInline(true); closeChoice();
   const id=itemAtPath(path), it=item(id); if(!it) return;
   const kind=field.dataset.edit, k=field.dataset.k, pi=num(field.dataset.i), pa=passivesOf(it)[pi]||{name:"",desc:""};
+  if(kind==="tier"||kind==="pcd"||kind==="acd"||kind==="cost"){ openChoice(field, id, kind, pi); return; }
   const r=field.getBoundingClientRect(), z=S.view.z;
+  // passive and active text spans the card's width, so there is room to type
+  const cardR=field.closest(".node").getBoundingClientRect(), room=cardR.right-r.left-10;
   let el;
   if(kind==="tier"){
     el=document.createElement("select");
     el.innerHTML=TIERS.map(([t,l])=>`<option value="${t}" ${it.tier===t?"selected":""}>${l}</option>`).join("");
-  } else if(kind==="pdesc"){
-    el=document.createElement("textarea"); el.value=pa.desc||"";
+  } else if(kind==="pdesc"||kind==="adesc"){
+    el=document.createElement("textarea"); el.value=kind==="adesc"?((it.active||{}).desc||""):(pa.desc||"");
   } else {
     el=document.createElement("input");
     if(kind==="cost"||kind==="stat"||kind==="pcd"||kind==="acd"){ el.type="number"; el.step=kind==="cost"?"5":kind==="stat"?"any":"0.5"; if(kind!=="stat") el.min="0"; }
-    el.value = kind==="name"?it.name : kind==="cost"?num(it.cost) : kind==="stat"?((it.stats||{})[k]??"") : kind==="pname"?(pa.name||"") : kind==="pcd"?(num(pa.cd)||"") : kind==="acd"?num((it.active||{}).cooldown) : "";
+    el.value = kind==="name"?it.name : kind==="cost"?num(it.cost) : kind==="stat"?((it.stats||{})[k]??"") : kind==="pname"?(pa.name||"") : kind==="aname"?((it.active||{}).name||"") : kind==="pcd"?(num(pa.cd)||"") : kind==="acd"?num((it.active||{}).cooldown) : "";
     el.spellcheck=false;
   }
   el.className="inline-edit"+(kind==="cost"?" gold-in":"");
-  const w = kind==="pdesc" ? Math.max(r.width, 170*z) : kind==="name"||kind==="pname" ? Math.max(r.width+18, 48*z) : Math.max(r.width+28, 64*z);
-  el.style.cssText=`left:${r.left-4}px;top:${r.top-3}px;width:${w}px;${kind==="pdesc"?`height:${Math.max(r.height+10, 70*z)}px;`:""}font-size:${Math.max(12,(kind==="name"?15:13)*z)}px`;
-  el.setAttribute("aria-label",{name:"Name",cost:"Total cost",tier:"Tier",stat:STAT[k]?STAT[k].label:"Stat",pname:"Passive name",pdesc:"Passive description",pcd:"Passive cooldown (seconds)",acd:"Active cooldown (seconds)"}[kind]);
+  if(kind==="pdesc"||kind==="adesc") el.placeholder="What it does. %value_name% shows a value.";
+  const w = kind==="pdesc"||kind==="adesc" ? Math.max(r.width, room, 220*z) : kind==="pname"||kind==="aname" ? Math.max(r.width+18, room, 160*z) : kind==="name" ? Math.max(r.width+18, 48*z) : Math.max(r.width+28, 64*z);
+  el.style.cssText=`left:${r.left-4}px;top:${r.top-3}px;width:${w}px;${kind==="pdesc"||kind==="adesc"?`height:${Math.max(r.height+10, 70*z)}px;`:""}font-size:${Math.max(12,(kind==="name"?15:13)*z)}px`;
+  el.setAttribute("aria-label",{name:"Name",cost:"Total cost",tier:"Tier",stat:STAT[k]?STAT[k].label:"Stat",pname:"Passive name",pdesc:"Passive description",pcd:"Passive cooldown (seconds)",aname:"Active name",adesc:"Active description",acd:"Active cooldown (seconds)"}[kind]);
   document.body.appendChild(el);
   inl={el, kind, k, id, pi};
   el.focus();
-  if(kind==="name"||kind==="pname"||kind==="pdesc"){ const n=el.value.length; try{ el.setSelectionRange(n,n); }catch(err){} }
+  if(kind==="name"||kind==="pname"||kind==="pdesc"||kind==="aname"||kind==="adesc"){ const n=el.value.length; try{ el.setSelectionRange(n,n); }catch(err){} }
   else if(el.select) el.select();
-  if(kind==="name"||kind==="pname"){ const base=w; el.addEventListener("input",()=>{ el.style.width=base+"px"; el.style.width=Math.max(base, el.scrollWidth+10)+"px"; }); }
+  if(kind==="name"||kind==="pname"||kind==="aname"){ const base=w; el.addEventListener("input",()=>{ el.style.width=base+"px"; el.style.width=Math.max(base, el.scrollWidth+10)+"px"; }); }
   el.addEventListener("keydown",ev=>{
     if(ev.key==="Escape"){ ev.preventDefault(); ev.stopPropagation(); endInline(false); }
-    else if(ev.key==="Enter" && !(kind==="pdesc" && ev.shiftKey)){ ev.preventDefault(); endInline(true); }
+    else if(ev.key==="Enter" && !((kind==="pdesc"||kind==="adesc") && ev.shiftKey)){ ev.preventDefault(); endInline(true); }
   });
   el.addEventListener("blur",()=>endInline(true));
   if(kind==="tier") el.addEventListener("change",()=>endInline(true));
@@ -1558,12 +1748,13 @@ function endInline(save){
   if(!inl) return; const {el, kind, k, id, pi}=inl; inl=null;
   const it=item(id);
   if(save && it){
-    const v=el.value;
+    const v=el.value; sealHistory();
     if(kind==="name"){ const n=v.trim(); if(n && n!==it.name){ const p={name:n}; if(!it.keyEdited) p.key=uniqueKeyFor(id,n); patch(id,p,0); } }
     else if(kind==="cost"){ if(v!=="" && num(v)!==num(it.cost)) patch(id,{cost:num(v)},0); }
     else if(kind==="tier"){ if(v!==it.tier) patch(id,{tier:v},0); }
     else if(kind==="stat"){ if(v===""){ const st=Object.assign({},it.stats); delete st[k]; patch(id,{stats:st},0); } else if(num(v)!==num((it.stats||{})[k])) patch(id,{stats:Object.assign({},it.stats,{[k]:num(v)})},0); }
     else if(kind==="pcd"){ const list=passivesOf(it).map(x=>Object.assign({},x)); const n=v===""?0:Math.max(0,num(v)); if(list[pi] && n!==num(list[pi].cd)){ list[pi].cd=n; setPassives(id,list); } }
+    else if(kind==="aname"||kind==="adesc"){ const key=kind==="aname"?"name":"desc"; const nv=kind==="aname"?v.trim():v; if(nv!==((it.active||{})[key]||"")) patch(id,{active:Object.assign({},it.active,{[key]:nv})},0); }
     else if(kind==="acd"){ const n=Math.max(0,num(v)); if(n!==num((it.active||{}).cooldown)) patch(id,{active:Object.assign({},it.active,{cooldown:n})},0); }
     else if(kind==="pname"||kind==="pdesc"){ const list=passivesOf(it).map(x=>Object.assign({},x)); const key=kind==="pname"?"name":"desc"; if(list[pi] && v!==list[pi][key]){ list[pi][key]=kind==="pname"?v.trim():v; setPassives(id,list); } }
     inspFor=null;
@@ -2408,7 +2599,7 @@ function drawGold(){
   const rows=STATS.filter(st=>!st.noPrice).map(st=>{
     const cands=allItems().filter(i=>num((i.stats||{})[st.k])>0&&num(i.cost)>0).sort((a,b)=>num(a.cost)-num(b.cost));
     const cur=ref[st.k]||"auto"; const g=goldValue(st.k); const au=autoRef(st.k);
-    return `<tr><td><b>${st.label}</b>${st.pct?" %":""}</td>
+    return `<tr><td>${sic(st.k)}<b>${st.label}</b>${st.pct?" %":""}</td>
       <td><select class="field" data-gref="${st.k}" ${ro}>
         <option value="auto" ${cur==="auto"?"selected":""}>Auto${au?` · ${esc(au.name)}`:" · no pure T1 item"}</option>
         ${cands.map(i=>`<option value="${i.id}" ${cur===i.id?"selected":""}>${esc(i.name)} (${TIER_LABEL[i.tier]}, ${fmt(num(i.cost))}g / ${num(i.stats[st.k])})</option>`).join("")}
