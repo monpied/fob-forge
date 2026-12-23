@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 67,
- "publishedAt": 1797994163453,
+ "version": 68,
+ "publishedAt": 1797994202421,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -104,7 +104,7 @@
    "cost": 6000,
    "iconId": "",
    "stats": {
-    "damage": 100,
+    "damage": 130,
     "health": 1650
    },
    "components": [
@@ -1780,6 +1780,24 @@
   }
  ],
  "releases": [
+  {
+   "version": 68,
+   "publishedAt": 1797994202421,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Big Ol'Trusty Mace",
+      "lines": [
+       "Damage 100 → 130"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 67,
    "publishedAt": 1797994163453,
