@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 83,
- "publishedAt": 1798050620275,
+ "version": 84,
+ "publishedAt": 1798050956344,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -189,8 +189,8 @@
   },
   {
    "id": "c8e536b536134258",
-   "name": "Blood Crystal",
-   "key": "blood_crystal",
+   "name": "Blood Jewel",
+   "key": "blood_jewel",
    "keyEdited": false,
    "tier": "advanced",
    "category": "Mage",
@@ -2253,6 +2253,36 @@
   }
  ],
  "releases": [
+  {
+   "version": 84,
+   "publishedAt": 1798050956344,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Blood Jewel",
+      "lines": [
+       "renamed from Blood Crystal"
+      ]
+     },
+     {
+      "name": "Null Core",
+      "lines": [
+       "recipe: Blood Crystal, Orb of Darkness → Blood Jewel, Orb of Darkness"
+      ]
+     },
+     {
+      "name": "Orb of Darkness",
+      "lines": [
+       "recipe: Blood Crystal, Unstable Crystal → Blood Jewel, Unstable Crystal"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 83,
    "publishedAt": 1798050620275,
