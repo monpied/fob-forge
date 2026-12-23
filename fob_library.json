@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 89,
- "publishedAt": 1798067822277,
+ "version": 90,
+ "publishedAt": 1798069916604,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -542,7 +542,7 @@
    "categories": [
     "Deadeye"
    ],
-   "cost": 2900,
+   "cost": 3500,
    "iconId": "",
    "stats": {
     "damage": 40,
@@ -552,14 +552,19 @@
    "components": [],
    "passives": [
     {
-     "name": "Explosive speed",
-     "desc": "While moving charge your next attack to explode for 120% of your attack's damage to the target and everything close",
-     "unique": false
+     "name": "Feverish",
+     "desc": "Build up <font color='#b4560c'>Fever</font> as you're moving and attacking.\nYou gain one fever per attack or per 100 units travelled.\nMaximum 10.",
+     "unique": true
+    },
+    {
+     "name": "Smithereens",
+     "desc": "Once <font color='#b4560c'>Fever</font> is at maximum stacks, your next basic attack will cause an explosion.\n\nThe explosion hits the target and everyone within 200 units for 120% of the Attack's damage.",
+     "unique": true
     }
    ],
    "passive": {
-    "name": "Explosive speed",
-    "desc": "While moving charge your next attack to explode for 120% of your attack's damage to the target and everything close"
+    "name": "Feverish",
+    "desc": "Build up <font color='#b4560c'>Fever</font> as you're moving and attacking.\nYou gain one fever per attack or per 100 units travelled.\nMaximum 10."
    },
    "active": {
     "on": false,
@@ -939,7 +944,7 @@
     "range": 0
    },
    "values": [],
-   "lore": "\"The heart is what make a Hero\" -Balthazar The HopeBringer",
+   "lore": "\"The heart is what makes a Hero\" \n-Balthazar The Hopebringer",
    "createdAt": 1793503622163,
    "updatedAt": 1793503622163,
    "dotaId": 8036,
@@ -2315,6 +2320,33 @@
   }
  ],
  "releases": [
+  {
+   "version": 90,
+   "publishedAt": 1798069916604,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Crystalpowder Cannon",
+      "lines": [
+       "cost 2,900 → 3,500",
+       "new unique passive: Feverish",
+       "new unique passive: Smithereens",
+       "passive removed: Explosive speed"
+      ]
+     },
+     {
+      "name": "Heart of a Hero",
+      "lines": [
+       "lore updated"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 89,
    "publishedAt": 1798067822277,
