@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 80,
- "publishedAt": 1798047776783,
+ "version": 81,
+ "publishedAt": 1798047789604,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -1633,9 +1633,7 @@
    "categories": [],
    "cost": 6666,
    "iconId": "",
-   "stats": {
-    "damage": 5
-   },
+   "stats": {},
    "components": [],
    "passive": {
     "name": "Stonks",
@@ -2007,6 +2005,24 @@
   }
  ],
  "releases": [
+  {
+   "version": 81,
+   "publishedAt": 1798047789604,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "The Jokester Mask",
+      "lines": [
+       "no longer gives Damage"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 80,
    "publishedAt": 1798047776783,
