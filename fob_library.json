@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 75,
- "publishedAt": 1797998816538,
+ "version": 76,
+ "publishedAt": 1798002573357,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -906,35 +906,36 @@
   },
   {
    "id": "c2639fb3ba6e4bf5",
-   "name": "Hope&despair",
-   "key": "hopedespair",
+   "name": "Hope & Despair",
+   "key": "hope_despair",
    "keyEdited": false,
    "tier": "mythic",
    "category": "Fighter",
-   "cost": 8375,
+   "cost": 8750,
    "iconId": "",
    "stats": {
     "damage": 110,
     "attack_speed": 30,
-    "armor": 15,
-    "lifesteal": 25
+    "armor": 18,
+    "lifesteal": 30,
+    "health": 850
    },
    "components": [
     "7ff75bf3f1eb4925",
     "c92f43f61d8044c0"
    ],
    "passive": {
-    "name": "New passive",
-    "desc": ""
+    "name": "Exsanguinate Hope",
+    "desc": "Convert excess Lifesteal into a shield with a maximum equals to 100% of your Damage."
    },
    "active": {
-    "on": false,
-    "name": "",
-    "desc": "",
     "behavior": "no_target",
-    "cooldown": 20,
+    "cooldown": 30,
     "mana": 0,
-    "range": 0
+    "range": 0,
+    "desc": "For the next 5 seconds, convert 15% of the damage taken into a shield that lasts until broken or Rejuvenate Despair is used again.",
+    "on": true,
+    "name": "Rejuvenate Despair"
    },
    "values": [],
    "lore": "",
@@ -944,8 +945,8 @@
    "dotaId": 8048,
    "passives": [
     {
-     "name": "New passive",
-     "desc": "",
+     "name": "Exsanguinate Hope",
+     "desc": "Convert excess Lifesteal into a shield with a maximum equals to 100% of your Damage.",
      "unique": false
     }
    ]
@@ -1787,7 +1788,7 @@
     {
      "name": "Current Discharge",
      "desc": "Hitting an enemy with a spell will hit twice at 10% efficiency, prioritizing another nearby enemy unit.",
-     "unique": false,
+     "unique": true,
      "cd": 30
     }
    ]
@@ -1813,14 +1814,14 @@
    ],
    "passives": [
     {
-     "name": "Wisdom in battle",
-     "desc": "Gain a global damage amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. ",
-     "unique": false
+     "name": "Wisdom in Battle",
+     "desc": "Gain a Global Damage Amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. ",
+     "unique": true
     }
    ],
    "passive": {
-    "name": "Wisdom in battle",
-    "desc": "Gain a global damage amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. "
+    "name": "Wisdom in Battle",
+    "desc": "Gain a Global Damage Amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. "
    },
    "active": {
     "on": false,
@@ -1858,14 +1859,14 @@
    ],
    "passives": [
     {
-     "name": ".... yet i feel so strong.",
-     "desc": "Gain a global damage amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. At maximum stacks, ignores 20% of the enemy's magic resistance until you are 3 seconds out of combat.",
+     "name": "Yet I feel so strong..",
+     "desc": "Gain a Global Damage Amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. At maximum stacks, ignores 20% of the enemy's magic resistance until you are 3 seconds out of combat.",
      "unique": true
     }
    ],
    "passive": {
-    "name": ".... yet i feel so strong.",
-    "desc": "Gain a global damage amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. At maximum stacks, ignores 20% of the enemy's magic resistance until you are 3 seconds out of combat."
+    "name": "Yet I feel so strong..",
+    "desc": "Gain a Global Damage Amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. At maximum stacks, ignores 20% of the enemy's magic resistance until you are 3 seconds out of combat."
    },
    "active": {
     "on": false,
@@ -1904,7 +1905,7 @@
     {
      "name": "Void magic",
      "desc": "Your spell damage bypasses 15% of the enemy's magic resistance",
-     "unique": false
+     "unique": true
     }
    ],
    "passive": {
@@ -1912,13 +1913,13 @@
     "desc": "Your spell damage bypasses 15% of the enemy's magic resistance"
    },
    "active": {
-    "on": false,
-    "name": "",
-    "desc": "",
     "behavior": "no_target",
     "cooldown": 20,
     "mana": 0,
-    "range": 0
+    "range": 0,
+    "name": "",
+    "desc": "",
+    "on": false
    },
    "values": [],
    "lore": "",
@@ -2001,6 +2002,58 @@
   }
  ],
  "releases": [
+  {
+   "version": 76,
+   "publishedAt": 1798002573357,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Hope & Despair",
+      "lines": [
+       "renamed from Hope&despair",
+       "cost 8,375 → 8,750",
+       "Armor 15 → 18",
+       "Lifesteal 25% → 30%",
+       "now gives +850 Health",
+       "new passive: Exsanguinate Hope",
+       "passive removed: New passive",
+       "new active: Rejuvenate Despair"
+      ]
+     },
+     {
+      "name": "Unstable Crystal",
+      "lines": [
+       "Current Discharge is now unique"
+      ]
+     },
+     {
+      "name": "Veteran's wisdom",
+      "lines": [
+       "new unique passive: Wisdom in Battle",
+       "passive removed: Wisdom in battle"
+      ]
+     },
+     {
+      "name": "Void Husk",
+      "lines": [
+       "new unique passive: Yet I feel so strong..",
+       "passive removed: .... yet i feel so strong."
+      ]
+     },
+     {
+      "name": "Void magic",
+      "lines": [
+       "Void magic is now unique",
+       "active removed"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 75,
    "publishedAt": 1797998816538,
