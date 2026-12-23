@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 86,
- "publishedAt": 1798063920868,
+ "version": 87,
+ "publishedAt": 1798064267939,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -16,7 +16,8 @@
    "move_speed": "8ee0f6d6ff074b96",
    "cdr": "ced8bccf53e6423e",
    "mana": "manual",
-   "mana_regen": "fd3b85afccdd4e98"
+   "mana_regen": "fd3b85afccdd4e98",
+   "crit_mult": "manual"
   },
   "goldManual": {
    "affinity": 20,
@@ -26,7 +27,8 @@
    "magic_resist": 40,
    "attack_speed": 25,
    "mana": 1,
-   "mana_regen": 55
+   "mana_regen": 55,
+   "crit_mult": 30
   },
   "bands": {
    "advanced": [
@@ -1541,7 +1543,7 @@
    "tier": "component",
    "category": "",
    "categories": [],
-   "cost": 1100,
+   "cost": 1075,
    "iconId": "",
    "stats": {
     "affinity": 55
@@ -2255,6 +2257,24 @@
   }
  ],
  "releases": [
+  {
+   "version": 87,
+   "publishedAt": 1798064267939,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Pristine Crystal",
+      "lines": [
+       "cost 1,100 → 1,075"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 86,
    "publishedAt": 1798063920868,
