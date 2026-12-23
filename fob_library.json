@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 74,
- "publishedAt": 1797998740964,
+ "version": 75,
+ "publishedAt": 1797998816538,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -1800,7 +1800,7 @@
    "tier": "legendary",
    "category": "",
    "categories": [],
-   "cost": 2600,
+   "cost": 2900,
    "iconId": "",
    "stats": {
     "affinity": 50,
@@ -2001,6 +2001,24 @@
   }
  ],
  "releases": [
+  {
+   "version": 75,
+   "publishedAt": 1797998816538,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Veteran's wisdom",
+      "lines": [
+       "cost 2,600 → 2,900"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 74,
    "publishedAt": 1797998740964,
