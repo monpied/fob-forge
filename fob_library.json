@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 61,
- "publishedAt": 1797981537642,
+ "version": 62,
+ "publishedAt": 1797986220465,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -1060,7 +1060,7 @@
    ],
    "passive": {
     "name": "Brain Power",
-    "desc": "Gain 2 intellect on Hero kill (max 30) (Keep the stack from Brain Amalgam)"
+    "desc": "Gain 2 growth on Hero kill (max 30) (Keep the stack from Brain Amalgam)"
    },
    "active": {
     "on": false,
@@ -1075,7 +1075,14 @@
    "lore": "Surely this one will make me smart enough...",
    "createdAt": 1793508293122,
    "updatedAt": 1793508293122,
-   "dotaId": 8064
+   "dotaId": 8064,
+   "passives": [
+    {
+     "name": "Brain Power",
+     "desc": "Gain 2 growth on Hero kill (max 30) (Keep the stack from Brain Amalgam)",
+     "unique": false
+    }
+   ]
   },
   {
    "id": "812c3ebe661c4ce0",
@@ -1307,7 +1314,7 @@
    ],
    "passive": {
     "name": "Brain Power",
-    "desc": "Gain 1 intellect on Hero kill (max 10)"
+    "desc": "Gain 1 growth on Hero kill (max 10)"
    },
    "active": {
     "on": false,
@@ -1322,7 +1329,14 @@
    "lore": "If one crow isn't enough maybe three will?...",
    "createdAt": 1793508069547,
    "updatedAt": 1793508069547,
-   "dotaId": 8062
+   "dotaId": 8062,
+   "passives": [
+    {
+     "name": "Brain Power",
+     "desc": "Gain 1 growth on Hero kill (max 10)",
+     "unique": false
+    }
+   ]
   },
   {
    "id": "4e01b8fd4e144927",
@@ -1448,6 +1462,30 @@
   }
  ],
  "releases": [
+  {
+   "version": 62,
+   "publishedAt": 1797986220465,
+   "by": "HeavensDao",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Omniscient Brain ",
+      "lines": [
+       "Brain Power reworked"
+      ]
+     },
+     {
+      "name": "Smart Organoid",
+      "lines": [
+       "Brain Power reworked"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 61,
    "publishedAt": 1797981537642,
