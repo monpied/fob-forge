@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 71,
- "publishedAt": 1797996980532,
+ "version": 72,
+ "publishedAt": 1797997022911,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -980,12 +980,12 @@
     {
      "name": "You cannot regenerate life",
      "desc": "",
-     "unique": false
+     "unique": true
     },
     {
      "name": "Your spell damage bypasses 20% of the ennemy magic resistance",
      "desc": "",
-     "unique": false
+     "unique": true
     }
    ],
    "passive": {
@@ -1878,6 +1878,25 @@
   }
  ],
  "releases": [
+  {
+   "version": 72,
+   "publishedAt": 1797997022911,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Infinite Gloom",
+      "lines": [
+       "You cannot regenerate life is now unique",
+       "Your spell damage bypasses 20% of the ennemy magic resistance is now unique"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 71,
    "publishedAt": 1797996980532,
