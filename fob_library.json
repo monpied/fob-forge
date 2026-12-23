@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 73,
- "publishedAt": 1797997252070,
+ "version": 74,
+ "publishedAt": 1797998740964,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -709,15 +709,9 @@
     "40f8a46fa6fe4c6e",
     "40f8a46fa6fe4c6e"
    ],
-   "passives": [
-    {
-     "name": "Your spell damage bypasses 10% of the ennemy magic resistance",
-     "desc": "",
-     "unique": false
-    }
-   ],
+   "passives": [],
    "passive": {
-    "name": "Your spell damage bypasses 10% of the ennemy magic resistance",
+    "name": "",
     "desc": ""
    },
    "active": {
@@ -980,11 +974,6 @@
     {
      "name": "I feel old....",
      "desc": "You cannot regenerate life",
-     "unique": true
-    },
-    {
-     "name": "Yet i am so strong....",
-     "desc": "Your spell damage bypasses 20% of the ennemy magic resistance",
      "unique": true
     }
    ],
@@ -1804,6 +1793,140 @@
    ]
   },
   {
+   "id": "004432ee18454c8e",
+   "name": "Veteran's wisdom",
+   "key": "veterans_wisdom",
+   "keyEdited": false,
+   "tier": "legendary",
+   "category": "",
+   "categories": [],
+   "cost": 2600,
+   "iconId": "",
+   "stats": {
+    "affinity": 50,
+    "health": 1300
+   },
+   "components": [
+    "40f8a46fa6fe4c6e",
+    "40f8a46fa6fe4c6e",
+    "aa76f80ceeca48c1"
+   ],
+   "passives": [
+    {
+     "name": "Wisdom in battle",
+     "desc": "Gain a global damage amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. ",
+     "unique": false
+    }
+   ],
+   "passive": {
+    "name": "Wisdom in battle",
+    "desc": "Gain a global damage amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. "
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "",
+   "createdAt": 1797998344699,
+   "updatedAt": 1797998344699,
+   "dotaId": 8114
+  },
+  {
+   "id": "f72893cb28f84527",
+   "name": "Void Husk",
+   "key": "void_husk",
+   "keyEdited": false,
+   "tier": "mythic",
+   "category": "",
+   "categories": [],
+   "cost": 7500,
+   "iconId": "",
+   "stats": {
+    "health": 1400,
+    "armor": 20,
+    "affinity": 100
+   },
+   "components": [
+    "6f0960960b81405c",
+    "004432ee18454c8e"
+   ],
+   "passives": [
+    {
+     "name": ".... yet i feel so strong.",
+     "desc": "Gain a global damage amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. At maximum stacks, ignores 20% of the enemy's magic resistance until you are 3 seconds out of combat.",
+     "unique": true
+    }
+   ],
+   "passive": {
+    "name": ".... yet i feel so strong.",
+    "desc": "Gain a global damage amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. At maximum stacks, ignores 20% of the enemy's magic resistance until you are 3 seconds out of combat."
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "",
+   "createdAt": 1797997316375,
+   "updatedAt": 1797997316375,
+   "dotaId": 8110
+  },
+  {
+   "id": "6f0960960b81405c",
+   "name": "Void magic",
+   "key": "void_magic",
+   "keyEdited": false,
+   "tier": "legendary",
+   "category": "",
+   "categories": [],
+   "cost": 3000,
+   "iconId": "",
+   "stats": {
+    "armor": 20,
+    "affinity": 50
+   },
+   "components": [
+    "19c10af55ebc4d60",
+    "aa76f80ceeca48c1"
+   ],
+   "passives": [
+    {
+     "name": "Void magic",
+     "desc": "Your spell damage bypasses 15% of the enemy's magic resistance",
+     "unique": false
+    }
+   ],
+   "passive": {
+    "name": "Void magic",
+    "desc": "Your spell damage bypasses 15% of the enemy's magic resistance"
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "",
+   "createdAt": 1797997860739,
+   "updatedAt": 1797997860739,
+   "dotaId": 8112
+  },
+  {
    "id": "977bf17e434841c2",
    "name": "Winged Switchblade",
    "key": "winged_switchblade",
@@ -1878,6 +2001,34 @@
   }
  ],
  "releases": [
+  {
+   "version": 74,
+   "publishedAt": 1797998740964,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [
+     "Veteran's wisdom",
+     "Void Husk",
+     "Void magic"
+    ],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Growing Darkness",
+      "lines": [
+       "passive removed: Your spell damage bypasses 10% of the ennemy magic resistance"
+      ]
+     },
+     {
+      "name": "Infinite Gloom",
+      "lines": [
+       "passive removed: Yet i am so strong...."
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 73,
    "publishedAt": 1797997252070,
