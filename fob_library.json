@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 63,
- "publishedAt": 1797988277698,
+ "version": 64,
+ "publishedAt": 1797989347892,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -437,20 +437,22 @@
    "keyEdited": false,
    "tier": "legendary",
    "category": "Fighter",
-   "cost": 2500,
+   "cost": 4050,
    "iconId": "",
    "stats": {
-    "damage": 20,
+    "damage": 50,
     "attack_speed": 25,
-    "move_speed": 10
+    "lifesteal": 25
    },
    "components": [
-    "ee9fbc4c9b40401c",
-    "db3b2bc3c5304cb0"
+    "7ddf1e47c2d7426a",
+    "7ddf1e47c2d7426a",
+    "b7d7fa84fe9741b9",
+    "b7d7fa84fe9741b9"
    ],
    "passive": {
-    "name": "bloodbath",
-    "desc": "20% attack lifesteal and another 10%lifesteal store healt in a bank that is given on kills(the bank last 15 seconds if not filled) "
+    "name": "Bloodbath",
+    "desc": "Gain an additional 10% Lifesteal that stores the health gained in a bank that is withdrawn on kill  (You lose the health bank if you haven't stolen life in the past 10 seconds.)"
    },
    "active": {
     "on": false,
@@ -469,6 +471,13 @@
    "dotaId": 8052,
    "categories": [
     "Fighter"
+   ],
+   "passives": [
+    {
+     "name": "Bloodbath",
+     "desc": "Gain an additional 10% Lifesteal that stores the health gained in a bank that is withdrawn on kill  (You lose the health bank if you haven't stolen life in the past 10 seconds.)",
+     "unique": false
+    }
    ]
   },
   {
@@ -815,33 +824,44 @@
    "keyEdited": false,
    "tier": "legendary",
    "category": "",
-   "cost": 2500,
+   "cost": 3400,
    "iconId": "",
    "stats": {
-    "damage": 30,
-    "health": 100,
-    "armor": 8
+    "damage": 50,
+    "health": 700,
+    "armor": 15
    },
-   "components": [],
+   "components": [
+    "19c10af55ebc4d60",
+    "d4e0e8cc72e64cad",
+    "9076ab3b19f2461a"
+   ],
    "passive": {
-    "name": "",
-    "desc": ""
+    "name": "Indomitable Will",
+    "desc": "Store 5% of the damage you take to your health in the form of Valor. Your maximum Valor equals two 200% of your maximum health."
    },
    "active": {
-    "on": false,
-    "name": "",
-    "desc": "",
     "behavior": "no_target",
     "cooldown": 20,
     "mana": 0,
-    "range": 0
+    "range": 0,
+    "name": "Remember your promise",
+    "desc": "Trade your Valor into a Shield. The shield starts decaying if you haven't taken damage for 10 seconds over 5 seconds.",
+    "on": true
    },
    "values": [],
    "lore": "",
    "createdAt": 1793504293895,
    "updatedAt": 1793504293895,
    "iconData": "data:image/png;base64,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",
-   "dotaId": 8050
+   "dotaId": 8050,
+   "passives": [
+    {
+     "name": "Indomitable Will",
+     "desc": "Store 5% of the damage you take to your health in the form of Valor. Your maximum Valor equals two 200% of your maximum health.",
+     "unique": true
+    }
+   ]
   },
   {
    "id": "c2639fb3ba6e4bf5",
@@ -929,7 +949,7 @@
    "iconId": "",
    "stats": {
     "attack_speed": 25,
-    "damage": 25,
+    "damage": 20,
     "affinity": 80
    },
    "components": [
@@ -1753,6 +1773,48 @@
   }
  ],
  "releases": [
+  {
+   "version": 64,
+   "publishedAt": 1797989347892,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Despair",
+      "lines": [
+       "cost 2,500 → 4,050",
+       "Damage 20 → 50",
+       "no longer gives Move Speed",
+       "now gives +25% Lifesteal",
+       "recipe: Farmer's Lost Hacky, Handy Whetstone → Cafi Bean ×2, Torturer's Pickaxe ×2",
+       "new passive: Bloodbath",
+       "passive removed: bloodbath"
+      ]
+     },
+     {
+      "name": "Hope",
+      "lines": [
+       "cost 2,500 → 3,400",
+       "Damage 30 → 50",
+       "Health 100 → 700",
+       "Armor 8 → 15",
+       "recipe: bought outright → Heart of a Hero, Mass-Produced Armor, Withered Blade",
+       "new unique passive: Indomitable Will",
+       "new active: Remember your promise"
+      ]
+     },
+     {
+      "name": "Mana-Starved Blade",
+      "lines": [
+       "Damage 25 → 20"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 63,
    "publishedAt": 1797988277698,
