@@ -355,6 +355,25 @@ textarea.field{min-height:64px;resize:vertical;line-height:1.45}
 .x{background:none;border:0;color:var(--faint);font-size:16px;line-height:1;padding:2px 5px;border-radius:4px}
 .x:hover{color:var(--danger)}
 .statrow{display:grid;grid-template-columns:1fr 92px auto;gap:6px;align-items:center}
+.fmtbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:-2px}
+.fmtbar .sw{width:18px;height:18px;border-radius:4px;border:1px solid var(--line-2);background:var(--c);cursor:pointer;padding:0}
+.fmtbar .sw:hover,.fmtbar .sw:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+.fmtbar .pick{position:relative;overflow:hidden;background:conic-gradient(#e33,#ec3,#3c5,#3be,#73e,#e33)}
+.fmtbar .pick input{position:absolute;inset:-6px;opacity:0;cursor:pointer}
+.fmtbar .fb{height:20px;min-width:22px;padding:0 6px;border-radius:4px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--fg);font-size:12px;cursor:pointer}
+.fmtbar .fb:hover{border-color:var(--gold)}
+.gtip-wrap{overflow:hidden}
+.gtip{width:420px;box-sizing:border-box;padding:10px 12px;color:#232d39;font-family:"Radiance","Trebuchet MS","Segoe UI",sans-serif;
+  background:linear-gradient(#f8fafcfa,#dce3eafa);border:2px solid #f4f8fc;box-shadow:0 0 0 1px #4aa8de,0 0 16px 0 #16202caa;margin:2px 2px 18px}
+.gt-head{display:flex;align-items:center;margin-bottom:6px}
+.gt-icon{width:48px;height:48px;flex:none;border:2px solid #f4f8fc;box-shadow:0 0 0 1px #4aa8de;margin-right:8px;overflow:hidden;background:#16202c;display:grid;place-items:center}
+.gt-icon img{width:100%;height:100%;object-fit:cover}
+.gt-icon span{color:#f4f8fc;font-size:9px;font-weight:700;text-align:center;padding:2px;line-height:1.1}
+.gt-title{flex:1;min-width:0}.gt-name{color:#16202c;font-size:19px;font-weight:700;line-height:1.15}.gt-level{font-size:13px;color:#6e7c8c}
+.gt-costs{text-align:right;color:#64738a;font-size:14px}
+.gt-desc{font-size:15px;line-height:1.3}.gt-h1{display:block;font-size:17px;font-weight:700;color:#16202c}
+.gt-lines{margin-top:8px}.gt-stat{font-size:15px;color:#232d39;margin-top:1px}
+.gt-lore{margin-top:6px;color:#6e7c8c;font-size:13px;font-style:italic}
 .sic{display:inline-block;flex:none;width:15px;height:15px;vertical-align:-3px;background:var(--stat-ic,#c8b48e);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 .node ul li .sic{align-self:center;margin-right:1px}
 .statrow .nm{display:flex;align-items:center;gap:7px} .statrow .sic{width:17px;height:17px}
@@ -789,9 +808,19 @@ const setPassives = (id, list, delay=0) => { const real=list.filter(p=>p.name||p
 const uniqueKey = p => slug(p.name||"passive");
 const fmtCd = v => { const n=num(v); return (Number.isInteger(n)?n:n.toFixed(1))+"s"; };
 
+// Descriptions may hold the few tags Dota tooltips understand: <font color='#rrggbb'>, <b>, <i>, <br>.
+// Everything else stays escaped text.
+function richText(text){
+  return esc(text||"")
+    .replace(/&lt;font color=(?:&#39;|&quot;)(#[0-9a-fA-F]{3,8})(?:&#39;|&quot;)&gt;/g,'<font color="$1">')
+    .replace(/&lt;\/font&gt;/g,"</font>")
+    .replace(/&lt;(\/?)(b|i)&gt;/g,"<$1$2>")
+    .replace(/&lt;br\s*\/?&gt;/g,"<br>");
+}
+const plainText = t => String(t||"").replace(/<\/?(font|b|i)[^>]*>/g,"").replace(/<br\s*\/?>/g," ");
 function fillValues(it, text){
   const vals={}; (it.values||[]).forEach(v=>{ if(v.key) vals[v.key]=v.value; });
-  return esc(text||"").replace(/%([\w]+)%/g,(m,k)=>k in vals?`<b>${esc(vals[k])}</b>`:m).replace(/\n/g,"<br>");
+  return richText(text).replace(/%([\w]+)%/g,(m,k)=>k in vals?`<b>${esc(vals[k])}</b>`:m).replace(/\n/g,"<br>");
 }
 const recipeCount = (itemId, compId) => (((item(itemId)||{}).components)||[]).filter(x=>x===compId).length;
 function countBy(arr){ const m={}; arr.forEach(x=>m[x]=(m[x]||0)+1); return m; }
@@ -1056,8 +1085,8 @@ function drawGraph(){
     const ed=canEdit();
     const comb=(it.components||[]).length ? num(it.cost)-compCost(it) : null;
     const fx=[];
-    passivesOf(it).forEach((pa,pi)=>fx.push(`<div class="n-pas">${ed?`<button class="nx" data-nact="rmpas" data-i="${pi}" title="Remove this passive" aria-label="Remove ${esc(pa.name||"passive")}">×</button>`:""}<div class="n-pas-h"><em${pa.unique?' class="u"':""}${ed?` data-nact="uniq" data-i="${pi}" title="Click to make it ${pa.unique?"stack normally":"unique"}"`:""}>${pa.unique?"Unique passive":"Passive"}</em><span data-edit="pname" data-i="${pi}">${esc(pa.name||"Unnamed")}</span>${num(pa.cd)?`<span class="cdchip" data-edit="pcd" data-i="${pi}" title="Cooldown">⟳ ${fmtCd(pa.cd)}</span>`:ed?`<span class="cdchip add" data-edit="pcd" data-i="${pi}" title="Add a cooldown">⟳ +</span>`:""}</div>${pa.desc?`<p data-edit="pdesc" data-i="${pi}" title="${esc(pa.desc)}">${fillValues(it,pa.desc)}</p>`:ed?`<p class="ph" data-edit="pdesc" data-i="${pi}">Add a description…</p>`:""}</div>`));
-    if(it.active && it.active.on) fx.push(`<div class="n-pas n-act">${ed?`<button class="nx" data-nact="rmact" title="Remove the active" aria-label="Remove the active">×</button>`:""}<div class="n-pas-h"><em>Active</em><span data-edit="aname">${esc(it.active.name||"Unnamed")}</span><span class="cdchip" data-edit="acd" title="Cooldown">⟳ ${fmtCd(it.active.cooldown)}</span></div>${it.active.desc?`<p data-edit="adesc" title="${esc(it.active.desc)}">${fillValues(it,it.active.desc)}</p>`:ed?`<p class="ph" data-edit="adesc">Add a description…</p>`:""}</div>`);
+    passivesOf(it).forEach((pa,pi)=>fx.push(`<div class="n-pas">${ed?`<button class="nx" data-nact="rmpas" data-i="${pi}" title="Remove this passive" aria-label="Remove ${esc(pa.name||"passive")}">×</button>`:""}<div class="n-pas-h"><em${pa.unique?' class="u"':""}${ed?` data-nact="uniq" data-i="${pi}" title="Click to make it ${pa.unique?"stack normally":"unique"}"`:""}>${pa.unique?"Unique passive":"Passive"}</em><span data-edit="pname" data-i="${pi}">${esc(pa.name||"Unnamed")}</span>${num(pa.cd)?`<span class="cdchip" data-edit="pcd" data-i="${pi}" title="Cooldown">⟳ ${fmtCd(pa.cd)}</span>`:ed?`<span class="cdchip add" data-edit="pcd" data-i="${pi}" title="Add a cooldown">⟳ +</span>`:""}</div>${pa.desc?`<p data-edit="pdesc" data-i="${pi}" title="${esc(plainText(pa.desc))}">${fillValues(it,pa.desc)}</p>`:ed?`<p class="ph" data-edit="pdesc" data-i="${pi}">Add a description…</p>`:""}</div>`));
+    if(it.active && it.active.on) fx.push(`<div class="n-pas n-act">${ed?`<button class="nx" data-nact="rmact" title="Remove the active" aria-label="Remove the active">×</button>`:""}<div class="n-pas-h"><em>Active</em><span data-edit="aname">${esc(it.active.name||"Unnamed")}</span><span class="cdchip" data-edit="acd" title="Cooldown">⟳ ${fmtCd(it.active.cooldown)}</span></div>${it.active.desc?`<p data-edit="adesc" title="${esc(plainText(it.active.desc))}">${fillValues(it,it.active.desc)}</p>`:ed?`<p class="ph" data-edit="adesc">Add a description…</p>`:""}</div>`);
     const foot = n.path!=="r" && n.partCount
       ? `<div class="n-foot"><button data-toggle="${n.path}">${n.collapsed?`▸ Show ${n.partCount} part${n.partCount===1?"":"s"}`:"▾ Hide parts"}</button><button data-open="${n.item}" title="Open ${esc(it.name)}'s own build graph">Open ↗</button></div>`
       : n.path!=="r" ? `<div class="n-foot"><button data-open="${n.item}" title="Open ${esc(it.name)}'s own build graph">Open ↗</button></div>` : "";
@@ -1181,7 +1210,7 @@ function drawInspector(){
         <label class="cd-in" title="Cooldown in seconds; leave 0 for none">⟳<input class="field" type="number" min="0" step="0.5" data-pas="cd" data-i="${i}" value="${num(pa.cd)||""}" placeholder="0" aria-label="Cooldown (seconds)" ${ro}>s</label>
         <label class="toggle uniq-t" title="Unique: owning it twice, from two copies or two items with this passive, still gives the effect once"><input type="checkbox" data-pas="unique" data-i="${i}" ${pa.unique?"checked":""} ${ro}> Unique</label>
         ${canEdit()?`<button class="x" data-rmpas="${i}" aria-label="Remove ${esc(pa.name||"passive")}">×</button>`:""}</div>
-      <textarea class="field" data-pas="desc" data-i="${i}" placeholder="What it does. Use %value_name% to show a value from Values below." ${ro}>${esc(pa.desc)}</textarea></div>`).join("") || `<p class="note" style="margin:0">No passives.</p>`}
+      <textarea class="field" data-pas="desc" data-i="${i}" placeholder="What it does. Use %value_name% to show a value from Values below." ${ro}>${esc(pa.desc)}</textarea>${fmtBar()}</div>`).join("") || `<p class="note" style="margin:0">No passives.</p>`}
     ${canEdit()?`<button class="btn sm" data-act="addpas">+ Add passive</button>`:""}
     ${pas.some(pa=>pa.unique)?`<p class="note" style="margin:0">Unique passives with the same name never stack, even across different items.</p>`:""}
   </div>
@@ -1189,7 +1218,7 @@ function drawInspector(){
     <h4>Active <label class="toggle"><input type="checkbox" id="f-aon" ${a.on?"checked":""} ${ro}> Has an active</label></h4>
     ${a.on?`
     <input class="field" id="f-aname" placeholder="Active name" value="${esc(a.name)}" ${ro}>
-    <textarea class="field" id="f-adesc" placeholder="What it does when used" ${ro}>${esc(a.desc)}</textarea>
+    <textarea class="field" id="f-adesc" placeholder="What it does when used" ${ro}>${esc(a.desc)}</textarea>${fmtBar()}
     <label class="lbl">Targeting<select class="field" id="f-abeh" ${ro}>${Object.entries(BEHAVIORS).map(([k,[l]])=>`<option value="${k}" ${a.behavior===k?"selected":""}>${l}</option>`).join("")}</select></label>
     <div class="row3">
       <label class="lbl">Cooldown (s)<input class="field" type="number" min="0" step="0.5" id="f-acd" value="${num(a.cooldown)}" ${ro}></label>
@@ -1207,10 +1236,16 @@ function drawInspector(){
     <h4>Lore</h4>
     <textarea class="field" id="f-lore" placeholder="Flavor text shown at the bottom of the tooltip" ${ro}>${esc(it.lore)}</textarea>
   </div>
+  <div class="sec">
+    <h4>In-game tooltip</h4>
+    <div class="gtip-wrap" id="d-gtip"></div>
+    <p class="note" style="margin:0">How the shop and HUD tooltip shows this item (fob_hud.js), with Dota's fonts swapped for the browser's.</p>
+  </div>
   ${canEdit()?`<div class="sec"><button class="btn danger" data-act="delete">${S.armDelete?"Click again to delete "+esc(it.name)+" everywhere":"Delete item everywhere"}</button></div>`:""}`;
   updateDerived(it);
 }
 function updateDerived(it){
+  drawGameTip(it);
   const el = $("#d-cost"); if(!el) return;
   const cc = compCost(it), comb = num(it.cost)-cc;
   el.innerHTML = (it.components||[]).length
@@ -1230,6 +1265,60 @@ function updateDerived(it){
     <p class="note" style="margin:0">${verdict}${e.unpriced.length?` Not counted: ${esc(e.unpriced.join(", "))} (no gold value set).`:""}${num((it.stats||{}).growth)?` Growth (+${esc(it.stats.growth)}) is never priced.`:""}</p>`
     : `<p class="note" style="margin:0">${Object.keys(it.stats||{}).length?"None of this item's stats have a gold value yet.":"Add stats to see how much they're worth."} <button class="btn sm" data-act="gold">Set gold values</button></p>`);
 }
+
+// ---------- in-game tooltip preview ----------
+// Mirrors fob_hud.js FillItemTip + fob_hud.css .FhTip (Dec 2026): icon, name, "N gold", the active's cooldown and
+// mana, the description token (same text the exports write, see tipDescription), one row per stat, the lore.
+const FMT_COLORS = [["#a3131c","Physical (blood red)"],["#4aa8de","Magical (crystal blue)"],["#7a2fd0","Void (purple)"],
+  ["#1fa39a","Mana (teal)"],["#2a8a3a","Heal (green)"],["#8a6d00","Gold"],["#b4560c","Damage (orange)"],["#6a35c8","Affinity (violet)"]];
+const GT_STAT_COLORS = { affinity:"#6a35c8", crit_chance:"#b4560c", crit_mult:"#b4560c", damage:"#b4560c" };   // fob_hud.js ITEM_STAT_COLORS
+function fmtBar(){
+  if(!canEdit()) return "";
+  return `<div class="fmtbar" role="toolbar" aria-label="Text colour for the selected words">${FMT_COLORS.map(([c,l])=>`<button type="button" class="sw" data-fmt="${c}" style="--c:${c}" title="${l}" aria-label="${l}"></button>`).join("")}<label class="sw pick" title="Any colour"><input type="color" data-fmtpick value="#4aa8de" aria-label="Pick any colour"></label><button type="button" class="fb" data-fmt="b" title="Bold"><b>B</b></button><button type="button" class="fb" data-fmt="i" title="Italic"><i>I</i></button><button type="button" class="fb" data-fmt="clear" title="Remove colours and bold from the selection">Clear</button></div>`;
+}
+// The tooltip's description, exactly as the exports write it into the "_Description" token
+function tipDescription(it){
+  const parts=[];
+  if(it.active&&it.active.on) parts.push(`<h1>Active: ${it.active.name||"Active"}</h1>${it.active.desc||""}`);
+  passivesOf(it).forEach(pa=>{ if(pa.name) parts.push(`<h1>${pa.unique?"Unique Passive":"Passive"}: ${pa.name}</h1>${pa.desc||""}${num(pa.cd)?`<br><font color='#9b97b2'>Cooldown: ${fmtCd(pa.cd)}</font>`:""}`); });
+  return parts.join("<br><br>");
+}
+const gtFmt = v => { const a=Math.abs(v); return String(a>=100?Math.round(v):Math.round(v*10)/10); };
+function drawGameTip(it){
+  const box=$("#d-gtip"); if(!box) return;
+  const vals={}; (it.values||[]).forEach(v=>{ if(v.key) vals[v.key]=v.value; });
+  const desc=tipDescription(it);
+  const descHtml = desc ? richText(desc.replace(/<\/?h1>/g,m=>m==="<h1>"?"\u0001":"\u0002"))
+      .replace(/\u0001/g,'<span class="gt-h1">').replace(/\u0002/g,"</span>")
+      .replace(/%([A-Za-z0-9_]+)%/g,(m,k)=>`<b>${esc(k in vals?gtFmt(num(vals[k])):"0")}</b>`).replace(/%%/g,"%").replace(/\n/g,"<br>") : "";
+  const a=it.active&&it.active.on?it.active:null, src=iconSrc(it);
+  const rows=Object.entries(it.stats||{}).filter(([k,v])=>STAT[k]&&num(v)).map(([k,v])=>{ const s=STAT[k], c=GT_STAT_COLORS[k]||"#16202c";
+    return `<div class="gt-stat"><span style="color:${c}"><b>+${gtFmt(num(v))}${s.pct?"%":""}</b></span> ${esc(s.label)}</div>`; }).join("");
+  box.innerHTML=`<div class="gtip">
+    <div class="gt-head"><div class="gt-icon">${src?`<img src="${esc(src)}" alt="">`:`<span>${esc(it.name||"")}</span>`}</div>
+      <div class="gt-title"><div class="gt-name">${esc(it.name||"Unnamed")}</div><div class="gt-level">${num(it.cost)>0?`<span style="color:#8a6d00">${num(it.cost)} gold</span>`:""}</div></div>
+      <div class="gt-costs">${a&&num(a.cooldown)?`<div>Cooldown <b>${gtFmt(num(a.cooldown))}s</b></div>`:""}${a&&num(a.mana)?`<div>Mana <b>${gtFmt(num(a.mana))}</b></div>`:""}</div></div>
+    ${descHtml?`<div class="gt-desc">${descHtml}</div>`:""}
+    ${rows?`<div class="gt-lines">${rows}</div>`:""}
+    ${it.lore?`<div class="gt-lore">${richText(it.lore).replace(/\n/g,"<br>")}</div>`:""}
+  </div>`;
+  const tip=box.firstElementChild; tip.style.zoom=""; const w=box.clientWidth-6; if(w>0&&w<424) tip.style.zoom=(w/424).toFixed(3);
+}
+// colour / bold the selected words of a description field
+function applyFmt(bar, what){
+  const ta=bar.previousElementSibling; if(!ta||ta.tagName!=="TEXTAREA"||ta.disabled) return;
+  let a=ta.selectionStart, b=ta.selectionEnd; const v=ta.value;
+  if(a===b){ toast("Select some words in the description first"); ta.focus(); return; }
+  let sel=v.slice(a,b), out;
+  if(what==="clear") out=sel.replace(/<\/?(font|b|i)[^>]*>/g,"");
+  else if(what==="b"||what==="i") out=`<${what}>${sel}</${what}>`;
+  else out=`<font color='${what}'>${sel.replace(/<\/?font[^>]*>/g,"")}</font>`;
+  ta.focus(); ta.setRangeText(out,a,b,"select");
+  ta.dispatchEvent(new Event("input",{bubbles:true}));
+}
+document.addEventListener("mousedown",e=>{ if(e.target.closest(".fmtbar button")) e.preventDefault(); },true);  // keep the selection
+document.addEventListener("click",e=>{ const b=e.target.closest(".fmtbar [data-fmt]"); if(b) applyFmt(b.closest(".fmtbar"), b.dataset.fmt); });
+document.addEventListener("change",e=>{ if(e.target.matches("[data-fmtpick]")) applyFmt(e.target.closest(".fmtbar"), e.target.value); });
 
 // inspector events
 const insp = $("#insp");
@@ -2419,10 +2508,8 @@ function buildTokens(){
   sortedForExport().forEach(it=>{
     const key=fullKey(it), T="DOTA_Tooltip_ability_"+key;
     L.push(`\t${q(T)}\t${q(it.name)}`);
-    const parts=[];
-    if(it.active&&it.active.on) parts.push(`<h1>Active: ${it.active.name||"Active"}</h1>${it.active.desc||""}`);
-    passivesOf(it).forEach(pa=>{ if(pa.name) parts.push(`<h1>${pa.unique?"Unique Passive":"Passive"}: ${pa.name}</h1>${pa.desc||""}${num(pa.cd)?`<br><font color='#9b97b2'>Cooldown: ${fmtCd(pa.cd)}</font>`:""}`); });
-    if(parts.length) L.push(`\t${q(T+"_Description")}\t${q(parts.join("<br><br>"))}`);
+    const desc=tipDescription(it);
+    if(desc) L.push(`\t${q(T+"_Description")}\t${q(desc.replace(/\n/g,"<br>"))}`);
     if(it.lore) L.push(`\t${q(T+"_Lore")}\t${q(it.lore)}`);
     Object.entries(it.stats||{}).forEach(([k])=>{ const s=STAT[k]; if(s) L.push(`\t${q(T+"_"+s.kv)}\t${q((s.pct?"%+":"+")+s.label)}`); });
     if((it.components||[]).length) L.push(`\t${q("DOTA_Tooltip_ability_"+key.replace(/^item_/,"item_recipe_"))}\t${q(it.name+" Recipe")}`);
