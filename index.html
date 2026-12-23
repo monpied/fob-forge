@@ -923,6 +923,28 @@ function commitNudge(path,dx,dy){
   setGraphNudges(root,g);
   if(canEdit()) record({kind:"patch",col:"__layout",id:root,before,after:snap(g),fields:"layout"});
 }
+// Parts read left to right in the order you place them. Drag a card past a sibling and the recipe's order
+// changes with it. That order is saved with the item (so it's shared and published), and the in-game shop
+// tree shows the parts in the same order. The moved card snaps into its new slot.
+function reorderAfterDrag(path){
+  const pp=parentPath(path); if(!pp||!canEdit()) return;
+  const pid=itemAtPath(pp), par=item(pid); if(!par) return;
+  const comps=par.components||[]; if(comps.length<2) return;
+  const xs=comps.map((_,i)=>pos[pp+"."+i]); if(xs.some(p=>!p)) return;
+  const order=comps.map((_,i)=>i).sort((a,b)=>xs[a].x-xs[b].x||a-b);
+  if(order.every((v,i)=>v===i)) return;
+  const newIdx={}; order.forEach((oldI,newI)=>newIdx[oldI]=newI);
+  const root=S.open, before=snap(graphNudges()), g={}, pre=pp+".", moved=num(path.slice(pre.length).split(".")[0]);
+  for(const [k,v] of Object.entries(before)){
+    if(!k.startsWith(pre)){ g[k]=v; continue; }
+    const rest=k.slice(pre.length).split("."); rest[0]=String(newIdx[num(rest[0])]); g[pre+rest.join(".")]=v;
+  }
+  const mk=pre+newIdx[moved]; if(g[mk]){ g[mk]={x:0,y:g[mk].y}; if(!g[mk].y) delete g[mk]; }
+  setGraphNudges(root,g);
+  record({kind:"patch",col:"__layout",id:root,before,after:snap(g),fields:"layout"});
+  patch(pid,{components:order.map(i=>comps[i])},0);
+  if(S.selPath && S.selPath.startsWith(pre)){ const rest=S.selPath.slice(pre.length).split("."); rest[0]=String(newIdx[num(rest[0])]); S.selPath=pre+rest.join("."); }
+}
 // a part was removed at index idx under parent pp: drop its nudges and shift its later siblings'
 function shiftNudges(pp, idx){
   const g=graphNudges(), out={}, pre=pp+".";
@@ -1517,7 +1539,7 @@ stage.addEventListener("pointerup", e=>{
   }
   stage.classList.remove("panning");
   const d=drag; drag=null; if(!d) return;
-  if(d.moved && d.move && liveNudge){ const n=liveNudge; liveNudge=null; commitNudge(n.path,n.dx,n.dy); render(); return; }
+  if(d.moved && d.move && liveNudge){ const n=liveNudge; liveNudge=null; commitNudge(n.path,n.dx,n.dy); reorderAfterDrag(n.path); render(); return; }
   if(d.moved) return;
   const tog=d.target.closest&&d.target.closest("[data-toggle]");
   const op=d.target.closest&&d.target.closest("[data-open]");
