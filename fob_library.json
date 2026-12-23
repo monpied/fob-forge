@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 70,
- "publishedAt": 1797996878861,
+ "version": 71,
+ "publishedAt": 1797996980532,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -997,9 +997,9 @@
     "cooldown": 15,
     "mana": 0,
     "range": 0,
-    "desc": "",
+    "desc": "Your next spell cast creates a void clone copying your next spell cast at 50% effectiveness",
     "on": true,
-    "name": "Your next spell cast creates a void clone copying your next spell cast at 50% effectiveness"
+    "name": "Void incarnate"
    },
    "values": [],
    "lore": "",
@@ -1878,6 +1878,24 @@
   }
  ],
  "releases": [
+  {
+   "version": 71,
+   "publishedAt": 1797996980532,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Infinite Gloom",
+      "lines": [
+       "active reworked"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 70,
    "publishedAt": 1797996878861,
