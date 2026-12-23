@@ -898,17 +898,45 @@ const parentPath = path => path && path.includes(".") ? path.slice(0,path.lastIn
 
 // ---------- render ----------
 let raf=0, needFit=false, tree=[];
-// Cards you drag are nudged away from the automatic shop layout. The nudges are saved per graph in this
-// browser; moving a card moves the parts under it too.
+// Cards you drag are nudged away from the automatic layout; moving a card moves the parts under it too.
+// The arrangement is saved with the item itself (item.layout), so it's shared, published, and synced to the
+// in-game shop, which draws the recipe tree the same way:
+//   layout.n   = the nudges, per card path ("r.0.1" = 2nd part of the 1st part)
+//   layout.pos = where every card ends up, [x, y] in column widths from the top item's centre (for the game)
+// Before Dec 22 nudges lived only in this browser (localStorage); those still show until the graph's next edit,
+// which moves them into the item.
 let nudges={}; try{ nudges=JSON.parse(localStorage.getItem("fob-forge-layout")||"{}"); }catch(e){}
 let liveNudge=null, pendingPlace=null;   // {path,dx,dy} while a card is being dragged
-const graphNudges = () => nudges[S.open]||{};
+let layoutDirty=null;                    // graph whose card positions need saving for the game
+const graphNudges = () => { const it=item(S.open); return (it&&it.layout&&it.layout.n) || nudges[S.open] || {}; };
 function saveNudges(){ try{ localStorage.setItem("fob-forge-layout", JSON.stringify(nudges)); }catch(e){} }
-function setGraphNudges(root, v){ if(v&&Object.keys(v).length) nudges[root]=v; else delete nudges[root]; saveNudges(); }
+function setGraphNudges(root, v){
+  const has=v&&Object.keys(v).length, it=item(root);
+  if(it && canEdit() && S.viewing!=="published"){
+    if(nudges[root]){ delete nudges[root]; saveNudges(); }
+    quietly(()=>patchDoc("items",root,{layout: has?{n:snap(v), pos:(it.layout&&it.layout.pos)||null}:null},300));
+    layoutDirty=root;
+  } else { if(has) nudges[root]=v; else delete nudges[root]; saveNudges(); }   // read-only: this browser only
+}
 function pruneNudges(){
-  const g=graphNudges(); let changed=false;
+  const g=Object.assign({},graphNudges()); let changed=false;
   for(const k of Object.keys(g)) if(!itemAtPath(k)){ delete g[k]; changed=true; }
   if(changed) setGraphNudges(S.open,g);
+}
+// Card positions for the in-game shop, saved after the graph's layout changes, or when its recipe tree no
+// longer matches the saved positions. Only for items you've arranged; the others use the shop's own layout.
+const LAYOUT_UNIT = NODE_W+32;   // one column
+function saveShopPositions(){
+  const root=S.open, it=item(root); if(!it||!canEdit()||S.viewing==="published"||liveNudge) return;
+  const lay=it.layout; if(!lay||!lay.n||!Object.keys(lay.n).length) return;
+  if(tree.some(n=>n.collapsed||n.loop)) return;   // parts hidden: keep the last full positions
+  const r=pos.r; if(!r) return;
+  const out={};
+  for(const n of tree){ const p=pos[n.path]; if(!p) return;
+    out[n.path]=[+((p.x-r.x)/LAYOUT_UNIT).toFixed(3), +((p.y-r.y)/LAYOUT_UNIT).toFixed(3)]; }
+  const old=lay.pos||{}, keys=Object.keys(out);
+  const same=keys.length===Object.keys(old).length && keys.every(k=>old[k]&&Math.abs(old[k][0]-out[k][0])<0.02&&Math.abs(old[k][1]-out[k][1])<0.02);
+  if(!same) quietly(()=>patchDoc("items",root,{layout:{n:snap(lay.n), pos:out}},300));
 }
 function nudgeFor(path){
   const g=graphNudges(); let x=0,y=0; const segs=path.split(".");
@@ -1050,6 +1078,8 @@ function drawGraph(){
     g[pp.path]={x:Math.round(o.x+pp.x-p.x), y:Math.round(o.y+pp.y-p.y)}; setGraphNudges(S.open,g); layout(host);
   }
   drawEdges();
+  if(S.open){ const it=item(S.open), lp=it&&it.layout&&it.layout.pos;
+    if(layoutDirty===S.open || (it&&it.layout&&it.layout.n && (!lp || tree.length!==Object.keys(lp).length || tree.some(n=>!lp[n.path])))){ layoutDirty=null; saveShopPositions(); } }
   if(needFit && tree.length){ needFit=false; fit(); }
 }
 function relatedPaths(){
