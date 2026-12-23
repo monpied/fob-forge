@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 69,
- "publishedAt": 1797994619857,
+ "version": 70,
+ "publishedAt": 1797996878861,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -689,6 +689,53 @@
    "dotaId": 8092
   },
   {
+   "id": "937495585584488c",
+   "name": "Growing Darkness",
+   "key": "growing_darkness",
+   "keyEdited": false,
+   "tier": "legendary",
+   "category": "",
+   "categories": [],
+   "cost": 4000,
+   "iconId": "",
+   "stats": {
+    "affinity": 60,
+    "health": 800,
+    "magic_resist": 25
+   },
+   "components": [
+    "aa76f80ceeca48c1",
+    "15d20d7bcead438d",
+    "40f8a46fa6fe4c6e",
+    "40f8a46fa6fe4c6e"
+   ],
+   "passives": [
+    {
+     "name": "Your spell damage bypasses 10% of the ennemy magic resistance",
+     "desc": "",
+     "unique": false
+    }
+   ],
+   "passive": {
+    "name": "Your spell damage bypasses 10% of the ennemy magic resistance",
+    "desc": ""
+   },
+   "active": {
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0,
+    "desc": "",
+    "on": true,
+    "name": "Your next spell cast repeats the spell cast at 30% effectiveness"
+   },
+   "values": [],
+   "lore": "",
+   "createdAt": 1797995497461,
+   "updatedAt": 1797995497461,
+   "dotaId": 8108
+  },
+  {
    "id": "db3b2bc3c5304cb0",
    "active": {
     "behavior": "no_target",
@@ -908,6 +955,57 @@
      "unique": false
     }
    ]
+  },
+  {
+   "id": "28513aae67ef4f08",
+   "name": "Infinite Gloom",
+   "key": "infinite_gloom",
+   "keyEdited": false,
+   "tier": "mythic",
+   "category": "",
+   "categories": [],
+   "cost": 7500,
+   "iconId": "",
+   "stats": {
+    "affinity": 140,
+    "spell_lifesteal": 40,
+    "magic_resist": 25,
+    "health": 1500
+   },
+   "components": [
+    "812c3ebe661c4ce0",
+    "937495585584488c"
+   ],
+   "passives": [
+    {
+     "name": "You cannot regenerate life",
+     "desc": "",
+     "unique": false
+    },
+    {
+     "name": "Your spell damage bypasses 20% of the ennemy magic resistance",
+     "desc": "",
+     "unique": false
+    }
+   ],
+   "passive": {
+    "name": "You cannot regenerate life",
+    "desc": ""
+   },
+   "active": {
+    "behavior": "no_target",
+    "cooldown": 15,
+    "mana": 0,
+    "range": 0,
+    "desc": "",
+    "on": true,
+    "name": "Your next spell cast creates a void clone copying your next spell cast at 50% effectiveness"
+   },
+   "values": [],
+   "lore": "",
+   "createdAt": 1797994749556,
+   "updatedAt": 1797994749556,
+   "dotaId": 8106
   },
   {
    "id": "d541e7bab080407b",
@@ -1780,6 +1878,20 @@
   }
  ],
  "releases": [
+  {
+   "version": 70,
+   "publishedAt": 1797996878861,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [
+     "Growing Darkness",
+     "Infinite Gloom"
+    ],
+    "removed": [],
+    "changed": []
+   }
+  },
   {
    "version": 69,
    "publishedAt": 1797994619857,
