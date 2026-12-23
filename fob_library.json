@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 66,
- "publishedAt": 1797993846340,
+ "version": 67,
+ "publishedAt": 1797994163453,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -52,10 +52,10 @@
    "keyEdited": false,
    "tier": "legendary",
    "category": "Fighter",
-   "cost": 2000,
+   "cost": 2975,
    "iconId": "",
    "stats": {
-    "damage": 35,
+    "damage": 65,
     "health": 800
    },
    "components": [
@@ -1780,6 +1780,25 @@
   }
  ],
  "releases": [
+  {
+   "version": 67,
+   "publishedAt": 1797994163453,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Big Ol'Mace",
+      "lines": [
+       "cost 2,000 → 2,975",
+       "Damage 35 → 65"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 66,
    "publishedAt": 1797993846340,
