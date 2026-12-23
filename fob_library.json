@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 72,
- "publishedAt": 1797997022911,
+ "version": 73,
+ "publishedAt": 1797997252070,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -978,19 +978,19 @@
    ],
    "passives": [
     {
-     "name": "You cannot regenerate life",
-     "desc": "",
+     "name": "I feel old....",
+     "desc": "You cannot regenerate life",
      "unique": true
     },
     {
-     "name": "Your spell damage bypasses 20% of the ennemy magic resistance",
-     "desc": "",
+     "name": "Yet i am so strong....",
+     "desc": "Your spell damage bypasses 20% of the ennemy magic resistance",
      "unique": true
     }
    ],
    "passive": {
-    "name": "You cannot regenerate life",
-    "desc": ""
+    "name": "I feel old....",
+    "desc": "You cannot regenerate life"
    },
    "active": {
     "behavior": "no_target",
@@ -1878,6 +1878,27 @@
   }
  ],
  "releases": [
+  {
+   "version": 73,
+   "publishedAt": 1797997252070,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Infinite Gloom",
+      "lines": [
+       "new unique passive: I feel old....",
+       "new unique passive: Yet i am so strong....",
+       "passive removed: You cannot regenerate life",
+       "passive removed: Your spell damage bypasses 20% of the ennemy magic resistance"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 72,
    "publishedAt": 1797997022911,
