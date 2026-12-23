@@ -127,7 +127,7 @@ textarea.inline-edit{font-weight:400;font-family:var(--f-body);resize:none}
 .node .n-pas-h>em{flex:none}
 .node .n-pas-h>[data-edit="pname"],.node .n-pas-h>[data-edit="aname"]{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .node .n-pas-h>.cdchip{flex:none;overflow:visible}
-.node .n-pas p{margin:0;font-family:var(--f-body);font-size:11.5px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.node .n-pas p{margin:0;font-family:var(--f-body);font-size:11.5px;line-height:1.35;color:var(--muted);white-space:pre-line;overflow-wrap:anywhere}
 .node .n-pas p b{color:var(--fg);font-weight:600}
 .node .n-fx em{font-style:normal;color:var(--tc);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:10.5px;margin-right:5px}
 .port{position:absolute;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--panel);border:2px solid var(--mana);box-sizing:border-box;cursor:crosshair;z-index:2}
@@ -248,7 +248,7 @@ button.catbtn:hover,button.catbtn[aria-expanded="true"]{border-color:var(--mana)
 .node .cdchip.add{display:none;color:var(--faint)}
 .node.sel .cdchip.add{display:inline}
 .node p.ph{display:none;font-style:italic;color:var(--faint)}
-.node.sel p.ph{display:-webkit-box}
+.node.sel p.ph{display:block}
 .node .sel-only{display:none}
 .node.sel .sel-only{display:flex}
 .n-add{gap:10px;padding-top:3px}
