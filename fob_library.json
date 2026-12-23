@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 76,
- "publishedAt": 1798002573357,
+ "version": 77,
+ "publishedAt": 1798002867781,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -719,9 +719,9 @@
     "cooldown": 20,
     "mana": 0,
     "range": 0,
-    "desc": "",
+    "desc": "Your next spell cast repeats the spell cast at 30% effectiveness",
     "on": true,
-    "name": "Your next spell cast repeats the spell cast at 30% effectiveness"
+    "name": "Repeating Shadows"
    },
    "values": [],
    "lore": "",
@@ -933,7 +933,7 @@
     "cooldown": 30,
     "mana": 0,
     "range": 0,
-    "desc": "For the next 5 seconds, convert 15% of the damage taken into a shield that lasts until broken or Rejuvenate Despair is used again.",
+    "desc": "For the next 5 seconds, convert 15% of the damage taken from enemy Contenders into a shield that lasts until broken or Rejuvenate Despair is used again.",
     "on": true,
     "name": "Rejuvenate Despair"
    },
@@ -973,13 +973,13 @@
    ],
    "passives": [
     {
-     "name": "I feel old....",
+     "name": "Declinism",
      "desc": "You cannot regenerate life",
      "unique": true
     }
    ],
    "passive": {
-    "name": "I feel old....",
+    "name": "Declinism",
     "desc": "You cannot regenerate life"
    },
    "active": {
@@ -1860,13 +1860,13 @@
    "passives": [
     {
      "name": "Yet I feel so strong..",
-     "desc": "Gain a Global Damage Amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. At maximum stacks, ignores 20% of the enemy's magic resistance until you are 3 seconds out of combat.",
+     "desc": "Gain a Global Damage Amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. \n\nAt maximum stacks, ignores 20% of the enemy's magic resistance until you are 3 seconds out of combat.",
      "unique": true
     }
    ],
    "passive": {
     "name": "Yet I feel so strong..",
-    "desc": "Gain a Global Damage Amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. At maximum stacks, ignores 20% of the enemy's magic resistance until you are 3 seconds out of combat."
+    "desc": "Gain a Global Damage Amplifier of 2.5% per second for 2  seconds after starting combat with an enemy, up to 5%. \n\nAt maximum stacks, ignores 20% of the enemy's magic resistance until you are 3 seconds out of combat."
    },
    "active": {
     "on": false,
@@ -2002,6 +2002,43 @@
   }
  ],
  "releases": [
+  {
+   "version": 77,
+   "publishedAt": 1798002867781,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Growing Darkness",
+      "lines": [
+       "active reworked"
+      ]
+     },
+     {
+      "name": "Hope & Despair",
+      "lines": [
+       "active reworked"
+      ]
+     },
+     {
+      "name": "Infinite Gloom",
+      "lines": [
+       "new unique passive: Declinism",
+       "passive removed: I feel old...."
+      ]
+     },
+     {
+      "name": "Void Husk",
+      "lines": [
+       "Yet I feel so strong.. reworked"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 76,
    "publishedAt": 1798002573357,
