@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 88,
- "publishedAt": 1798065239079,
+ "version": 89,
+ "publishedAt": 1798067822277,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -637,7 +637,7 @@
    "categories": [
     "Tank"
    ],
-   "cost": 950,
+   "cost": 975,
    "iconId": "",
    "stats": {
     "magic_resist": 22
@@ -648,7 +648,7 @@
    ],
    "passive": {
     "name": "Spell Barrier",
-    "desc": "After taking magical damage, gain a 200-point Magical Barrier. (30s cooldown)"
+    "desc": "After taking magical damage from a Contender, gain a 200-point Magical Barrier."
    },
    "active": {
     "on": false,
@@ -667,8 +667,9 @@
    "passives": [
     {
      "name": "Spell Barrier",
-     "desc": "After taking magical damage, gain a 200-point Magical Barrier. (30s cooldown)",
-     "unique": false
+     "desc": "After taking magical damage from a Contender, gain a 200-point Magical Barrier.",
+     "unique": false,
+     "cd": 60
     }
    ]
   },
@@ -1237,10 +1238,10 @@
    "categories": [
     "Tank"
    ],
-   "cost": 875,
+   "cost": 900,
    "iconId": "",
    "stats": {
-    "armor": 10
+    "armor": 12
    },
    "components": [
     "fbf0b51ab9c04856",
@@ -1248,7 +1249,7 @@
    ],
    "passive": {
     "name": "Better Than Nothing",
-    "desc": "Take 10 reduced damage from attacks"
+    "desc": "Take 15 reduced damage from attacks."
    },
    "active": {
     "on": false,
@@ -1267,7 +1268,7 @@
    "passives": [
     {
      "name": "Better Than Nothing",
-     "desc": "Take 10 reduced damage from attacks",
+     "desc": "Take 15 reduced damage from attacks.",
      "unique": false
     }
    ]
@@ -2314,6 +2315,34 @@
   }
  ],
  "releases": [
+  {
+   "version": 89,
+   "publishedAt": 1798067822277,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Enchanted Cloak",
+      "lines": [
+       "cost 950 → 975",
+       "Spell Barrier reworked",
+       "Spell Barrier cooldown 60s"
+      ]
+     },
+     {
+      "name": "Mass-Produced Armor",
+      "lines": [
+       "cost 875 → 900",
+       "Armor 10 → 12",
+       "Better Than Nothing reworked"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 88,
    "publishedAt": 1798065239079,
