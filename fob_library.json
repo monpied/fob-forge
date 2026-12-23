@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 68,
- "publishedAt": 1797994202421,
+ "version": 69,
+ "publishedAt": 1797994619857,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -108,8 +108,8 @@
     "health": 1650
    },
    "components": [
-    "def981e4c2704334",
     "daa2bdd24db04e24",
+    "def981e4c2704334",
     "daa2bdd24db04e24"
    ],
    "passive": {
@@ -1229,7 +1229,7 @@
    ],
    "passive": {
     "name": "Brain Power",
-    "desc": "Growth also affects total Affinity."
+    "desc": "Growth affects Affinity as it affects Damage."
    },
    "active": {
     "on": false,
@@ -1248,7 +1248,7 @@
    "passives": [
     {
      "name": "Brain Power",
-     "desc": "Growth also affects total Affinity.",
+     "desc": "Growth affects Affinity as it affects Damage.",
      "unique": false
     },
     {
@@ -1780,6 +1780,24 @@
   }
  ],
  "releases": [
+  {
+   "version": 69,
+   "publishedAt": 1797994619857,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Omniscient Brain ",
+      "lines": [
+       "Brain Power reworked"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 68,
    "publishedAt": 1797994202421,
