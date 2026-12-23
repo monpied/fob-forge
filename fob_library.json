@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 90,
- "publishedAt": 1798069916604,
+ "version": 91,
+ "publishedAt": 1798070172066,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -652,8 +652,8 @@
     "1d4bfcba3dad4c9b"
    ],
    "passive": {
-    "name": "Spell Barrier",
-    "desc": "After taking magical damage from a Contender, gain a 200-point Magical Barrier."
+    "name": "Repel Magic",
+    "desc": "After taking magical damage from a Contender, gain a 200-point <font color='#7a2fd0'>Magical Barrier</font>."
    },
    "active": {
     "on": false,
@@ -671,9 +671,9 @@
    "dotaId": 8076,
    "passives": [
     {
-     "name": "Spell Barrier",
-     "desc": "After taking magical damage from a Contender, gain a 200-point Magical Barrier.",
-     "unique": false,
+     "name": "Repel Magic",
+     "desc": "After taking magical damage from a Contender, gain a 200-point <font color='#7a2fd0'>Magical Barrier</font>.",
+     "unique": true,
      "cd": 60
     }
    ]
@@ -2320,6 +2320,25 @@
   }
  ],
  "releases": [
+  {
+   "version": 91,
+   "publishedAt": 1798070172066,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Enchanted Cloak",
+      "lines": [
+       "new unique passive: Repel Magic",
+       "passive removed: Spell Barrier"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 90,
    "publishedAt": 1798069916604,
