@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 85,
- "publishedAt": 1798063549374,
+ "version": 86,
+ "publishedAt": 1798063920868,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -524,21 +524,17 @@
    "name": "Crystalpowder Cannon",
    "key": "crystalpowder_cannon",
    "keyEdited": false,
-   "tier": "mythic",
+   "tier": "legendary",
    "category": "",
    "categories": [],
-   "cost": 7000,
+   "cost": 2900,
    "iconId": "",
    "stats": {
-    "attack_speed": 85,
     "damage": 40,
     "crit_chance": 25,
     "crit_mult": 25
    },
-   "components": [
-    "4e01b8fd4e144927",
-    "ee9fbc4c9b40401c"
-   ],
+   "components": [],
    "passives": [
     {
      "name": "Explosive speed",
@@ -2259,6 +2255,27 @@
   }
  ],
  "releases": [
+  {
+   "version": 86,
+   "publishedAt": 1798063920868,
+   "by": "HeavensDao",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Crystalpowder Cannon",
+      "lines": [
+       "cost 7,000 → 2,900",
+       "T4 → T3",
+       "no longer gives Attack Speed",
+       "recipe: Farmer's Lost Hacky, Shrapnel Petards → bought outright"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 85,
    "publishedAt": 1798063549374,
