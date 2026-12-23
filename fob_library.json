@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 62,
- "publishedAt": 1797986220465,
+ "version": 63,
+ "publishedAt": 1797988277698,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -98,21 +98,23 @@
    "name": "Big Ol'Trusty Mace",
    "key": "big_oltrusty_mace",
    "keyEdited": false,
-   "tier": "legendary",
+   "tier": "mythic",
    "category": "",
    "categories": [],
-   "cost": 3000,
+   "cost": 6000,
    "iconId": "",
    "stats": {
-    "damage": 10
+    "damage": 100,
+    "health": 1650
    },
    "components": [
     "def981e4c2704334",
-    "def981e4c2704334"
+    "daa2bdd24db04e24",
+    "daa2bdd24db04e24"
    ],
    "passive": {
-    "name": "Smash Harder",
-    "desc": "Attacks creates waves that deal 35% of your damage to close enemies"
+    "name": "BONE MEAL!",
+    "desc": "Attacks create aftershocks dealing 35% of the hit's damage."
    },
    "active": {
     "on": false,
@@ -127,7 +129,19 @@
    "lore": "",
    "createdAt": 1793520297553,
    "updatedAt": 1793520297553,
-   "dotaId": 8072
+   "dotaId": 8072,
+   "passives": [
+    {
+     "name": "BONE MEAL!",
+     "desc": "Attacks create aftershocks dealing 35% of the hit's damage.",
+     "unique": true
+    },
+    {
+     "name": "Obliterate",
+     "desc": "Enemies hit by attacks have their armor reduced by 25%",
+     "unique": true
+    }
+   ]
   },
   {
    "id": "c8e536b536134258",
@@ -206,6 +220,51 @@
    "dotaId": 8024
   },
   {
+   "id": "adf673e2d5b24922",
+   "name": "Brain Amalgam",
+   "key": "brain_amalgam",
+   "keyEdited": false,
+   "tier": "advanced",
+   "category": "Fighter",
+   "cost": 1550,
+   "iconId": "",
+   "stats": {
+    "affinity": 45
+   },
+   "components": [
+    "ced8bccf53e6423e",
+    "ced8bccf53e6423e",
+    "ced8bccf53e6423e",
+    "233c58f1c9f64feb",
+    "233c58f1c9f64feb"
+   ],
+   "passive": {
+    "name": "Smarts",
+    "desc": "Gain 20% Cooldown Reduction"
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "If one crow isn't enough maybe three will?...",
+   "createdAt": 1793508069547,
+   "updatedAt": 1793508069547,
+   "dotaId": 8062,
+   "passives": [
+    {
+     "name": "Smarts",
+     "desc": "Gain 20% Cooldown Reduction",
+     "unique": true
+    }
+   ]
+  },
+  {
    "id": "8ee0f6d6ff074b96",
    "name": "Brown Socks",
    "key": "brown_socks",
@@ -272,36 +331,6 @@
    "iconData": "data:image/png;base64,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"
   },
   {
-   "id": "7c8096c50daf4e26",
-   "name": "Charged Gemstone",
-   "key": "charged_gemstone",
-   "keyEdited": false,
-   "tier": "legendary",
-   "category": "",
-   "cost": 3050,
-   "iconId": "",
-   "stats": {},
-   "components": [],
-   "passive": {
-    "name": "",
-    "desc": ""
-   },
-   "active": {
-    "on": false,
-    "name": "",
-    "desc": "",
-    "behavior": "no_target",
-    "cooldown": 20,
-    "mana": 0,
-    "range": 0
-   },
-   "values": [],
-   "lore": "",
-   "createdAt": 1793488769068,
-   "updatedAt": 1793488769068,
-   "dotaId": 8020
-  },
-  {
    "id": "6b6b1e1337c04d26",
    "name": "Cloak of Time",
    "key": "cloak_of_time",
@@ -311,11 +340,7 @@
    "cost": 10000,
    "iconId": "",
    "stats": {},
-   "components": [
-    "7c8096c50daf4e26",
-    "7c8096c50daf4e26",
-    "7c8096c50daf4e26"
-   ],
+   "components": [],
    "passive": {
     "name": "Roll back the clock",
     "desc": "Reduced attacks speeds of enemies attacking you by 20%"
@@ -615,7 +640,7 @@
     {
      "name": "Kick it",
      "desc": "When attacking a target, you throw the hacky at a nearby target at 20% efficiency.",
-     "unique": false
+     "unique": true
     }
    ]
   },
@@ -696,8 +721,7 @@
    "cost": 1333,
    "iconId": "",
    "stats": {
-    "health": 666,
-    "hp_regen": 5
+    "health": 666
    },
    "components": [
     "40f8a46fa6fe4c6e",
@@ -726,6 +750,11 @@
      "name": "Heroic Might",
      "desc": "Gain 20% Poise.",
      "unique": true
+    },
+    {
+     "name": "Eternal Fervor",
+     "desc": "+5 Health Regeneration",
+     "unique": false
     }
    ]
   },
@@ -750,7 +779,7 @@
    ],
    "passive": {
     "name": "Know No Fear",
-    "desc": "Each Instance of damage add a buff that reduced damaged taken by 1% (max 20%)"
+    "desc": "Each Instance of damage add a buff that reduced damaged taken by 1% (max 10%)"
    },
    "active": {
     "on": false,
@@ -765,7 +794,19 @@
    "lore": "\"With my last breath I offer you my heart I wish it can continue bringing hope to this world\" -Balthazar the HopeBringer",
    "createdAt": 1793503999199,
    "updatedAt": 1793503999199,
-   "dotaId": 8040
+   "dotaId": 8040,
+   "passives": [
+    {
+     "name": "Know No Fear",
+     "desc": "Each Instance of damage add a buff that reduced damaged taken by 1% (max 10%)",
+     "unique": true
+    },
+    {
+     "name": "Martyr",
+     "desc": "You take 15% less damage from enemies that are close to you. (within 300 units)",
+     "unique": true
+    }
+   ]
   },
   {
    "id": "7ff75bf3f1eb4925",
@@ -843,28 +884,23 @@
    "dotaId": 8048
   },
   {
-   "id": "6b9ea36c207945c0",
-   "name": "Mana-Enchanted Sword",
-   "key": "manaenchanted_sword",
+   "id": "d541e7bab080407b",
+   "name": "Malonian Scalpel",
+   "key": "malonian_scalpel",
    "keyEdited": false,
-   "tier": "legendary",
+   "tier": "component",
    "category": "",
    "categories": [],
-   "cost": 2800,
+   "cost": 900,
    "iconId": "",
    "stats": {
-    "attack_speed": 30,
-    "damage": 30,
-    "affinity": 50
+    "crit_chance": 20
    },
-   "components": [
-    "b06da36950494bea",
-    "b7d7fa84fe9741b9",
-    "b7d7fa84fe9741b9"
-   ],
+   "components": [],
+   "passives": [],
    "passive": {
-    "name": "Mana Hungry",
-    "desc": "Steal 10 mana on attack and deal that much damage as pure damage "
+    "name": "",
+    "desc": ""
    },
    "active": {
     "on": false,
@@ -877,9 +913,56 @@
    },
    "values": [],
    "lore": "",
+   "createdAt": 1797983685989,
+   "updatedAt": 1797983685989,
+   "dotaId": 8098
+  },
+  {
+   "id": "6b9ea36c207945c0",
+   "name": "Mana-Starved Blade",
+   "key": "manastarved_blade",
+   "keyEdited": false,
+   "tier": "legendary",
+   "category": "",
+   "categories": [],
+   "cost": 4000,
+   "iconId": "",
+   "stats": {
+    "attack_speed": 25,
+    "damage": 25,
+    "affinity": 80
+   },
+   "components": [
+    "b06da36950494bea",
+    "b7d7fa84fe9741b9",
+    "b7d7fa84fe9741b9",
+    "b0b389d15c514e78"
+   ],
+   "passive": {
+    "name": "Consume Everything",
+    "desc": "Your attacks consume your target's mana (3% Affinity) and grants you the same amount back."
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "It's hissing at me!",
    "createdAt": 1793552063220,
    "updatedAt": 1793552063220,
-   "dotaId": 8080
+   "dotaId": 8080,
+   "passives": [
+    {
+     "name": "Consume Everything",
+     "desc": "Your attacks consume your target's mana (3% Affinity) and grants you the same amount back.",
+     "unique": false
+    }
+   ]
   },
   {
    "id": "19c10af55ebc4d60",
@@ -933,21 +1016,21 @@
    "keyEdited": false,
    "tier": "mythic",
    "category": "Mage",
-   "cost": 7600,
+   "cost": 5750,
    "iconId": "",
    "stats": {
-    "spell_lifesteal": 25,
-    "mana_regen": 50,
-    "affinity": 125
+    "attack_speed": 35,
+    "damage": 30,
+    "affinity": 150,
+    "health": 500
    },
    "components": [
-    "c8e536b536134258",
     "812c3ebe661c4ce0",
-    "7c8096c50daf4e26"
+    "6b9ea36c207945c0"
    ],
    "passive": {
-    "name": "Darkness isn't your friend",
-    "desc": "Hitting an enemy with two different spells within 3 seconds deals 5% of the target's Maximum Health as Pure Damage (5s CD"
+    "name": "CONSUME EVERYTHING",
+    "desc": "Your attacks deal additional Void Damage based on your Affinity (10% Affinity). This damage also steals from the enemy's mana pool."
    },
    "active": {
     "on": false,
@@ -962,7 +1045,66 @@
    "lore": "",
    "createdAt": 1793502372185,
    "updatedAt": 1793502372185,
-   "dotaId": 8032
+   "dotaId": 8032,
+   "passives": [
+    {
+     "name": "CONSUME EVERYTHING",
+     "desc": "Your attacks deal additional Void Damage based on your Affinity (10% Affinity). This damage also steals from the enemy's mana pool.",
+     "unique": true
+    }
+   ]
+  },
+  {
+   "id": "a5d632bd4ecc41ee",
+   "name": "Null Core",
+   "key": "null_core",
+   "keyEdited": false,
+   "tier": "mythic",
+   "category": "",
+   "categories": [],
+   "cost": 9999,
+   "iconId": "",
+   "stats": {
+    "spell_lifesteal": 35,
+    "mana_regen": 10,
+    "affinity": 125,
+    "health": 800
+   },
+   "components": [
+    "812c3ebe661c4ce0",
+    "c8e536b536134258"
+   ],
+   "passives": [
+    {
+     "name": "Feed",
+     "desc": "Hitting an enemy with two different spells within 3 seconds deals 5% of the target's Maximum Health as Void Damage.",
+     "unique": true,
+     "cd": 5
+    },
+    {
+     "name": "The Void",
+     "desc": "Your Spell Lifesteal can amass up to 20% of your maximum life in a regenerative pool.\n\nThe recovery speed matches your mana regeneration.",
+     "unique": true
+    }
+   ],
+   "passive": {
+    "name": "Feed",
+    "desc": "Hitting an enemy with two different spells within 3 seconds deals 5% of the target's Maximum Health as Void Damage."
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "Once believed to be a blade of some sort.\n",
+   "createdAt": 1797986404606,
+   "updatedAt": 1797986404606,
+   "dotaId": 8104
   },
   {
    "id": "daa2bdd24db04e24",
@@ -1048,19 +1190,20 @@
    "keyEdited": false,
    "tier": "mythic",
    "category": "Mage",
-   "cost": 5500,
+   "cost": 6500,
    "iconId": "",
    "stats": {
-    "affinity": 100,
-    "mana_regen": 10
+    "affinity": 160,
+    "cdr": 25
    },
    "components": [
     "adf673e2d5b24922",
-    "812c3ebe661c4ce0"
+    "b0b389d15c514e78",
+    "b0b389d15c514e78"
    ],
    "passive": {
     "name": "Brain Power",
-    "desc": "Gain 2 growth on Hero kill (max 30) (Keep the stack from Brain Amalgam)"
+    "desc": "Growth also affects Affinity."
    },
    "active": {
     "on": false,
@@ -1079,7 +1222,12 @@
    "passives": [
     {
      "name": "Brain Power",
-     "desc": "Gain 2 growth on Hero kill (max 30) (Keep the stack from Brain Amalgam)",
+     "desc": "Growth also affects Affinity.",
+     "unique": false
+    },
+    {
+     "name": "Neuroplasticity",
+     "desc": "Gain 2 Growth when executing an enemy Contender. (max 20)",
      "unique": false
     }
    ]
@@ -1091,20 +1239,19 @@
    "keyEdited": false,
    "tier": "legendary",
    "category": "Mage",
-   "cost": 2450,
+   "cost": 3000,
    "iconId": "",
    "stats": {
     "affinity": 60,
-    "mana_regen": 2.5,
-    "spell_lifesteal": 15
+    "health": 400
    },
    "components": [
     "aa76f80ceeca48c1",
     "c8e536b536134258"
    ],
    "passive": {
-    "name": "Sleep Well",
-    "desc": "Gain 50% mana regen amp and 50% health regen amp when it's night time"
+    "name": "Devil's Gift",
+    "desc": "Gain 20% Spell Lifesteal."
    },
    "active": {
     "on": false,
@@ -1119,28 +1266,43 @@
    "lore": "",
    "createdAt": 1793506781058,
    "updatedAt": 1793506781058,
-   "dotaId": 8060
+   "dotaId": 8060,
+   "passives": [
+    {
+     "name": "Devil's Gift",
+     "desc": "Gain 20% Spell Lifesteal.",
+     "unique": true
+    },
+    {
+     "name": "But at what cost?",
+     "desc": "You cannot regenerate life anymore.",
+     "unique": true
+    },
+    {
+     "name": "Hide the truth",
+     "desc": "Gain 50% Spell Lifesteal while no contender is nearby (within 300 units)",
+     "unique": true
+    }
+   ]
   },
   {
-   "id": "77bca9ad585b4106",
-   "name": "Paladin Armor",
-   "key": "paladin_armor",
+   "id": "b0b389d15c514e78",
+   "name": "Pristine Crystal",
+   "key": "pristine_crystal",
    "keyEdited": false,
-   "tier": "legendary",
-   "category": "Tank",
-   "cost": 1900,
+   "tier": "component",
+   "category": "",
+   "categories": [],
+   "cost": 1100,
    "iconId": "",
    "stats": {
-    "armor": 15,
-    "magic_resist": 15
+    "affinity": 55
    },
-   "components": [
-    "19c10af55ebc4d60",
-    "15d20d7bcead438d"
-   ],
+   "components": [],
+   "passives": [],
    "passive": {
-    "name": "Protected by Faith",
-    "desc": "Reduce all damage from enemies close to you by 5%"
+    "name": "",
+    "desc": ""
    },
    "active": {
     "on": false,
@@ -1152,10 +1314,10 @@
     "range": 0
    },
    "values": [],
-   "lore": "\"Faith can protect you as much as an armor\" -Balthazar the HopeBringer",
-   "createdAt": 1793504114986,
-   "updatedAt": 1793504114986,
-   "dotaId": 8046
+   "lore": "",
+   "createdAt": 1797983312494,
+   "updatedAt": 1797983312494,
+   "dotaId": 8096
   },
   {
    "id": "fbf0b51ab9c04856",
@@ -1264,6 +1426,55 @@
    "dotaId": 8038
   },
   {
+   "id": "4e01b8fd4e144927",
+   "name": "Shrapnel Petards",
+   "key": "shrapnel_petards",
+   "keyEdited": false,
+   "tier": "legendary",
+   "category": "Fighter",
+   "cost": 3650,
+   "iconId": "",
+   "stats": {
+    "attack_speed": 60,
+    "damage": 20,
+    "crit_chance": 25
+   },
+   "components": [
+    "ee9fbc4c9b40401c",
+    "2c569f09f39d43ff",
+    "2c569f09f39d43ff",
+    "2c569f09f39d43ff",
+    "2c569f09f39d43ff",
+    "977bf17e434841c2",
+    "977bf17e434841c2"
+   ],
+   "passive": {
+    "name": "Illegal Fun",
+    "desc": "Your attacks split into sharpnels, hitting up tor four enemies around your target for 25% of your attack's damage."
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "\"All Heros start somewhere\" - Balthazar The HopeBringer",
+   "createdAt": 1793509832352,
+   "updatedAt": 1793509832352,
+   "dotaId": 8066,
+   "passives": [
+    {
+     "name": "Illegal Fun",
+     "desc": "Your attacks split into sharpnels, hitting up tor four enemies around your target for 25% of your attack's damage.",
+     "unique": true
+    }
+   ]
+  },
+  {
    "id": "ced8bccf53e6423e",
    "name": "Smart Crow",
    "key": "smart_crow",
@@ -1297,84 +1508,6 @@
    "iconData": "data:image/png;base64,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"
   },
   {
-   "id": "adf673e2d5b24922",
-   "name": "Smart Organoid",
-   "key": "smart_organoid",
-   "keyEdited": false,
-   "tier": "legendary",
-   "category": "Fighter",
-   "cost": 1850,
-   "iconId": "",
-   "stats": {},
-   "components": [
-    "ced8bccf53e6423e",
-    "ced8bccf53e6423e",
-    "ced8bccf53e6423e",
-    "db3b2bc3c5304cb0"
-   ],
-   "passive": {
-    "name": "Brain Power",
-    "desc": "Gain 1 growth on Hero kill (max 10)"
-   },
-   "active": {
-    "on": false,
-    "name": "",
-    "desc": "",
-    "behavior": "no_target",
-    "cooldown": 20,
-    "mana": 0,
-    "range": 0
-   },
-   "values": [],
-   "lore": "If one crow isn't enough maybe three will?...",
-   "createdAt": 1793508069547,
-   "updatedAt": 1793508069547,
-   "dotaId": 8062,
-   "passives": [
-    {
-     "name": "Brain Power",
-     "desc": "Gain 1 growth on Hero kill (max 10)",
-     "unique": false
-    }
-   ]
-  },
-  {
-   "id": "4e01b8fd4e144927",
-   "name": "Spear of the Folk Hero",
-   "key": "spear_of_the_folk_hero",
-   "keyEdited": false,
-   "tier": "legendary",
-   "category": "Fighter",
-   "cost": 2600,
-   "iconId": "",
-   "stats": {
-    "attack_speed": 50
-   },
-   "components": [
-    "b7d7fa84fe9741b9",
-    "8ee0f6d6ff074b96",
-    "ee9fbc4c9b40401c"
-   ],
-   "passive": {
-    "name": "Bravery",
-    "desc": "Gain 2 damage for 5 sec after every hit (stack 5 times)"
-   },
-   "active": {
-    "on": false,
-    "name": "",
-    "desc": "",
-    "behavior": "no_target",
-    "cooldown": 20,
-    "mana": 0,
-    "range": 0
-   },
-   "values": [],
-   "lore": "\"All Heros start somewhere\" - Balthazar The HopeBringer",
-   "createdAt": 1793509832352,
-   "updatedAt": 1793509832352,
-   "dotaId": 8066
-  },
-  {
    "id": "9d68782d369c42d9",
    "name": "The Jokester Mask",
    "key": "the_jokester_mask",
@@ -1388,7 +1521,104 @@
    "components": [],
    "passive": {
     "name": "Stonks",
-    "desc": "Gain +5 Affinity and +5 Damage per 1998 gold owned."
+    "desc": "Gain +5 Affinity and +5 Damage per 1998 Gold owned."
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "The fool could never quite understand just who to blame.",
+   "createdAt": 1797906846291,
+   "updatedAt": 1797906846291,
+   "dotaId": 8086,
+   "passives": [
+    {
+     "name": "Stonks",
+     "desc": "Gain +5 Affinity and +5 Damage per 1998 Gold owned.",
+     "unique": false
+    },
+    {
+     "name": "Fool's Gold",
+     "desc": "Lose 999 Gold per minute.",
+     "unique": false
+    }
+   ]
+  },
+  {
+   "id": "77bca9ad585b4106",
+   "name": "Their Shield",
+   "key": "their_shield",
+   "keyEdited": false,
+   "tier": "legendary",
+   "category": "Tank",
+   "cost": 3450,
+   "iconId": "",
+   "stats": {
+    "armor": 20,
+    "magic_resist": 25,
+    "health": 345
+   },
+   "components": [
+    "19c10af55ebc4d60",
+    "15d20d7bcead438d",
+    "40f8a46fa6fe4c6e"
+   ],
+   "passive": {
+    "name": "Martyr",
+    "desc": "You take 15% less damage from enemies that are close to you. (within 300 units)"
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "\"Faith can protect you as much as an armor\" -Balthazar the HopeBringer",
+   "createdAt": 1793504114986,
+   "updatedAt": 1793504114986,
+   "dotaId": 8046,
+   "passives": [
+    {
+     "name": "Martyr",
+     "desc": "You take 15% less damage from enemies that are close to you. (within 300 units)",
+     "unique": false
+    }
+   ]
+  },
+  {
+   "id": "7ddf1e47c2d7426a",
+   "name": "Torturer's Pickaxe",
+   "key": "torturers_pickaxe",
+   "keyEdited": false,
+   "tier": "advanced",
+   "category": "",
+   "categories": [],
+   "cost": 1415,
+   "iconId": "",
+   "stats": {
+    "lifesteal": 12,
+    "damage": 25
+   },
+   "components": [
+    "71a1b91765634909",
+    "71a1b91765634909",
+    "db3b2bc3c5304cb0",
+    "db3b2bc3c5304cb0"
+   ],
+   "passives": [],
+   "passive": {
+    "name": "",
+    "desc": ""
    },
    "active": {
     "on": false,
@@ -1401,21 +1631,9 @@
    },
    "values": [],
    "lore": "",
-   "createdAt": 1797906846291,
-   "updatedAt": 1797906846291,
-   "dotaId": 8086,
-   "passives": [
-    {
-     "name": "Stonks",
-     "desc": "Gain +5 Affinity and +5 Damage per 1998 gold owned.",
-     "unique": false
-    },
-    {
-     "name": "Fool's Gold",
-     "desc": "Loose 999 Gold per minute.",
-     "unique": false
-    }
-   ]
+   "createdAt": 1797982077728,
+   "updatedAt": 1797982077728,
+   "dotaId": 8094
   },
   {
    "id": "aa76f80ceeca48c1",
@@ -1459,9 +1677,244 @@
      "cd": 30
     }
    ]
+  },
+  {
+   "id": "977bf17e434841c2",
+   "name": "Winged Switchblade",
+   "key": "winged_switchblade",
+   "keyEdited": false,
+   "tier": "advanced",
+   "category": "",
+   "categories": [],
+   "cost": 1125,
+   "iconId": "",
+   "stats": {
+    "attack_speed": 15,
+    "crit_chance": 15
+   },
+   "components": [
+    "2c569f09f39d43ff",
+    "2c569f09f39d43ff",
+    "b7d7fa84fe9741b9"
+   ],
+   "passives": [],
+   "passive": {
+    "name": "",
+    "desc": ""
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "",
+   "createdAt": 1797985432928,
+   "updatedAt": 1797985432928,
+   "dotaId": 8102
+  },
+  {
+   "id": "9076ab3b19f2461a",
+   "name": "Withered Blade",
+   "key": "withered_blade",
+   "keyEdited": false,
+   "tier": "component",
+   "category": "",
+   "categories": [],
+   "cost": 1175,
+   "iconId": "",
+   "stats": {
+    "damage": 40
+   },
+   "components": [],
+   "passives": [],
+   "passive": {
+    "name": "",
+    "desc": ""
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "",
+   "createdAt": 1797984512040,
+   "updatedAt": 1797984512040,
+   "dotaId": 8100
   }
  ],
  "releases": [
+  {
+   "version": 63,
+   "publishedAt": 1797988277698,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [
+     "Malonian Scalpel",
+     "Null Core",
+     "Pristine Crystal",
+     "Torturer's Pickaxe",
+     "Winged Switchblade",
+     "Withered Blade"
+    ],
+    "removed": [
+     "Charged Gemstone"
+    ],
+    "changed": [
+     {
+      "name": "Big Ol'Trusty Mace",
+      "lines": [
+       "cost 3,000 → 6,000",
+       "T3 → T4",
+       "Damage 10 → 100",
+       "now gives +1650 Health",
+       "recipe: Big Ol'Mace ×2 → Big Ol'Mace, Ol'Mace ×2",
+       "new unique passive: BONE MEAL!",
+       "new unique passive: Obliterate",
+       "passive removed: Smash Harder"
+      ]
+     },
+     {
+      "name": "Brain Amalgam",
+      "lines": [
+       "renamed from Smart Organoid",
+       "cost 1,850 → 1,550",
+       "T3 → T2",
+       "now gives +45 Affinity",
+       "recipe: Handy Whetstone, Smart Crow ×3 → Crystal Fragments ×2, Smart Crow ×3",
+       "new unique passive: Smarts",
+       "passive removed: Brain Power"
+      ]
+     },
+     {
+      "name": "Cloak of Time",
+      "lines": [
+       "recipe: Charged Gemstone ×3 → bought outright"
+      ]
+     },
+     {
+      "name": "Farmer's Lost Hacky",
+      "lines": [
+       "Kick it is now unique"
+      ]
+     },
+     {
+      "name": "Heart of a Hero",
+      "lines": [
+       "no longer gives Life Regeneration",
+       "new passive: Eternal Fervor"
+      ]
+     },
+     {
+      "name": "Heart of a Legend",
+      "lines": [
+       "recipe: Heart of a Hero, Paladin Armor → Heart of a Hero, Their Shield",
+       "Know No Fear is now unique",
+       "Know No Fear reworked",
+       "new unique passive: Martyr"
+      ]
+     },
+     {
+      "name": "Mana-Starved Blade",
+      "lines": [
+       "renamed from Mana-Enchanted Sword",
+       "cost 2,800 → 4,000",
+       "Attack Speed 30 → 25",
+       "Damage 30 → 25",
+       "Affinity 50 → 80",
+       "recipe: Cafi Bean ×2, Enchanted Stick → Cafi Bean ×2, Enchanted Stick, Pristine Crystal",
+       "new passive: Consume Everything",
+       "passive removed: Mana Hungry",
+       "lore updated"
+      ]
+     },
+     {
+      "name": "NightSword",
+      "lines": [
+       "cost 7,600 → 5,750",
+       "no longer gives Spell Lifesteal",
+       "no longer gives Mana Regeneration",
+       "Affinity 125 → 150",
+       "now gives +35 Attack Speed",
+       "now gives +30 Damage",
+       "now gives +500 Health",
+       "recipe: Blood Crystal, Charged Gemstone, Orb of Darkness → Mana-Starved Blade, Orb of Darkness",
+       "new unique passive: CONSUME EVERYTHING",
+       "passive removed: Darkness isn't your friend"
+      ]
+     },
+     {
+      "name": "Omniscient Brain ",
+      "lines": [
+       "cost 5,500 → 6,500",
+       "Affinity 100 → 160",
+       "no longer gives Mana Regeneration",
+       "now gives +25% Cooldown Reduction",
+       "recipe: Orb of Darkness, Smart Organoid → Brain Amalgam, Pristine Crystal ×2",
+       "Brain Power reworked",
+       "new passive: Neuroplasticity"
+      ]
+     },
+     {
+      "name": "Orb of Darkness",
+      "lines": [
+       "cost 2,450 → 3,000",
+       "no longer gives Mana Regeneration",
+       "no longer gives Spell Lifesteal",
+       "now gives +400 Health",
+       "new unique passive: Devil's Gift",
+       "new unique passive: But at what cost?",
+       "new unique passive: Hide the truth",
+       "passive removed: Sleep Well"
+      ]
+     },
+     {
+      "name": "Shrapnel Petards",
+      "lines": [
+       "renamed from Spear of the Folk Hero",
+       "cost 2,600 → 3,650",
+       "Attack Speed 50 → 60",
+       "now gives +20 Damage",
+       "now gives +25% Critical Strike Chance",
+       "recipe: Brown Socks, Cafi Bean, Farmer's Lost Hacky → Concealed Blade ×4, Farmer's Lost Hacky, Winged Switchblade ×2",
+       "new unique passive: Illegal Fun",
+       "passive removed: Bravery"
+      ]
+     },
+     {
+      "name": "The Jokester Mask",
+      "lines": [
+       "Stonks reworked",
+       "Fool's Gold reworked",
+       "lore updated"
+      ]
+     },
+     {
+      "name": "Their Shield",
+      "lines": [
+       "renamed from Paladin Armor",
+       "cost 1,900 → 3,450",
+       "Armor 15 → 20",
+       "Magic Resistance 15% → 25%",
+       "now gives +345 Health",
+       "recipe: Enchanted Cloak, Mass-Produced Armor → Enchanted Cloak, Mass-Produced Armor, Sentient Heart",
+       "new passive: Martyr",
+       "passive removed: Protected by Faith"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 62,
    "publishedAt": 1797986220465,
