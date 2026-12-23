@@ -930,16 +930,24 @@ function reorderAfterDrag(path){
   const pp=parentPath(path); if(!pp||!canEdit()) return;
   const pid=itemAtPath(pp), par=item(pid); if(!par) return;
   const comps=par.components||[]; if(comps.length<2) return;
-  const xs=comps.map((_,i)=>pos[pp+"."+i]); if(xs.some(p=>!p)) return;
-  const order=comps.map((_,i)=>i).sort((a,b)=>xs[a].x-xs[b].x||a-b);
+  const pre=pp+".", moved=num(path.slice(pre.length).split(".")[0]);
+  const xs=comps.map((_,i)=>pos[pre+i]); if(xs.some(p=>!p)) return;
+  // only the card you dragged changes place: it goes between the siblings on either side of where you
+  // dropped it. The others keep their order, even if they had been nudged out of line before.
+  const others=comps.map((_,i)=>i).filter(i=>i!==moved);
+  const at=others.filter(i=>xs[i].x<xs[moved].x).length;
+  const order=others.slice(); order.splice(at,0,moved);
   if(order.every((v,i)=>v===i)) return;
   const newIdx={}; order.forEach((oldI,newI)=>newIdx[oldI]=newI);
-  const root=S.open, before=snap(graphNudges()), g={}, pre=pp+".", moved=num(path.slice(pre.length).split(".")[0]);
-  for(const [k,v] of Object.entries(before)){
-    if(!k.startsWith(pre)){ g[k]=v; continue; }
-    const rest=k.slice(pre.length).split("."); rest[0]=String(newIdx[num(rest[0])]); g[pre+rest.join(".")]=v;
-  }
-  const mk=pre+newIdx[moved]; if(g[mk]){ g[mk]={x:0,y:g[mk].y}; if(!g[mk].y) delete g[mk]; }
+  const remap=(g,p)=>{ const out={}, pr=p+".";
+    for(const [k,v] of Object.entries(g)){
+      if(!k.startsWith(pr)){ out[k]=v; continue; }
+      const rest=k.slice(pr.length).split("."); rest[0]=String(newIdx[num(rest[0])]); out[pr+rest.join(".")]=v; }
+    return out; };
+  // Only this card's group is re-keyed (its cards keep their nudges as they move). Other places the same
+  // item shows up keep their layout slot by slot, so nothing else on screen jumps around.
+  const root=S.open, before=snap(graphNudges()), g=remap(before,pp), mk=pre+newIdx[moved];
+  if(g[mk]){ g[mk]={x:0,y:g[mk].y}; if(!g[mk].y) delete g[mk]; }
   setGraphNudges(root,g);
   record({kind:"patch",col:"__layout",id:root,before,after:snap(g),fields:"layout"});
   patch(pid,{components:order.map(i=>comps[i])},0);
