@@ -119,8 +119,10 @@ textarea.inline-edit{font-weight:400;font-family:var(--f-body);resize:none}
 .node .n-sub small{color:var(--muted);font-family:var(--f-ui)}
 .node ul{list-style:none;margin:0;padding:0 10px 8px;display:grid;gap:1px;font-family:var(--f-ui);font-size:13px;color:var(--muted)}
 .node ul b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.node ul b.neg{color:var(--danger)}
 .node .n-fx{border-top:1px solid var(--line);padding:6px 10px;font-family:var(--f-ui);font-size:12px;color:var(--muted);display:grid;gap:2px}
 .node .n-fx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .n-fx span.scl{white-space:normal;overflow:visible}
 .node .n-pas{display:grid;gap:2px}
 .node .n-pas-h em.u{color:var(--gold)}
 .node .n-pas-h{color:var(--fg);font-weight:600;white-space:nowrap;display:flex;flex-wrap:wrap;align-items:baseline;min-width:0;row-gap:1px}
@@ -392,6 +394,14 @@ button.ustat:hover{color:var(--fg);background:var(--panel-2)}
 .gt-costs{text-align:right;color:#64738a;font-size:14px}
 .gt-pas{font-size:15px;line-height:1.3;margin-top:7px}
 .gt-lines{margin-top:8px}.gt-stat{font-size:15px;color:#232d39;margin-top:1px}
+.scl b{font-weight:700}.scl .sic{width:13px;height:13px;vertical-align:-2px;margin:0 1px}
+.gtip .scl .sic{--stat-ic:#70624f;background:#70624f}
+.teststats{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:11.5px;color:var(--muted);margin:-6px 0 8px}
+.teststats label{display:inline-flex;align-items:center;gap:3px}
+.teststats input{width:52px;padding:2px 4px;font:inherit;background:var(--panel-2);color:var(--fg);border:1px solid var(--line-2);border-radius:5px}
+.scl-form{width:280px}.scl-row{display:flex;gap:8px;align-items:flex-end;margin-bottom:6px}
+.scl-row label{display:grid;gap:2px;font-size:11.5px;color:var(--muted);flex:1}.scl-row>span{padding-bottom:7px;color:var(--muted)}
+.scl-row .field{width:100%;box-sizing:border-box}
 .gt-lore{margin-top:6px;color:#6e7c8c;font-size:13px;font-style:italic}
 .sic{display:inline-block;flex:none;width:15px;height:15px;vertical-align:-3px;background:var(--stat-ic,#c8b48e);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 .node ul li .sic{align-self:center;margin-right:1px}
@@ -861,9 +871,30 @@ function richText(text){
     .replace(/&lt;br\s*\/?&gt;/g,"<br>");
 }
 const plainText = t => String(t||"").replace(/<\/?(font|b|i)[^>]*>/g,"").replace(/<br\s*\/?>/g," ");
+// Scaling in descriptions (Dec 23), League-style: {{20% armor void}}, {{50 + 80% damage physical}} (base and ratio can
+// also be %value% keys). The game shows "46 = (50 + 80% [icon]) physical damage" with the total from the contender's
+// stats (fob_hud.js ItemScaling); cards show the formula, the tooltip preview a total for the test stats below it.
+const SCALE_RE = /\{\{\s*(?:(%[A-Za-z0-9_]+%|[\d.]+)\s*\+\s*)?(%[A-Za-z0-9_]+%|[\d.]+)\s*%?\s*([A-Za-z_]+)(?:\s+([A-Za-z]+))?\s*\}\}/g;
+const SCALE_STAT = { damage:"damage", ad:"damage", attack:"damage", affinity:"affinity", ap:"affinity", armor:"armor", health:"health", hp:"health", life:"health", mana:"mana" };
+const SCALE_TYPE = { physical:["#a3131c","physical damage"], magical:["#4aa8de","magic damage"], magic:["#4aa8de","magic damage"],
+  void:["#7a2fd0","void damage"], pure:["#7a2fd0","void damage"], heal:["#2a8a3a","health"], shield:["#1f7fa8","shield"] };
+const SCALE_LABEL = { damage:"Damage", affinity:"Affinity", armor:"Armor", health:"Health", mana:"Mana" };
+let testStats = { damage:60, affinity:0, armor:5, health:650, mana:350 };   // a level-1 contender (systems/growth.md)
+try{ Object.assign(testStats, JSON.parse(localStorage.getItem("fob-forge-teststats")||"{}")); }catch(e){}
+function scaleHtml(text, vals, withTotal, colorsFor){
+  const nk = t => { const m=/^%([A-Za-z0-9_]+)%$/.exec(t); return m ? num(vals[m[1]]) : num(t); };
+  return text.replace(SCALE_RE,(m,base,ratio,stat,type)=>{
+    const st=SCALE_STAT[stat.toLowerCase()]; if(!st) return m;
+    const b=base?nk(base):0, r=nk(ratio), t=type?SCALE_TYPE[type.toLowerCase()]:null;
+    const c=t?(colorsFor?colorsFor(t[0]):t[0]):"inherit";
+    const f=`(${b?gtFmt(b)+" + ":""}${gtFmt(r)}% <i class="sic sic-${st}" title="${SCALE_LABEL[st]}"></i>)`;
+    const tot=withTotal?`<b>${gtFmt(b+r/100*num(testStats[st]))}</b> = `:"";
+    return `<span class="scl" style="color:${c}">${tot}${f}${t?" "+t[1]:""}</span>`;
+  });
+}
 function fillValues(it, text){
   const vals={}; (it.values||[]).forEach(v=>{ if(v.key) vals[v.key]=v.value; });
-  return richText(text).replace(/%([\w]+)%/g,(m,k)=>k in vals?`<b>${esc(vals[k])}</b>`:m).replace(/\n/g,"<br>");
+  return scaleHtml(richText(text), vals, false, c=>({"#a3131c":"#e0565e","#4aa8de":"#6cc0ef","#7a2fd0":"#a979ec","#2a8a3a":"#5cc06c","#1f7fa8":"#5ab3d8"}[c]||c)).replace(/%([\w]+)%/g,(m,k)=>k in vals?`<b>${esc(vals[k])}</b>`:m).replace(/\n/g,"<br>");
 }
 const recipeCount = (itemId, compId) => (((item(itemId)||{}).components)||[]).filter(x=>x===compId).length;
 function countBy(arr){ const m={}; arr.forEach(x=>m[x]=(m[x]||0)+1); return m; }
@@ -884,7 +915,9 @@ function tile(it, w, h, fs){
   const letters = esc((it.name||"?").split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase());
   return `<div class="mono-tile tier-${esc(it.tier)}" style="width:${w}px;height:${h}px;font-size:${fs}px">${src?`<img src="${esc(src)}" alt="" draggable="false">`:letters}</div>`;
 }
-function statText(k,v){ const s=STAT[k]; if(!s) return ""; return `+${v}${s.pct?"%":""} ${s.label}`; }
+// a stat value with its sign: "+50", or "-50" for a stat an item takes away
+const signed = v => { const t=String(v).trim(); return /^-/.test(t) ? t : "+"+t; };
+function statText(k,v){ const s=STAT[k]; if(!s) return ""; return `${signed(v)}${s.pct?"%":""} ${s.label}`; }
 
 // ---------- gold efficiency ----------
 // Each stat's gold value per point comes from a reference T1 item (cost ÷ amount) or a typed value.
@@ -1138,7 +1171,7 @@ function drawGraph(){
     const html=`<span class="port in" data-port="in" title="Drag to add a part to ${esc(it.name)}"></span><span class="port out" data-port="out" title="Drag to use ${esc(it.name)} in another item"></span>
       <div class="n-head">${tile(it,44,32,15)}<div style="min-width:0"><div class="n-name"><span data-edit="name">${esc(it.name)}</span></div>
       <div class="n-sub"><span class="tier-tag" data-edit="tier">${TIER_LABEL[it.tier]||""}</span><span class="gold" data-edit="cost">${fmt(num(it.cost))}</span>${effPill(efficiency(it))}</div>${comb!==null?`<div class="n-sub"><small>combine ${fmt(comb)}</small></div>`:""}</div></div>
-      ${stats.length||ed?`<ul${stats.length?"":' class="sel-only"'}>${stats.map(([k,v])=>{const s=STAT[k];const u=isUStat(it,k);const si=stats.findIndex(x=>x[0]===k);return `<li${u?' class="ustat-on"':""}>${sic(k)}<span class="st-t"><b data-edit="stat" data-k="${k}">+${esc(v)}${s.pct?"%":""}</b> ${s.label}</span>${ed?`<span class="st-x">${stats.length>1?mvBtns(`data-nact="mvstat" data-k="${k}"`,si===0,si===stats.length-1,s.label):""}<button class="ustat" data-nact="ustat" data-k="${k}" aria-pressed="${u}" title="${u?"Unique: a second copy doesn't add this. Click to let it stack":"Make unique: a second copy won't add this"}" aria-label="${u?"Let "+s.label+" stack":"Make "+s.label+" unique"}">U</button><button class="nx" data-nact="rmstat" data-k="${k}" title="Remove ${s.label}" aria-label="Remove ${s.label}">×</button></span>`:(u?`<span class="st-x"><span class="ustat" aria-pressed="true" title="Unique: a second copy of this item doesn't add it">U</span></span>`:"")}</li>`}).join("")}${ed?`<li class="n-add sel-only"><select data-addstat aria-label="Add a stat to ${esc(it.name)}"><option value="">+ stat</option>${STATS.filter(st=>!stats.some(([k])=>k===st.k)).map(st=>`<option value="${st.k}">${st.label}${st.rare?" (rare)":""}</option>`).join("")}</select></li>`:""}</ul>`:""}
+      ${stats.length||ed?`<ul${stats.length?"":' class="sel-only"'}>${stats.map(([k,v])=>{const s=STAT[k];const u=isUStat(it,k);const si=stats.findIndex(x=>x[0]===k);return `<li${u?' class="ustat-on"':""}>${sic(k)}<span class="st-t"><b data-edit="stat" data-k="${k}"${num(v)<0?' class="neg"':""}>${esc(signed(v))}${s.pct?"%":""}</b> ${s.label}</span>${ed?`<span class="st-x">${stats.length>1?mvBtns(`data-nact="mvstat" data-k="${k}"`,si===0,si===stats.length-1,s.label):""}<button class="ustat" data-nact="ustat" data-k="${k}" aria-pressed="${u}" title="${u?"Unique: a second copy doesn't add this. Click to let it stack":"Make unique: a second copy won't add this"}" aria-label="${u?"Let "+s.label+" stack":"Make "+s.label+" unique"}">U</button><button class="nx" data-nact="rmstat" data-k="${k}" title="Remove ${s.label}" aria-label="Remove ${s.label}">×</button></span>`:(u?`<span class="st-x"><span class="ustat" aria-pressed="true" title="Unique: a second copy of this item doesn't add it">U</span></span>`:"")}</li>`}).join("")}${ed?`<li class="n-add sel-only"><select data-addstat aria-label="Add a stat to ${esc(it.name)}"><option value="">+ stat</option>${STATS.filter(st=>!stats.some(([k])=>k===st.k)).map(st=>`<option value="${st.k}">${st.label}${st.rare?" (rare)":""}</option>`).join("")}</select></li>`:""}</ul>`:""}
       ${fx.length||ed?`<div class="n-fx${fx.length?"":" sel-only"}">${fx.join("")}${ed?`<div class="n-add sel-only"><button data-nact="addpas">+ passive</button>${it.active&&it.active.on?"":`<button data-nact="addact">+ active</button>`}</div>`:""}</div>`:""}${foot}
       `;
     if(nodeCache[n.path]!==html){ el.innerHTML=html; nodeCache[n.path]=html; }
@@ -1283,7 +1316,7 @@ function drawInspector(){
   </div>
   <div class="sec">
     <h4>In-game tooltip</h4>
-    <div class="gtip-wrap" id="d-gtip"></div>
+    <div class="gtip-wrap" id="d-gtip"></div><div id="d-gtest"></div>
     <p class="note" style="margin:0">How the shop and HUD tooltip shows this item (fob_hud.js), with Dota's fonts swapped for the browser's.</p>
   </div>
   ${canEdit()?`<div class="sec"><button class="btn danger" data-act="delete">${S.armDelete?"Click again to delete "+esc(it.name)+" everywhere":"Delete item everywhere"}</button></div>`:""}`;
@@ -1319,7 +1352,7 @@ const FMT_COLORS = [["#a3131c","Physical (blood red)"],["#4aa8de","Magical (crys
 const GT_STAT_COLORS = { affinity:"#6a35c8", crit_chance:"#b4560c", crit_mult:"#b4560c", damage:"#b4560c" };   // fob_hud.js ITEM_STAT_COLORS
 function fmtBar(){
   if(!canEdit()) return "";
-  return `<div class="fmtbar" role="toolbar" aria-label="Text colour for the selected words">${FMT_COLORS.map(([c,l])=>`<button type="button" class="sw" data-fmt="${c}" style="--c:${c}" title="${l}" aria-label="${l}"></button>`).join("")}<label class="sw pick" title="Any colour"><input type="color" data-fmtpick value="#4aa8de" aria-label="Pick any colour"></label><button type="button" class="fb" data-fmt="b" title="Bold"><b>B</b></button><button type="button" class="fb" data-fmt="i" title="Italic"><i>I</i></button><button type="button" class="fb" data-fmt="clear" title="Remove colours and bold from the selection">Clear</button></div>`;
+  return `<div class="fmtbar" role="toolbar" aria-label="Text colour for the selected words">${FMT_COLORS.map(([c,l])=>`<button type="button" class="sw" data-fmt="${c}" style="--c:${c}" title="${l}" aria-label="${l}"></button>`).join("")}<label class="sw pick" title="Any colour"><input type="color" data-fmtpick value="#4aa8de" aria-label="Pick any colour"></label><button type="button" class="fb" data-fmt="b" title="Bold"><b>B</b></button><button type="button" class="fb" data-fmt="i" title="Italic"><i>I</i></button><button type="button" class="fb" data-fmt="clear" title="Remove colours and bold from the selection">Clear</button><button type="button" class="fb" data-scl title="Add a damage scaling, e.g. 46 = (20% Damage) physical damage">Scaling…</button></div>`;
 }
 // The tooltip's description, exactly as the exports write it into the "_Description" token
 function tipDescription(it){
@@ -1338,7 +1371,8 @@ function tipSections(desc, activeCost){
     s=s.replace(/(<br>)*<font color='#9b97b2'>Cooldown: ([^<]*)<\/font>$/,(m,br,t)=>{ cd=t; return ""; });
     return s.replace(/^<h1>\s*(Unique Passive|Passive|Active)(?::\s*(.*?))?\s*<\/h1>(<br>)*/,(m,kind,title)=>{
         const cost=kind==="Active"?(activeCost||""):cd;
-        return `<font color='#1d4f88'><b>${kind}${title&&title!==kind?" - "+title:""}</b></font>${cost?` <font color='#64738a'>(${cost})</font>`:""}<font color='#1d4f88'><b>:</b></font> `; })
+        const head=title&&title!==kind?`<font color='#8794a4'>${kind} –</font> <font color='#1d4f88'><b>${title}</b></font>`:`<font color='#1d4f88'><b>${kind}</b></font>`;
+        return `${head}${cost?` <font color='#64738a'>(${cost})</font>`:""}<font color='#1d4f88'><b>:</b></font> `; })
       .replace(/<h1>(.*?)<\/h1>/g,"<b>$1</b> ");
   }).filter(Boolean);
 }
@@ -1349,11 +1383,11 @@ function drawGameTip(it){
   const desc=tipDescription(it);
   const ac=it.active&&it.active.on?it.active:null;
   const activeCost=ac?[num(ac.cooldown)?gtFmt(num(ac.cooldown))+"s":"", num(ac.mana)?gtFmt(num(ac.mana))+" mana":""].filter(Boolean).join(", "):"";
-  const descHtml = tipSections(desc, activeCost).map(s=>`<div class="gt-pas">${richText(s)
+  const descHtml = tipSections(desc, activeCost).map(s=>`<div class="gt-pas">${scaleHtml(richText(s), vals, true)
       .replace(/%([A-Za-z0-9_]+)%/g,(m,k)=>`<b>${esc(k in vals?gtFmt(num(vals[k])):"0")}</b>`).replace(/%%/g,"%")}</div>`).join("");
   const a=it.active&&it.active.on?it.active:null, src=iconSrc(it);
   const rows=Object.entries(it.stats||{}).filter(([k,v])=>STAT[k]&&num(v)).map(([k,v])=>{ const s=STAT[k], c=GT_STAT_COLORS[k]||"#16202c";
-    return `<div class="gt-stat"><span style="color:${c}"><b>+${gtFmt(num(v))}${s.pct?"%":""}</b></span> ${esc(s.label)}${isUStat(it,k)?" (Unique)":""}</div>`; }).join("");
+    return `<div class="gt-stat"><span style="color:${c}"><b>${signed(gtFmt(num(v)))}${s.pct?"%":""}</b></span> ${esc(s.label)}${isUStat(it,k)?" (Unique)":""}</div>`; }).join("");
   box.innerHTML=`<div class="gtip">
     <div class="gt-head"><div class="gt-icon">${src?`<img src="${esc(src)}" alt="">`:`<span>${esc(it.name||"")}</span>`}</div>
       <div class="gt-title"><div class="gt-name">${esc(it.name||"Unnamed")}</div><div class="gt-level">${num(it.cost)>0?`<span style="color:#8a6d00">${num(it.cost)} gold</span>`:""}</div></div>
@@ -1362,6 +1396,9 @@ function drawGameTip(it){
     ${descHtml}
     ${it.lore?`<div class="gt-lore">${richText(it.lore).replace(/\n/g,"<br>")}</div>`:""}
   </div>`;
+  const tst=$("#d-gtest");
+  if(tst && !tst.contains(document.activeElement)){ SCALE_RE.lastIndex=0; const uses=SCALE_RE.test(desc); SCALE_RE.lastIndex=0;
+    tst.innerHTML=uses?`<div class="teststats" title="Stats of the contender the preview works the scaling out for">Preview as: ${Object.keys(SCALE_LABEL).map(k=>`<label>${sic(k)}<input type="number" step="any" data-teststat="${k}" value="${testStats[k]}" aria-label="Test ${SCALE_LABEL[k]}"></label>`).join("")}</div>`:""; }
   const tip=box.firstElementChild; tip.style.zoom=""; const w=box.clientWidth-6; if(w>0&&w<424) tip.style.zoom=(w/424).toFixed(3);
 }
 // colour / bold the selected words of a description field
@@ -1379,6 +1416,33 @@ function applyFmt(bar, what){
 document.addEventListener("mousedown",e=>{ if(e.target.closest(".fmtbar button")) e.preventDefault(); },true);  // keep the selection
 document.addEventListener("click",e=>{ const b=e.target.closest(".fmtbar [data-fmt]"); if(b) applyFmt(b.closest(".fmtbar"), b.dataset.fmt); });
 document.addEventListener("change",e=>{ if(e.target.matches("[data-fmtpick]")) applyFmt(e.target.closest(".fmtbar"), e.target.value); });
+document.addEventListener("input",e=>{ const t=e.target.closest("[data-teststat]"); if(!t) return; e.stopPropagation();
+  testStats[t.dataset.teststat]=num(t.value); try{ localStorage.setItem("fob-forge-teststats",JSON.stringify(testStats)); }catch(_){}
+  const it=S.selItem&&item(S.selItem); if(it) drawGameTip(it); },true);
+// Scaling helper: a little form that writes a {{...}} into the description at the cursor
+function openScaling(bar){
+  const ta=bar.previousElementSibling; if(!ta||ta.tagName!=="TEXTAREA"||ta.disabled) return;
+  closeChoice(); const at=ta.selectionStart, end=ta.selectionEnd;
+  // the side panel may redraw while the form is open, so find the field again by what it is
+  const sel = ta.id ? "#"+ta.id : `textarea[data-pas="${ta.dataset.pas}"][data-i="${ta.dataset.i}"]`;
+  const el=document.createElement("div"); el.id="choice"; el.className="choice scl-form"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Add scaling");
+  el.innerHTML=`<div class="ch-h">Add scaling</div>
+    <form><div class="scl-row"><label>Base<input class="field" name="b" type="text" value="" placeholder="0" size="5"></label><span>+</span>
+      <label>Ratio %<input class="field" name="r" type="text" value="20" size="5"></label></div>
+    <div class="scl-row"><label>Of<select class="field" name="s">${Object.entries(SCALE_LABEL).map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select></label>
+      <label>As<select class="field" name="t"><option value="physical">Physical damage</option><option value="magical">Magic damage</option><option value="void">Void damage</option><option value="heal">Healing</option><option value="shield">Shield</option><option value="">Just the number</option></select></label></div>
+    <p class="note" style="margin:4px 0 6px">Base and ratio can be numbers or a value's %name%. In game: <b>46 = (20% ⚔) physical damage</b>, worked out from the contender's stats.</p>
+    <button class="btn sm primary" type="submit">Insert</button></form>`;
+  document.body.appendChild(el); choice={el};
+  const r=bar.getBoundingClientRect(); el.style.left=Math.min(innerWidth-300,r.left)+"px"; el.style.top=Math.min(innerHeight-260,r.bottom+6)+"px";
+  el.querySelector("[name=r]").focus(); el.querySelector("[name=r]").select();
+  el.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeChoice(); ta.focus(); } });
+  el.querySelector("form").addEventListener("submit",e=>{ e.preventDefault(); const f=e.target;
+    const b=f.b.value.trim(), rr=f.r.value.trim().replace(/%$/,""), st=f.s.value, ty=f.t.value;
+    const tok=`{{${b&&b!=="0"?b+" + ":""}${rr}${/^%\w+%$/.test(rr)?"":"%"} ${st}${ty?" "+ty:""}}}`;
+    closeChoice(); const t2=document.querySelector(sel)||ta; t2.focus(); t2.setRangeText(tok,Math.min(at,t2.value.length),Math.min(end,t2.value.length),"end"); t2.dispatchEvent(new Event("input",{bubbles:true})); });
+}
+document.addEventListener("click",e=>{ const b=e.target.closest(".fmtbar [data-scl]"); if(b) openScaling(b.closest(".fmtbar")); });
 
 // inspector events
 const insp = $("#insp");
@@ -2428,7 +2492,7 @@ let ghChoices={}, ghBusy=false, ghPending=null;
 function openGhPublish(){ closeDialog(); dlgKind="ghpublish"; ghChoices={}; ghPending=null;
   dlg=document.createElement("div"); dlg.className="scrim"; dlg.addEventListener("click",e=>{ if(e.target===dlg&&!ghBusy) closeDialog(); });
   document.body.appendChild(dlg); drawGhPublish(); }
-function itemLine(it){ if(!it) return "deleted"; const st=Object.entries(it.stats||{}).filter(([k,v])=>STAT[k]&&num(v)).map(([k,v])=>`+${v} ${STAT[k].label}`).join(", ");
+function itemLine(it){ if(!it) return "deleted"; const st=Object.entries(it.stats||{}).filter(([k,v])=>STAT[k]&&num(v)).map(([k,v])=>`${signed(v)} ${STAT[k].label}`).join(", ");
   return `${fmt(num(it.cost))} gold${st?" · "+st:""}${(it.components||[]).length?` · ${(it.components||[]).length} parts`:""}`; }
 function drawGhPublish(msg){
   if(!dlg) return;
