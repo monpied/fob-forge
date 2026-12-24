@@ -125,7 +125,7 @@ textarea.inline-edit{font-weight:400;font-family:var(--f-body);resize:none}
 .node .n-pas-h em.u{color:var(--gold)}
 .node .n-pas-h{color:var(--fg);font-weight:600;white-space:nowrap;display:flex;flex-wrap:wrap;align-items:baseline;min-width:0;row-gap:1px}
 .node .n-pas-h>em{flex:none}
-.node .n-pas-h>[data-edit="pname"],.node .n-pas-h>[data-edit="aname"]{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.node .n-pas-h>[data-edit="pname"],.node .n-pas-h>[data-edit="aname"]{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .node .n-pas-h>.cdchip{flex:none;overflow:visible}
 .node .n-pas p{margin:0;font-family:var(--f-body);font-size:11.5px;line-height:1.35;color:var(--muted);white-space:pre-line;overflow-wrap:anywhere}
 .node .n-pas p b{color:var(--fg);font-weight:600}
@@ -242,6 +242,14 @@ button.catbtn:hover,button.catbtn[aria-expanded="true"]{border-color:var(--mana)
 .node ul li{display:flex;align-items:baseline;gap:4px}
 .node .n-pas{position:relative}
 .node .n-pas>.nx{position:absolute;right:-4px;top:-2px}
+.mv{display:none;flex:none;flex-direction:column;align-items:center;justify-content:center}
+.node.sel .mv,#insp .mv{display:inline-flex}
+.mvb{background:none;border:0;padding:0 3px;border-radius:3px;font-size:7.5px;line-height:1.1;color:var(--faint);cursor:pointer}
+.mvb:hover:not(:disabled){color:var(--fg);background:var(--panel-2)}
+.mvb:disabled{visibility:hidden}
+.node .n-pas>.mv{position:absolute;right:14px;top:0}
+.node.sel .n-pas:has(>.mv) .n-pas-h{padding-right:30px}
+.statrow .mvb,.pas-row .mvb{font-size:8px;line-height:1.15;padding:0 4px}
 .node.sel .n-pas-h{padding-right:16px}
 .node .n-act .n-pas-h em{color:var(--mana)}
 .node [data-nact="uniq"]{cursor:pointer}
@@ -354,9 +362,10 @@ textarea.field{min-height:64px;resize:vertical;line-height:1.45}
 .qtyc b{min-width:20px;text-align:center;font-family:var(--f-ui);font-variant-numeric:tabular-nums}
 .x{background:none;border:0;color:var(--faint);font-size:16px;line-height:1;padding:2px 5px;border-radius:4px}
 .x:hover{color:var(--danger)}
-.statrow{display:grid;grid-template-columns:1fr 92px auto auto;gap:6px;align-items:center}
+.statrow{display:grid;grid-template-columns:1fr 92px auto auto auto;gap:6px;align-items:center}
 .node ul li .st-t{flex:1;min-width:0}
-.node ul li .st-x{display:inline-flex;flex:none;align-items:center;gap:1px;margin-left:auto}
+.node ul li .st-x{display:inline-flex;flex:none;align-items:center;gap:1px;margin-left:auto;align-self:flex-start;min-height:18px}
+.node ul li .st-x .mvb{font-size:7px;line-height:1}
 .node:not(.sel) ul li .st-x .nx,.node:not(.sel) ul li .st-x button.ustat[aria-pressed="false"]{display:none}
 .node ul li .st-x .nx{display:inline-block;margin-left:0}
 .utag{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);white-space:nowrap;vertical-align:1px}
@@ -519,6 +528,27 @@ const STAT_ICONS = {poise:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAA
 // Unique stats (item.uniqueStats = {statKey:true}): a second copy of the same item doesn't add that stat again.
 const isUStat = (it,k) => !!(it && it.uniqueStats && it.uniqueStats[k]);
 function toggleUStat(it,k){ const u=Object.assign({},it.uniqueStats||{}); if(u[k]) delete u[k]; else u[k]=true; patch(it.id,{uniqueStats:Object.keys(u).length?u:null},0); }
+// Display order (Dec 23): stats show in the order of item.stats' keys; the active sits among the passives at
+// item.active.at (0 = first, the default). Cards, the tooltip and the exports all follow this order.
+function effectsOf(it){
+  const ps=passivesOf(it).map((pa,i)=>({kind:"p",i,pa}));
+  if(it.active&&it.active.on){ const at=Math.max(0,Math.min(ps.length,num(it.active.at))); ps.splice(at,0,{kind:"a"}); }
+  return ps;
+}
+function moveStat(it,k,d){
+  const keys=Object.keys(it.stats||{}), i=keys.indexOf(k), j=i+d; if(i<0||j<0||j>=keys.length) return;
+  [keys[i],keys[j]]=[keys[j],keys[i]];
+  const st={}; keys.forEach(x=>st[x]=it.stats[x]); sealHistory(); patch(it.id,{stats:st},0);
+}
+function moveEffect(it,idx,d){
+  const ef=effectsOf(it), j=idx+d; if(idx<0||j<0||j>=ef.length) return;
+  [ef[idx],ef[j]]=[ef[j],ef[idx]];
+  const pas=ef.filter(e=>e.kind==="p").map(e=>e.pa), at=ef.findIndex(e=>e.kind==="a");
+  const ch={passives:pas, passive:pas[0]||{name:"",desc:""}};
+  if(at>=0) ch.active=Object.assign({},it.active,{at});
+  sealHistory(); patch(it.id,ch,0);
+}
+const mvBtns = (attrs, first, last, what) => `<span class="mv"><button class="mvb" ${attrs} data-d="-1" title="Move ${what} up" aria-label="Move ${what} up"${first?" disabled":""}>▲</button><button class="mvb" ${attrs} data-d="1" title="Move ${what} down" aria-label="Move ${what} down"${last?" disabled":""}>▼</button></span>`;
 const sic = k => STAT_ICONS[k] ? `<i class="sic sic-${k}" aria-hidden="true"></i>` : "";
 const TIERS = [["component","T1"],["advanced","T2"],["legendary","T3"],["mythic","T4"]];
 const TIER_LABEL = Object.fromEntries(TIERS);
@@ -1098,15 +1128,17 @@ function drawGraph(){
     const ed=canEdit();
     const comb=(it.components||[]).length ? num(it.cost)-compCost(it) : null;
     const fx=[];
-    passivesOf(it).forEach((pa,pi)=>fx.push(`<div class="n-pas">${ed?`<button class="nx" data-nact="rmpas" data-i="${pi}" title="Remove this passive" aria-label="Remove ${esc(pa.name||"passive")}">×</button>`:""}<div class="n-pas-h"><em${pa.unique?' class="u"':""}${ed?` data-nact="uniq" data-i="${pi}" title="Click to make it ${pa.unique?"stack normally":"unique"}"`:""}>${pa.unique?"Unique passive":"Passive"}</em><span data-edit="pname" data-i="${pi}">${esc(pa.name||"Unnamed")}</span>${num(pa.cd)?`<span class="cdchip" data-edit="pcd" data-i="${pi}" title="Cooldown">⟳ ${fmtCd(pa.cd)}</span>`:ed?`<span class="cdchip add" data-edit="pcd" data-i="${pi}" title="Add a cooldown">⟳ +</span>`:""}</div>${pa.desc?`<p data-edit="pdesc" data-i="${pi}" title="${esc(plainText(pa.desc))}">${fillValues(it,pa.desc)}</p>`:ed?`<p class="ph" data-edit="pdesc" data-i="${pi}">Add a description…</p>`:""}</div>`));
-    if(it.active && it.active.on) fx.push(`<div class="n-pas n-act">${ed?`<button class="nx" data-nact="rmact" title="Remove the active" aria-label="Remove the active">×</button>`:""}<div class="n-pas-h"><em>Active</em><span data-edit="aname">${esc(it.active.name||"Unnamed")}</span><span class="cdchip" data-edit="acd" title="Cooldown">⟳ ${fmtCd(it.active.cooldown)}</span></div>${it.active.desc?`<p data-edit="adesc" title="${esc(plainText(it.active.desc))}">${fillValues(it,it.active.desc)}</p>`:ed?`<p class="ph" data-edit="adesc">Add a description…</p>`:""}</div>`);
+    const efs=effectsOf(it);
+    efs.forEach((e,ei)=>{ const mv=ed&&efs.length>1?mvBtns(`data-nact="mveff" data-i="${ei}"`,ei===0,ei===efs.length-1,e.kind==="a"?"the active":"this passive"):"";
+      if(e.kind==="p"){ const pa=e.pa, pi=e.i; fx.push(`<div class="n-pas">${ed?`<button class="nx" data-nact="rmpas" data-i="${pi}" title="Remove this passive" aria-label="Remove ${esc(pa.name||"passive")}">×</button>`:""}<div class="n-pas-h"><em${pa.unique?' class="u"':""}${ed?` data-nact="uniq" data-i="${pi}" title="Click to make it ${pa.unique?"stack normally":"unique"}"`:""}>${pa.unique?"Unique passive":"Passive"}</em><span data-edit="pname" data-i="${pi}">${esc(pa.name||"Unnamed")}</span>${num(pa.cd)?`<span class="cdchip" data-edit="pcd" data-i="${pi}" title="Cooldown">⟳ ${fmtCd(pa.cd)}</span>`:ed?`<span class="cdchip add" data-edit="pcd" data-i="${pi}" title="Add a cooldown">⟳ +</span>`:""}</div>${pa.desc?`<p data-edit="pdesc" data-i="${pi}" title="${esc(plainText(pa.desc))}">${fillValues(it,pa.desc)}</p>`:ed?`<p class="ph" data-edit="pdesc" data-i="${pi}">Add a description…</p>`:""}</div>`.replace('<div class="n-pas">','<div class="n-pas">'+mv)); }
+      else fx.push(`<div class="n-pas n-act">${ed?`<button class="nx" data-nact="rmact" title="Remove the active" aria-label="Remove the active">×</button>`:""}<div class="n-pas-h"><em>Active</em><span data-edit="aname">${esc(it.active.name||"Unnamed")}</span><span class="cdchip" data-edit="acd" title="Cooldown">⟳ ${fmtCd(it.active.cooldown)}</span></div>${it.active.desc?`<p data-edit="adesc" title="${esc(plainText(it.active.desc))}">${fillValues(it,it.active.desc)}</p>`:ed?`<p class="ph" data-edit="adesc">Add a description…</p>`:""}</div>`.replace('<div class="n-pas n-act">','<div class="n-pas n-act">'+mv)); });
     const foot = n.path!=="r" && n.partCount
       ? `<div class="n-foot"><button data-toggle="${n.path}">${n.collapsed?`▸ Show ${n.partCount} part${n.partCount===1?"":"s"}`:"▾ Hide parts"}</button><button data-open="${n.item}" title="Open ${esc(it.name)}'s own build graph">Open ↗</button></div>`
       : n.path!=="r" ? `<div class="n-foot"><button data-open="${n.item}" title="Open ${esc(it.name)}'s own build graph">Open ↗</button></div>` : "";
     const html=`<span class="port in" data-port="in" title="Drag to add a part to ${esc(it.name)}"></span><span class="port out" data-port="out" title="Drag to use ${esc(it.name)} in another item"></span>
       <div class="n-head">${tile(it,44,32,15)}<div style="min-width:0"><div class="n-name"><span data-edit="name">${esc(it.name)}</span></div>
       <div class="n-sub"><span class="tier-tag" data-edit="tier">${TIER_LABEL[it.tier]||""}</span><span class="gold" data-edit="cost">${fmt(num(it.cost))}</span>${effPill(efficiency(it))}</div>${comb!==null?`<div class="n-sub"><small>combine ${fmt(comb)}</small></div>`:""}</div></div>
-      ${stats.length||ed?`<ul${stats.length?"":' class="sel-only"'}>${stats.map(([k,v])=>{const s=STAT[k];const u=isUStat(it,k);return `<li${u?' class="ustat-on"':""}>${sic(k)}<span class="st-t"><b data-edit="stat" data-k="${k}">+${esc(v)}${s.pct?"%":""}</b> ${s.label}</span>${ed?`<span class="st-x"><button class="ustat" data-nact="ustat" data-k="${k}" aria-pressed="${u}" title="${u?"Unique: a second copy doesn't add this. Click to let it stack":"Make unique: a second copy won't add this"}" aria-label="${u?"Let "+s.label+" stack":"Make "+s.label+" unique"}">U</button><button class="nx" data-nact="rmstat" data-k="${k}" title="Remove ${s.label}" aria-label="Remove ${s.label}">×</button></span>`:(u?`<span class="st-x"><span class="ustat" aria-pressed="true" title="Unique: a second copy of this item doesn't add it">U</span></span>`:"")}</li>`}).join("")}${ed?`<li class="n-add sel-only"><select data-addstat aria-label="Add a stat to ${esc(it.name)}"><option value="">+ stat</option>${STATS.filter(st=>!stats.some(([k])=>k===st.k)).map(st=>`<option value="${st.k}">${st.label}${st.rare?" (rare)":""}</option>`).join("")}</select></li>`:""}</ul>`:""}
+      ${stats.length||ed?`<ul${stats.length?"":' class="sel-only"'}>${stats.map(([k,v])=>{const s=STAT[k];const u=isUStat(it,k);const si=stats.findIndex(x=>x[0]===k);return `<li${u?' class="ustat-on"':""}>${sic(k)}<span class="st-t"><b data-edit="stat" data-k="${k}">+${esc(v)}${s.pct?"%":""}</b> ${s.label}</span>${ed?`<span class="st-x">${stats.length>1?mvBtns(`data-nact="mvstat" data-k="${k}"`,si===0,si===stats.length-1,s.label):""}<button class="ustat" data-nact="ustat" data-k="${k}" aria-pressed="${u}" title="${u?"Unique: a second copy doesn't add this. Click to let it stack":"Make unique: a second copy won't add this"}" aria-label="${u?"Let "+s.label+" stack":"Make "+s.label+" unique"}">U</button><button class="nx" data-nact="rmstat" data-k="${k}" title="Remove ${s.label}" aria-label="Remove ${s.label}">×</button></span>`:(u?`<span class="st-x"><span class="ustat" aria-pressed="true" title="Unique: a second copy of this item doesn't add it">U</span></span>`:"")}</li>`}).join("")}${ed?`<li class="n-add sel-only"><select data-addstat aria-label="Add a stat to ${esc(it.name)}"><option value="">+ stat</option>${STATS.filter(st=>!stats.some(([k])=>k===st.k)).map(st=>`<option value="${st.k}">${st.label}${st.rare?" (rare)":""}</option>`).join("")}</select></li>`:""}</ul>`:""}
       ${fx.length||ed?`<div class="n-fx${fx.length?"":" sel-only"}">${fx.join("")}${ed?`<div class="n-add sel-only"><button data-nact="addpas">+ passive</button>${it.active&&it.active.on?"":`<button data-nact="addact">+ active</button>`}</div>`:""}</div>`:""}${foot}
       `;
     if(nodeCache[n.path]!==html){ el.innerHTML=html; nodeCache[n.path]=html; }
@@ -1213,7 +1245,7 @@ function drawInspector(){
   </div>
   <div class="sec">
     <h4>Stats</h4>
-    ${statKeys.map(k=>`<div class="statrow"><span class="nm">${sic(k)}${STAT[k].label}${STAT[k].pct?" %":""}</span><input class="field" type="number" step="any" data-stat="${k}" value="${esc(it.stats[k])}" ${ro}><button class="ustat" data-ustat="${k}" aria-pressed="${isUStat(it,k)}" title="Unique: a second copy of this item doesn't add ${esc(STAT[k].label)}" ${ro}>Unique</button><button class="x" data-rmstat="${k}" aria-label="Remove ${STAT[k].label}" ${ro}>×</button></div>`).join("")}
+    ${statKeys.map((k,si)=>`<div class="statrow"><span class="nm">${sic(k)}${STAT[k].label}${STAT[k].pct?" %":""}</span><input class="field" type="number" step="any" data-stat="${k}" value="${esc(it.stats[k])}" ${ro}>${canEdit()&&statKeys.length>1?mvBtns(`data-mvstat="${k}"`,si===0,si===statKeys.length-1,STAT[k].label):""}<button class="ustat" data-ustat="${k}" aria-pressed="${isUStat(it,k)}" title="Unique: a second copy of this item doesn't add ${esc(STAT[k].label)}" ${ro}>Unique</button><button class="x" data-rmstat="${k}" aria-label="Remove ${STAT[k].label}" ${ro}>×</button></div>`).join("")}
     ${canEdit()?`<select class="field" id="f-addstat"><option value="">+ Add stat…</option>${STATS.filter(s=>!statKeys.includes(s.k)).map(s=>`<option value="${s.k}">${s.label}${s.custom?" (fob custom stat)":s.rare?" (rare, not priced)":""}</option>`).join("")}</select>`:""}
   </div>
   <div class="sec">
@@ -1222,7 +1254,7 @@ function drawInspector(){
       <div class="pas-row"><input class="field" data-pas="name" data-i="${i}" placeholder="Passive name" value="${esc(pa.name)}" ${ro}>
         <label class="cd-in" title="Cooldown in seconds; leave 0 for none">⟳<input class="field" type="number" min="0" step="0.5" data-pas="cd" data-i="${i}" value="${num(pa.cd)||""}" placeholder="0" aria-label="Cooldown (seconds)" ${ro}>s</label>
         <label class="toggle uniq-t" title="Unique: owning it twice, from two copies or two items with this passive, still gives the effect once"><input type="checkbox" data-pas="unique" data-i="${i}" ${pa.unique?"checked":""} ${ro}> Unique</label>
-        ${canEdit()?`<button class="x" data-rmpas="${i}" aria-label="Remove ${esc(pa.name||"passive")}">×</button>`:""}</div>
+        ${canEdit()&&pas.length>1?mvBtns(`data-mvpas="${i}"`,i===0,i===pas.length-1,"this passive"):""}${canEdit()?`<button class="x" data-rmpas="${i}" aria-label="Remove ${esc(pa.name||"passive")}">×</button>`:""}</div>
       <textarea class="field" data-pas="desc" data-i="${i}" placeholder="What it does. Use %value_name% to show a value from Values below." ${ro}>${esc(pa.desc)}</textarea>${fmtBar()}</div>`).join("") || `<p class="note" style="margin:0">No passives.</p>`}
     ${canEdit()?`<button class="btn sm" data-act="addpas">+ Add passive</button>`:""}
     ${pas.some(pa=>pa.unique)?`<p class="note" style="margin:0">Unique passives with the same name never stack, even across different items.</p>`:""}
@@ -1292,23 +1324,32 @@ function fmtBar(){
 // The tooltip's description, exactly as the exports write it into the "_Description" token
 function tipDescription(it){
   const parts=[];
-  if(it.active&&it.active.on) parts.push(`<h1>Active: ${it.active.name||"Active"}</h1>${it.active.desc||""}`);
-  passivesOf(it).forEach(pa=>{ if(pa.name) parts.push(`<h1>${pa.unique?"Unique Passive":"Passive"}: ${pa.name}</h1>${pa.desc||""}${num(pa.cd)?`<br><font color='#9b97b2'>Cooldown: ${fmtCd(pa.cd)}</font>`:""}`); });
+  effectsOf(it).forEach(e=>{ if(e.kind==="a"){ parts.push(`<h1>Active: ${it.active.name||"Active"}</h1>${it.active.desc||""}`); return; }
+    const pa=e.pa; if(pa.name) parts.push(`<h1>${pa.unique?"Unique Passive":"Passive"}: ${pa.name}</h1>${pa.desc||""}${num(pa.cd)?`<br><font color='#9b97b2'>Cooldown: ${fmtCd(pa.cd)}</font>`:""}`); });
   return parts.join("<br><br>");
 }
 // One line of text per passive / active: "Unique Passive - Name: text (60s cooldown)". Same as ItemTipSections in fob_hud.js.
-function tipSections(desc){
-  return desc.split(/(?=<h1>)/).map(s=>s.replace(/\n/g,"<br>").replace(/^(\s|<br>)+|(\s|<br>)+$/g,"")
-    .replace(/<br><font color='#9b97b2'>Cooldown: ([^<]*)<\/font>$/," <font color='#64738a'>($1 cooldown)</font>")
-    .replace(/^<h1>\s*(Unique Passive|Passive|Active)(?::\s*(.*?))?\s*<\/h1>(<br>)*/,(m,kind,title)=>`<font color='#1d4f88'><b>${kind}${title&&title!==kind?" - "+title:""}:</b></font> `)
-    .replace(/<h1>(.*?)<\/h1>/g,"<b>$1</b> ")).filter(Boolean);
+// Each effect's cooldown right after its name (Dec 23): "Unique Passive - Name (12s): text",
+// "Active - Name (45s, 50 mana): text". Same as ItemTipSections in fob_hud.js.
+function tipSections(desc, activeCost){
+  return desc.split(/(?=<h1>)/).map(s=>{
+    s=s.replace(/\n/g,"<br>").replace(/^(\s|<br>)+|(\s|<br>)+$/g,"");
+    let cd="";
+    s=s.replace(/(<br>)*<font color='#9b97b2'>Cooldown: ([^<]*)<\/font>$/,(m,br,t)=>{ cd=t; return ""; });
+    return s.replace(/^<h1>\s*(Unique Passive|Passive|Active)(?::\s*(.*?))?\s*<\/h1>(<br>)*/,(m,kind,title)=>{
+        const cost=kind==="Active"?(activeCost||""):cd;
+        return `<font color='#1d4f88'><b>${kind}${title&&title!==kind?" - "+title:""}</b></font>${cost?` <font color='#64738a'>(${cost})</font>`:""}<font color='#1d4f88'><b>:</b></font> `; })
+      .replace(/<h1>(.*?)<\/h1>/g,"<b>$1</b> ");
+  }).filter(Boolean);
 }
 const gtFmt = v => { const a=Math.abs(v); return String(a>=100?Math.round(v):Math.round(v*10)/10); };
 function drawGameTip(it){
   const box=$("#d-gtip"); if(!box) return;
   const vals={}; (it.values||[]).forEach(v=>{ if(v.key) vals[v.key]=v.value; });
   const desc=tipDescription(it);
-  const descHtml = tipSections(desc).map(s=>`<div class="gt-pas">${richText(s)
+  const ac=it.active&&it.active.on?it.active:null;
+  const activeCost=ac?[num(ac.cooldown)?gtFmt(num(ac.cooldown))+"s":"", num(ac.mana)?gtFmt(num(ac.mana))+" mana":""].filter(Boolean).join(", "):"";
+  const descHtml = tipSections(desc, activeCost).map(s=>`<div class="gt-pas">${richText(s)
       .replace(/%([A-Za-z0-9_]+)%/g,(m,k)=>`<b>${esc(k in vals?gtFmt(num(vals[k])):"0")}</b>`).replace(/%%/g,"%")}</div>`).join("");
   const a=it.active&&it.active.on?it.active:null, src=iconSrc(it);
   const rows=Object.entries(it.stats||{}).filter(([k,v])=>STAT[k]&&num(v)).map(([k,v])=>{ const s=STAT[k], c=GT_STAT_COLORS[k]||"#16202c";
@@ -1316,7 +1357,7 @@ function drawGameTip(it){
   box.innerHTML=`<div class="gtip">
     <div class="gt-head"><div class="gt-icon">${src?`<img src="${esc(src)}" alt="">`:`<span>${esc(it.name||"")}</span>`}</div>
       <div class="gt-title"><div class="gt-name">${esc(it.name||"Unnamed")}</div><div class="gt-level">${num(it.cost)>0?`<span style="color:#8a6d00">${num(it.cost)} gold</span>`:""}</div></div>
-      <div class="gt-costs">${a&&num(a.cooldown)?`<div>Cooldown <b>${gtFmt(num(a.cooldown))}s</b></div>`:""}${a&&num(a.mana)?`<div>Mana <b>${gtFmt(num(a.mana))}</b></div>`:""}</div></div>
+</div>
     ${rows?`<div class="gt-lines">${rows}</div>`:""}
     ${descHtml}
     ${it.lore?`<div class="gt-lore">${richText(it.lore).replace(/\n/g,"<br>")}</div>`:""}
@@ -1385,6 +1426,12 @@ insp.addEventListener("click", e=>{
   else if(b.dataset.rmcomp){ const c=[...(it.components||[])]; c.splice(c.indexOf(b.dataset.rmcomp),1); patch(id,{components:c},0); inspFor=null; }
   else if(b.dataset.rmstat){ const s=Object.assign({},it.stats); delete s[b.dataset.rmstat]; const u=Object.assign({},it.uniqueStats||{}); delete u[b.dataset.rmstat]; patch(id,{stats:s,uniqueStats:Object.keys(u).length?u:null},0); inspFor=null; }
   else if(b.dataset.ustat){ sealHistory(); toggleUStat(it,b.dataset.ustat); inspFor=null; }
+  else if(b.dataset.mvstat){ moveStat(it,b.dataset.mvstat,num(b.dataset.d)); inspFor=null; }
+  else if(b.dataset.mvpas!==undefined){ const ef=effectsOf(it), idx=ef.findIndex(e=>e.kind==="p"&&e.i===num(b.dataset.mvpas));
+    // in the side panel the arrows only swap passives with each other: skip over the active
+    let j=idx+num(b.dataset.d); while(ef[j]&&ef[j].kind==="a") j+=num(b.dataset.d);
+    if(ef[j]){ const pas=passivesOf(it).slice(), a=num(b.dataset.mvpas), c=ef[j].i; [pas[a],pas[c]]=[pas[c],pas[a]]; sealHistory(); patch(id,{passives:pas,passive:pas[0]},0); }
+    inspFor=null; }
   else if(b.dataset.rmval!==undefined){ const v=[...(it.values||[])]; v.splice(num(b.dataset.rmval),1); patch(id,{values:v},0); inspFor=null; }
   else if(b.dataset.act==="addpas"){ setPassives(id,[...rawPassives(it).map(x=>Object.assign({},x)),{name:"",desc:"",unique:false}]); inspFor=null; setTimeout(()=>{ const f=[...document.querySelectorAll('[data-pas="name"]')].pop(); if(f) f.focus(); },60); }
   else if(b.dataset.rmpas!==undefined){ const list=rawPassives(it).map(x=>Object.assign({},x)); list.splice(num(b.dataset.rmpas),1); setPassives(id,list); inspFor=null; }
@@ -1620,6 +1667,8 @@ function wireQuickEdit(el){
     if(a==="tier") patch(it.id,{tier:b.dataset.v},0);
     if(a==="rmstat"){ const st=Object.assign({},it.stats); delete st[b.dataset.k]; patch(it.id,{stats:st},0); }
     if(a==="ustat"){ sealHistory(); toggleUStat(it,b.dataset.k); }
+    if(a==="mvstat") moveStat(it,b.dataset.k,num(b.dataset.d));
+    if(a==="mveff") moveEffect(it,num(b.dataset.i),num(b.dataset.d));
     if(a==="more") addPart(b.dataset.c, it.id);
     if(a==="less"){ const c=[...(it.components||[])]; const i=c.lastIndexOf(b.dataset.c); if(i>=0){ c.splice(i,1); patch(it.id,{components:c},0); } }
     if(a==="addpart"){ const r=b.getBoundingClientRect(); openPartMenu({host:it.id, kind:"in", path:qe.path, x:r.left+r.width/2, y:r.bottom, ctx:false}); return; }
@@ -1810,6 +1859,8 @@ function cardAction(btn, path){
   inspFor=null;
   if(a==="rmstat"){ const st=Object.assign({},it.stats); delete st[btn.dataset.k]; patch(id,{stats:st},0); }
   if(a==="ustat"){ sealHistory(); toggleUStat(it,btn.dataset.k); }
+  if(a==="mvstat"){ moveStat(it,btn.dataset.k,num(btn.dataset.d)); return; }
+  if(a==="mveff"){ moveEffect(it,num(btn.dataset.i),num(btn.dataset.d)); return; }
   else if(a==="uniq"){ const list=passivesOf(it).map(x=>Object.assign({},x)); if(list[i]){ list[i].unique=!list[i].unique; setPassives(id,list); } }
   else if(a==="rmpas"){ const list=passivesOf(it).map(x=>Object.assign({},x)); list.splice(i,1); setPassives(id,list); }
   else if(a==="addpas"){ const list=[...passivesOf(it).map(x=>Object.assign({},x)),{name:"New passive",desc:"",unique:false}]; setPassives(id,list); editAfterRender(path,`[data-edit="pname"][data-i="${list.length-1}"]`); }
