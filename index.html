@@ -1029,6 +1029,7 @@ let raf=0, needFit=false, tree=[];
 // Before Dec 22 nudges lived only in this browser (localStorage); those still show until the graph's next edit,
 // which moves them into the item.
 let nudges={}; try{ nudges=JSON.parse(localStorage.getItem("fob-forge-layout")||"{}"); }catch(e){}
+let snapGuide=null;                       // {x,y} lines the dragged card snapped to
 let liveNudge=null, pendingPlace=null;   // {path,dx,dy} while a card is being dragged
 let layoutDirty=null;                    // graph whose card positions need saving for the game
 const graphNudges = () => { const it=item(S.open); return (it&&it.layout&&it.layout.n) || nudges[S.open] || {}; };
@@ -1228,6 +1229,21 @@ function layout(host){
   tree.forEach(n=>{ const nd=nudgeFor(n.path); pos[n.path]={x:col[n.path]*GAPX+nd.x, y:rowY[n.depth]+nd.y, h:H[n.path]||90};
     const el=host.querySelector(`[data-path="${n.path}"]`); if(el) el.style.transform=`translate(${pos[n.path].x}px,${pos[n.path].y}px)`; });
 }
+// Dragging a card snaps it in line with the others: same height as another card, straight under or over one, or as far
+// from its parent as a sibling on the other side. Hold Alt to place it freely. The in-game shop draws the same tree on
+// much smaller cards, where a few pixels off shows.
+const SNAP=22;
+function snapDrag(free){
+  snapGuide=null; const n=liveNudge, p=n&&pos[n.path]; if(!p||free) return;
+  const par=pos[n.path.split(".").slice(0,-1).join(".")], xs=[], ys=[];
+  for(const [k,o] of Object.entries(pos)){ if(k===n.path||k.startsWith(n.path+".")) continue;
+    xs.push(o.x); ys.push(o.y);
+    if(par&&k!=="r"&&k.split(".").slice(0,-1).join(".")===n.path.split(".").slice(0,-1).join(".")) xs.push(2*par.x-o.x); }
+  const near=(list,v)=>list.reduce((b,t)=>Math.abs(t-v)<=SNAP&&(b===null||Math.abs(t-v)<Math.abs(b-v))?t:b,null);
+  const x=near(xs,p.x), y=near(ys,p.y); if(x===null&&y===null) return;
+  if(x!==null) n.dx+=x-p.x; if(y!==null) n.dy+=y-p.y;
+  snapGuide={x,y}; layout($("#nodes"));
+}
 function drawEdges(){
   let out="";
   for(const n of tree){
@@ -1243,6 +1259,8 @@ function drawEdges(){
       out+=`<path class="temp" d="M${x1},${y1} C${x1},${y1+dy} ${x2},${y2-dy} ${x2},${y2}"/>`;
     }
   }
+  if(snapGuide&&liveNudge){ const g=snapGuide, line=d=>`<path d="${d}" style="fill:none;stroke:var(--accent,#4aa8de);stroke-width:1.5;stroke-dasharray:6 6;opacity:.8"/>`;
+    if(g.x!==null) out+=line(`M${g.x+NODE_W/2},-4000 V8000`); if(g.y!==null) out+=line(`M-8000,${g.y} H8000`); }
   $("#edges").innerHTML=out;
 }
 
@@ -1980,7 +1998,7 @@ stage.addEventListener("pointermove", e=>{
   if(!drag.moved) return;
   if(drag.move){
     liveNudge={path:drag.path, dx:(e.clientX-drag.sx)/S.view.z, dy:(e.clientY-drag.sy)/S.view.z};
-    layout($("#nodes")); drawEdges();
+    layout($("#nodes")); snapDrag(e.altKey); drawEdges();
   } else { S.view.x=drag.vx+e.clientX-drag.sx; S.view.y=drag.vy+e.clientY-drag.sy; applyView(); }
 });
 stage.addEventListener("pointerup", e=>{
@@ -2006,7 +2024,7 @@ stage.addEventListener("pointerup", e=>{
   }
   stage.classList.remove("panning");
   const d=drag; drag=null; if(!d) return;
-  if(d.moved && d.move && liveNudge){ const n=liveNudge; liveNudge=null; commitNudge(n.path,n.dx,n.dy); reorderAfterDrag(n.path); render(); return; }
+  if(d.moved && d.move && liveNudge){ const n=liveNudge; liveNudge=null; snapGuide=null; commitNudge(n.path,n.dx,n.dy); reorderAfterDrag(n.path); render(); return; }
   if(d.moved) return;
   const tog=d.target.closest&&d.target.closest("[data-toggle]");
   const op=d.target.closest&&d.target.closest("[data-open]");
@@ -2027,7 +2045,7 @@ stage.addEventListener("pointerup", e=>{
     selectPath(d.path);
   } else if(S.open) selectPath("r");
 });
-stage.addEventListener("pointercancel", ()=>{ drag=null; liveNudge=null; portDrag=null; document.querySelectorAll(".port.live,.node.drop-target").forEach(n=>n.classList.remove("live","drop-target")); stage.classList.remove("panning"); render(); });
+stage.addEventListener("pointercancel", ()=>{ drag=null; liveNudge=null; snapGuide=null; portDrag=null; document.querySelectorAll(".port.live,.node.drop-target").forEach(n=>n.classList.remove("live","drop-target")); stage.classList.remove("panning"); render(); });
 // Right-click on the graph opens the Forge menu. Firefox (and some privacy settings) can refuse to let a page
 // replace the browser's menu, so the menu is opened from the right-button release itself, and the
 // A key or the + button open it too.
