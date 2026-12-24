@@ -1379,7 +1379,7 @@ const KW_BUILTIN = [
 ];
 const KW_NUM = "(?:(?:<b>)?[+-]?\\d+(?:\\.\\d+)?%?(?:</b>)?%?\\s+)?";
 // scaling written in words: "20% of your total Armor", "25% bonus magic resistance", "5% max health" (same in fob_hud.js)
-const KW_NAT = /(^|[^\w\uE000-\uF8FF])((?:<b>)?\d+(?:\.\d+)?%?(?:<\/b>)?%)\s+(of\s+)?(?:(?:your|the\s+target'?s|target'?s|their|its)\s+)?(?:(total|bonus|max(?:imum)?|missing|current|base)\s+)?(attack\s+damage|damage|affinity|armou?r|magic(?:al)?\s+resist(?:ance)?|health|hp|mana|attack\s+speed|move(?:ment)?\s+speed|growth)(?![\w]|\s+pen)/gi;
+const KW_NAT = /(^|[^\w\uE000-\uF8FF])((?:<b>)?\d+(?:\.\d+)?%?(?:<\/b>)?%)\s+(of\s+)?(?:(?:your|the\s+target'?s|target'?s|their|its)\s+)?(?:(total|bonus|max(?:imum)?|missing|current|base)\s+)?(attack\s+damage|damage|affinity|armou?r|magic(?:al)?\s+resist(?:ance)?|health|life|hp|mana|attack\s+speed|move(?:ment)?\s+speed|growth)(?![\w]|\s+(?:pen|regen))/gi;
 // "per 10 Armor", "for every 100 bonus health": the stat word becomes its icon too
 const KW_PER = /(^|[^\w\uE000-\uF8FF])((?:per|for\s+every|every)\s+(?:<b>)?\d+(?:\.\d+)?%?(?:<\/b>)?%?)\s+(?:(total|bonus|max(?:imum)?|missing|current|base)\s+)?(attack\s+damage|damage|affinity|armou?r|magic(?:al)?\s+resist(?:ance)?|health|hp|mana|attack\s+speed|move(?:ment)?\s+speed|growth)(?![\w]|\s+pen)/gi;
 // a flat stat gain in the text, "+1 Affinity", "gain 30 Armor": coloured like that stat (the word stays)
@@ -1398,10 +1398,11 @@ function kwTestStat(st, qual, pct){
     if(qual==="missing") return pct?50:mx*0.5; if(qual==="current") return pct?50:mx*0.5; return pct?null:mx; }
   return pct?null:num(testStats[st]);
 }
+const KW_THEIRS = /\b(?:target|their|its)\b/i;
 const KW_NAT_COLOR = { damage:"#b4560c", affinity:"#6a35c8", armor:"#8a6a2e", magic_resist:"#3f6fb0", health:"#2a8a3a", mana:"#1fa39a", attack_speed:"#b4560c", move_speed:"#5b6b7d", growth:"#7a6a2a" };
 function kwNatStat(w){ w=w.toLowerCase().replace(/\s+/g," ");
   if(/damage/.test(w)) return "damage"; if(w==="affinity") return "affinity"; if(/^armou?r$/.test(w)) return "armor"; if(/resist/.test(w)) return "magic_resist";
-  if(w==="health"||w==="hp") return "health"; if(w==="mana") return "mana"; if(/attack speed/.test(w)) return "attack_speed"; if(/speed/.test(w)) return "move_speed"; if(w==="growth") return "growth"; return null; }
+  if(w==="health"||w==="hp"||w==="life") return "health"; if(w==="mana") return "mana"; if(/attack speed/.test(w)) return "attack_speed"; if(/speed/.test(w)) return "move_speed"; if(w==="growth") return "growth"; return null; }
 const kwEsc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function kwCustom(){ return ((S.config&&S.config.keywords)||[]).filter(k=>k&&String(k.word||"").trim()); }
 function kwList(){   // custom first, longest first, so "Void Health" wins over "void"
@@ -1424,11 +1425,15 @@ function kwHighlight(html, mode){
   out=out.replace(KW_NAT,(m,pre,pct,of,qual,stat)=>{
     const st=kwNatStat(stat); if(!st) return m;
     if(st==="damage" && !of && !qual && !/attack/i.test(stat)) return m;   // "20% damage" alone is too vague
-    const q=qual&&!/^total$/i.test(qual)?" "+qual.toLowerCase().replace(/^maximum$/,"max"):"";
+    let q=qual&&!/^total$/i.test(qual)?" "+qual.toLowerCase().replace(/^maximum$/,"max"):"";
     const c=KW_NAT_COLOR[st];
+    // the preview adds what it comes to with the test stats, "5% [armor] = 15"; not for a target's stats (same in fob_hud.js)
+    const theirs=KW_THEIRS.test(m); if(theirs) q=" target's"+q;
+    const v=mode==="card"||theirs?null:kwTestStat(st,(qual||"").toLowerCase(),false), nv=v===null?0:parseFloat(pct.replace(/<[^>]+>/g,""))/100*v;
+    const tot=v===null?"":` = <b title="With the test stats">${Math.abs(nv)<10?Math.round(nv*10)/10:Math.round(nv)}</b>`;
     return pre+keep(mode==="card"
       ? `<span class="kw" style="--kc:${c}" title="${SCALE_LABEL[st]}">${pct}${q} <i class="sic sic-${st}"></i></span>`
-      : `<span class="kw" style="--kc:${c}">${pct}${q} <i class="sic sic-${st}" title="${SCALE_LABEL[st]}"></i></span>`);
+      : `<span class="kw" style="--kc:${c}">${pct}${q} <i class="sic sic-${st}" title="${SCALE_LABEL[st]}"></i>${tot}</span>`);
   });
   out=out.replace(KW_PER,(m,pre,per,qual,stat)=>{
     const st=kwNatStat(stat); if(!st) return m;
@@ -1598,7 +1603,7 @@ function drawGameTip(it){
     ${it.lore?`<div class="gt-lore">${richText(it.lore).replace(/\n/g,"<br>")}</div>`:""}
   </div>`;
   const tst=$("#d-gtest");
-  if(tst && !tst.contains(document.activeElement)){ SCALE_RE.lastIndex=0; KW_PERTOT.lastIndex=0; const uses=SCALE_RE.test(desc)||KW_PERTOT.test(desc); SCALE_RE.lastIndex=0; KW_PERTOT.lastIndex=0;
+  if(tst && !tst.contains(document.activeElement)){ SCALE_RE.lastIndex=0; KW_PERTOT.lastIndex=0; const uses=SCALE_RE.test(desc)||KW_PERTOT.test(desc)||(desc.match(KW_NAT)||[]).some(x=>!KW_THEIRS.test(x)); SCALE_RE.lastIndex=0; KW_PERTOT.lastIndex=0;
     tst.innerHTML=uses?`<div class="teststats" title="Stats of the contender the preview works the scaling out for">Preview as: ${Object.keys(SCALE_LABEL).map(k=>`<label>${sic(k)}<input type="number" step="any" data-teststat="${k}" value="${testStats[k]}" aria-label="Test ${SCALE_LABEL[k]}"></label>`).join("")}</div>`:""; }
   const tip=box.firstElementChild; tip.style.zoom=""; const w=box.clientWidth; if(w>0&&w<444) tip.style.zoom=((w-4)/444).toFixed(3);   // 420 wide + margins + glow
 }
