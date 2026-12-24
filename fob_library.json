@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 92,
- "publishedAt": 1798071662014,
+ "version": 93,
+ "publishedAt": 1798079914888,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -534,8 +534,8 @@
   },
   {
    "id": "fc255e1fa7d4434c",
-   "name": "Crystalpowder Cannon",
-   "key": "crystalpowder_cannon",
+   "name": "Crystal Powder Cannon",
+   "key": "crystal_powder_cannon",
    "keyEdited": false,
    "tier": "legendary",
    "category": "Deadeye",
@@ -617,6 +617,9 @@
       2.806
      ]
     }
+   },
+   "uniqueStats": {
+    "crit_mult": true
    }
   },
   {
@@ -1117,7 +1120,8 @@
    ],
    "passive": {
     "name": "Exsanguinate Hope",
-    "desc": "Convert excess Lifesteal into a shield with a maximum equals to 100% of your Damage."
+    "desc": "Convert excess Lifesteal into a shield with a maximum equals to 100% of your Damage.",
+    "unique": false
    },
    "active": {
     "behavior": "no_target",
@@ -1126,7 +1130,8 @@
     "range": 0,
     "desc": "For the next 5 seconds, convert 15% of the damage taken from enemy Contenders into a shield that lasts until broken or Rejuvenate Despair is used again.",
     "on": true,
-    "name": "Rejuvenate Despair"
+    "name": "Rejuvenate Despair",
+    "at": 1
    },
    "values": [],
    "lore": "",
@@ -1826,7 +1831,9 @@
    "categories": [],
    "cost": 6666,
    "iconId": "",
-   "stats": {},
+   "stats": {
+    "growth": -50
+   },
    "components": [],
    "passive": {
     "name": "Stonks",
@@ -1913,7 +1920,7 @@
    "tier": "advanced",
    "category": "",
    "categories": [],
-   "cost": 1415,
+   "cost": 1450,
    "iconId": "",
    "stats": {
     "lifesteal": 12,
@@ -2188,13 +2195,13 @@
    "passives": [
     {
      "name": "Corrupting touch",
-     "desc": "Attacks you deal add 20% of your armor as void damage",
+     "desc": "Attacks have (+20% total Armor) added as Void damage.",
      "unique": true
     }
    ],
    "passive": {
     "name": "Corrupting touch",
-    "desc": "Attacks you deal add 20% of your armor as void damage"
+    "desc": "Attacks have (+20% total Armor) added as Void damage."
    },
    "active": {
     "behavior": "no_target",
@@ -2203,7 +2210,8 @@
     "range": 0,
     "desc": "Create a slowly expending circle around you that roots enemies for 1.5 sec",
     "on": true,
-    "name": "Corruption is inevitable"
+    "name": "Corruption is inevitable",
+    "at": 1
    },
    "values": [],
    "lore": "",
@@ -2357,6 +2365,49 @@
   }
  ],
  "releases": [
+  {
+   "version": 93,
+   "publishedAt": 1798079914888,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Crystal Powder Cannon",
+      "lines": [
+       "renamed from Crystalpowder Cannon"
+      ]
+     },
+     {
+      "name": "Hope & Despair",
+      "lines": [
+       "active reworked"
+      ]
+     },
+     {
+      "name": "The Jokester Mask",
+      "lines": [
+       "now gives +-50 Growth"
+      ]
+     },
+     {
+      "name": "Torturer's Pickaxe",
+      "lines": [
+       "cost 1,415 → 1,450"
+      ]
+     },
+     {
+      "name": "Void Plated-Armor",
+      "lines": [
+       "Corrupting touch reworked",
+       "active reworked"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 92,
    "publishedAt": 1798071662014,
