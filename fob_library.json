@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 95,
- "publishedAt": 1798086560786,
+ "version": 96,
+ "publishedAt": 1798086657397,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -1647,10 +1647,10 @@
    "keyEdited": false,
    "tier": "component",
    "category": "Tank",
-   "cost": 400,
+   "cost": 360,
    "iconId": "",
    "stats": {
-    "armor": 20
+    "armor": 18
    },
    "components": [],
    "passive": {
@@ -2378,6 +2378,25 @@
   }
  ],
  "releases": [
+  {
+   "version": 96,
+   "publishedAt": 1798086657397,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Rusty Breastplate",
+      "lines": [
+       "cost 400 → 360",
+       "Armor 20 → 18"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 95,
    "publishedAt": 1798086560786,
