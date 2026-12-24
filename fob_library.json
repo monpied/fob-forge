@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 97,
- "publishedAt": 1798088396970,
+ "version": 98,
+ "publishedAt": 1798151936254,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -108,7 +108,8 @@
    "lore": "",
    "createdAt": 1798049919939,
    "updatedAt": 1798049919939,
-   "dotaId": 8120
+   "dotaId": 8120,
+   "layout": null
   },
   {
    "id": "def981e4c2704334",
@@ -1077,7 +1078,7 @@
    ],
    "passive": {
     "name": "Indomitable Will",
-    "desc": "Store 10% of the damage you take to your health in the form of Valor. Your maximum Valor equals to 100% of your maximum health."
+    "desc": "Store 20% of the damage you take to your health in the form of Valor. Your maximum Valor equals to 100% of your maximum health.\n\nYou lose your Valor after not taking damage for 6 seconds."
    },
    "active": {
     "behavior": "no_target",
@@ -1086,7 +1087,8 @@
     "range": 0,
     "name": "Remember your promise",
     "desc": "Trade your Valor into a Shield. The shield starts decaying if you haven't taken damage from a Contender for 5 seconds over 5 seconds.",
-    "on": true
+    "on": true,
+    "at": 1
    },
    "values": [],
    "lore": "",
@@ -1097,7 +1099,7 @@
    "passives": [
     {
      "name": "Indomitable Will",
-     "desc": "Store 10% of the damage you take to your health in the form of Valor. Your maximum Valor equals to 100% of your maximum health.",
+     "desc": "Store 20% of the damage you take to your health in the form of Valor. Your maximum Valor equals to 100% of your maximum health.\n\nYou lose your Valor after not taking damage for 6 seconds.",
      "unique": true
     }
    ]
@@ -1180,16 +1182,18 @@
    ],
    "passive": {
     "name": "Declinism",
-    "desc": "You cannot regenerate life"
+    "desc": "You cannot regenerate life",
+    "unique": true
    },
    "active": {
     "behavior": "no_target",
     "cooldown": 15,
     "mana": 0,
     "range": 0,
-    "desc": "Your next spell cast creates a void clone copying your next spell cast at 50% effectiveness",
+    "desc": "Your next non-ultimate spell cast will be cast again by a Void Clone at 50% effectiveness.",
     "on": true,
-    "name": "Void incarnate"
+    "name": "Void Incarnate",
+    "at": 1
    },
    "values": [],
    "lore": "",
@@ -2447,6 +2451,31 @@
   }
  ],
  "releases": [
+  {
+   "version": 98,
+   "publishedAt": 1798151936254,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Hope",
+      "lines": [
+       "Indomitable Will reworked",
+       "active reworked"
+      ]
+     },
+     {
+      "name": "Infinite Gloom",
+      "lines": [
+       "active reworked"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 97,
    "publishedAt": 1798088396970,
