@@ -392,8 +392,18 @@ button.ustat:hover{color:var(--fg);background:var(--panel-2)}
 .gt-icon span{color:#f4f8fc;font-size:9px;font-weight:700;text-align:center;padding:2px;line-height:1.1}
 .gt-title{flex:1;min-width:0}.gt-name{color:#16202c;font-size:19px;font-weight:700;line-height:1.15}.gt-level{font-size:13px;color:#6e7c8c}
 .gt-costs{text-align:right;color:#64738a;font-size:14px}
-.gt-pas{font-size:15px;line-height:1.3;margin-top:7px}
+.gt-pas{font-size:15px;line-height:1.3;margin-top:7px;padding-left:2px}
 .gt-lines{margin-top:8px}.gt-stat{font-size:15px;color:#232d39;margin-top:1px}
+.kw{color:color-mix(in srgb,var(--kc) 72%,var(--fg))}.gtip .kw{color:var(--kc)}
+.kwtot{color:var(--muted)}.gtip .kwtot{color:#16202c}
+.kw .sic{width:13px;height:13px;vertical-align:-2px;margin:0 1px;background:currentColor}
+.kwtypo{font-size:12px;color:var(--warn,#c98a1a);display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-top:2px}
+.kwtypo[hidden]{display:none}
+.kwdlg{max-width:640px}.kwb{display:grid;gap:4px}.kwrow{display:flex;gap:8px;align-items:baseline;font-size:13px}
+.kwrow .muted{font-size:12px}.kwsw{width:12px;height:12px;border-radius:3px;flex:none;align-self:center}
+.kwc{display:grid;gap:6px}.kwedit{display:grid;grid-template-columns:150px 34px 1fr auto;gap:6px;align-items:center}
+.kwedit input[type=color]{width:34px;height:30px;padding:0;border:1px solid var(--line-2);border-radius:6px;background:none}
+.kwty{display:grid;gap:4px;max-height:220px;overflow:auto}.kwtyrow{display:flex;justify-content:space-between;gap:10px;font-size:13px;align-items:center}
 .scl b{font-weight:700}.scl .sic{width:13px;height:13px;vertical-align:-2px;margin:0 1px}
 .gtip .scl .sic{--stat-ic:#70624f;background:#70624f}
 .teststats{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:11.5px;color:var(--muted);margin:-6px 0 8px}
@@ -462,6 +472,7 @@ pre.code{margin:0;font-family:var(--f-mono);font-size:12px;line-height:1.5;backg
     <span class="status" id="status">Connecting</span>
     <div class="relbar" id="relbar" hidden></div>
     <button class="btn" id="btnGold">Gold values</button>
+    <button class="btn" id="btnKw" title="Words coloured automatically in descriptions">Keywords</button>
     <button class="btn" id="btnExport">Export</button>
   </header>
   <div class="work" id="work">
@@ -875,11 +886,13 @@ const plainText = t => String(t||"").replace(/<\/?(font|b|i)[^>]*>/g,"").replace
 // also be %value% keys). The game shows "46 = (50 + 80% [icon]) physical damage" with the total from the contender's
 // stats (fob_hud.js ItemScaling); cards show the formula, the tooltip preview a total for the test stats below it.
 const SCALE_RE = /\{\{\s*(?:(%[A-Za-z0-9_]+%|[\d.]+)\s*\+\s*)?(%[A-Za-z0-9_]+%|[\d.]+)\s*%?\s*([A-Za-z_]+)(?:\s+([A-Za-z]+))?\s*\}\}/g;
-const SCALE_STAT = { damage:"damage", ad:"damage", attack:"damage", affinity:"affinity", ap:"affinity", armor:"armor", health:"health", hp:"health", life:"health", mana:"mana" };
+const SCALE_STAT = { damage:"damage", ad:"damage", attack:"damage", affinity:"affinity", ap:"affinity", armor:"armor", health:"health", hp:"health", life:"health", mana:"mana",
+  mr:"magic_resist", magic_resist:"magic_resist", magicresist:"magic_resist", resist:"magic_resist", attack_speed:"attack_speed", as:"attack_speed",
+  move_speed:"move_speed", ms:"move_speed", speed:"move_speed", growth:"growth" };
 const SCALE_TYPE = { physical:["#a3131c","physical damage"], magical:["#4aa8de","magic damage"], magic:["#4aa8de","magic damage"],
   void:["#7a2fd0","void damage"], pure:["#7a2fd0","void damage"], heal:["#2a8a3a","health"], shield:["#1f7fa8","shield"] };
-const SCALE_LABEL = { damage:"Damage", affinity:"Affinity", armor:"Armor", health:"Health", mana:"Mana" };
-let testStats = { damage:60, affinity:0, armor:5, health:650, mana:350 };   // a level-1 contender (systems/growth.md)
+const SCALE_LABEL = { damage:"Damage", affinity:"Affinity", armor:"Armor", magic_resist:"Magic Resistance", health:"Health", mana:"Mana", attack_speed:"Attack Speed", move_speed:"Move Speed", growth:"Growth" };
+let testStats = { damage:60, affinity:0, armor:5, magic_resist:25, health:650, mana:350, attack_speed:100, move_speed:330, growth:5 };   // a level-1 contender (systems/growth.md)
 try{ Object.assign(testStats, JSON.parse(localStorage.getItem("fob-forge-teststats")||"{}")); }catch(e){}
 function scaleHtml(text, vals, withTotal, colorsFor){
   const nk = t => { const m=/^%([A-Za-z0-9_]+)%$/.exec(t); return m ? num(vals[m[1]]) : num(t); };
@@ -894,7 +907,7 @@ function scaleHtml(text, vals, withTotal, colorsFor){
 }
 function fillValues(it, text){
   const vals={}; (it.values||[]).forEach(v=>{ if(v.key) vals[v.key]=v.value; });
-  return scaleHtml(richText(text), vals, false, c=>({"#a3131c":"#e0565e","#4aa8de":"#6cc0ef","#7a2fd0":"#a979ec","#2a8a3a":"#5cc06c","#1f7fa8":"#5ab3d8"}[c]||c)).replace(/%([\w]+)%/g,(m,k)=>k in vals?`<b>${esc(vals[k])}</b>`:m).replace(/\n/g,"<br>");
+  return kwHighlight(scaleHtml(richText(text), vals, false, c=>({"#a3131c":"#e0565e","#4aa8de":"#6cc0ef","#7a2fd0":"#a979ec","#2a8a3a":"#5cc06c","#1f7fa8":"#5ab3d8"}[c]||c)).replace(/%([\w]+)%/g,(m,k)=>k in vals?`<b>${esc(vals[k])}</b>`:m).replace(/\n/g,"<br>"), "card");
 }
 const recipeCount = (itemId, compId) => (((item(itemId)||{}).components)||[]).filter(x=>x===compId).length;
 function countBy(arr){ const m={}; arr.forEach(x=>m[x]=(m[x]||0)+1); return m; }
@@ -1323,7 +1336,7 @@ function drawInspector(){
   updateDerived(it);
 }
 function updateDerived(it){
-  drawGameTip(it);
+  drawGameTip(it); refreshTypos();
   const el = $("#d-cost"); if(!el) return;
   const cc = compCost(it), comb = num(it.cost)-cc;
   el.innerHTML = (it.components||[]).length
@@ -1342,6 +1355,188 @@ function updateDerived(it){
     <tr class="tot"><td>Stat value</td><td>for ${fmt(num(it.cost))} cost</td><td class="gold">${fmt(e.worth)}</td></tr></tbody></table>
     <p class="note" style="margin:0">${verdict}${e.unpriced.length?` Not counted: ${esc(e.unpriced.join(", "))} (no gold value set).`:""}${num((it.stats||{}).growth)?` Growth (+${esc(it.stats.growth)}) is never priced.`:""}</p>`
     : `<p class="note" style="margin:0">${Object.keys(it.stats||{}).length?"None of this item's stats have a gold value yet.":"Add stats to see how much they're worth."} <button class="btn sm" data-act="gold">Set gold values</button></p>`);
+}
+
+// ---------- keywords (Dec 23) ----------
+// Known words are coloured automatically wherever they appear in a description: damage types, healing, shields,
+// mana, gold, crowd control, plus your own keywords (Keywords dialog, saved in config.keywords and synced to the
+// game). Nothing is stored in the text, so it applies to every item at once. A number right before a damage /
+// heal / custom keyword is coloured with it ("20% physical damage"). Same list and rules as fob_hud.js (KW_BUILTIN).
+const KW_BUILTIN = [
+  {id:"physical", label:"Physical damage", color:"#a3131c", num:true, pat:"(?:bonus\\s+)?physical\\s+damage", ex:"physical damage"},
+  {id:"magical",  label:"Magic damage",    color:"#4aa8de", num:true, pat:"(?:bonus\\s+)?magic(?:al)?\\s+damage", ex:"magic damage"},
+  {id:"void",     label:"Void damage",     color:"#7a2fd0", num:true, pat:"(?:bonus\\s+)?(?:void|pure)\\s+damage", ex:"void damage"},
+  {id:"heal",     label:"Healing",         color:"#2a8a3a", num:true, pat:"heal(?:s|ed|ing)?", ex:"heal, heals, healing"},
+  {id:"shield",   label:"Shield",          color:"#1f7fa8", num:true, pat:"shield(?:s|ed|ing)?", ex:"shield, shields"},
+  {id:"mana",     label:"Mana",            color:"#1fa39a", num:true, pat:"mana", ex:"mana"},
+  {id:"gold",     label:"Gold",            color:"#8a6d00", num:true, pat:"gold", ex:"gold"},
+  {id:"cc",       label:"Crowd control",   color:"#b8336a", num:false, pat:"stun(?:s|ned|ning)?|root(?:s|ed|ing)?|silence(?:s|d)?|pin(?:s|ned)?|slow(?:s|ed|ing)?|knock(?:s|ed)?[ -]?ups?|knocked\\s+up|taunt(?:s|ed)?|fear(?:s|ed)?|disarm(?:s|ed)?", ex:"Stun, Root, Silence, Pinned, Slow, Knock-up, Taunt, Fear, Disarm"},
+];
+const KW_NUM = "(?:(?:<b>)?[+-]?\\d+(?:\\.\\d+)?%?(?:</b>)?%?\\s+)?";
+// scaling written in words: "20% of your total Armor", "25% bonus magic resistance", "5% max health" (same in fob_hud.js)
+const KW_NAT = /(^|[^\w\uE000-\uF8FF])((?:<b>)?\d+(?:\.\d+)?%?(?:<\/b>)?%)\s+(of\s+)?(?:(?:your|the\s+target'?s|target'?s|their|its)\s+)?(?:(total|bonus|max(?:imum)?|missing|current|base)\s+)?(attack\s+damage|damage|affinity|armou?r|magic(?:al)?\s+resist(?:ance)?|health|hp|mana|attack\s+speed|move(?:ment)?\s+speed|growth)(?![\w])/gi;
+// "per 10 Armor", "for every 100 bonus health": the stat word becomes its icon too
+const KW_PER = /(^|[^\w\uE000-\uF8FF])((?:per|for\s+every|every)\s+(?:<b>)?\d+(?:\.\d+)?%?(?:<\/b>)?%?)\s+(?:(total|bonus|max(?:imum)?|missing|current|base)\s+)?(attack\s+damage|damage|affinity|armou?r|magic(?:al)?\s+resist(?:ance)?|health|hp|mana|attack\s+speed|move(?:ment)?\s+speed|growth)(?![\w])/gi;
+// a flat stat gain in the text, "+1 Affinity", "gain 30 Armor": coloured like that stat (the word stays)
+const KW_GAIN = /(^|[^\w\uE000-\uF8FF])((?:<b>)?[+-]?\d+(?:\.\d+)?(?:<\/b>)?%?\s+(?:bonus\s+)?(?:attack\s+damage|damage|affinity|armou?r|magic(?:al)?\s+resist(?:ance)?|health|hp|mana|attack\s+speed|move(?:ment)?\s+speed|growth))(?![\w])/gi;
+// "25 Physical Damage per 10 Armor": the total for the contender's stats is added after it, in full steps only
+// (per 10 Armor: 9 Armor gives nothing, 19 gives one step). Same rule in fob_hud.js (KW_PERTOT).
+const KW_PERTOT = /(^|[^\w\uE000-\uF8FF])((?:<b>)?([+-]?\d+(?:\.\d+)?)(?:<\/b>)?(%?)\s+(?:[A-Za-z'-]+\s+){0,4}?(?:per|for\s+every|every)\s+(?:<b>)?(\d+(?:\.\d+)?)(?:<\/b>)?(%?)\s+(?:(total|bonus|max(?:imum)?|missing|current|base)\s+)?(attack\s+damage|damage|affinity|armou?r|magic(?:al)?\s+resist(?:ance)?|health|hp|mana|attack\s+speed|move(?:ment)?\s+speed|growth))(?![\w])/gi;
+function kwPerTotal(n, step, stepPct, qual, st, statVal){
+  const v=statVal(st, (qual||"").toLowerCase(), !!stepPct); if(v===null||!(num(step)>0)) return null;
+  const k=Math.floor(v/num(step)+1e-9); return Math.round(num(n)*k*10)/10;
+}
+// the Forge's stand-in for the contender: the preview's test stats (missing health / mana taken as half)
+function kwTestStat(st, qual, pct){
+  if(qual==="bonus"||qual==="base") return null;
+  if(st==="health"||st==="mana"){ const mx=num(testStats[st]);
+    if(qual==="missing") return pct?50:mx*0.5; if(qual==="current") return pct?50:mx*0.5; return pct?null:mx; }
+  return pct?null:num(testStats[st]);
+}
+const KW_NAT_COLOR = { damage:"#b4560c", affinity:"#6a35c8", armor:"#8a6a2e", magic_resist:"#3f6fb0", health:"#2a8a3a", mana:"#1fa39a", attack_speed:"#b4560c", move_speed:"#5b6b7d", growth:"#7a6a2a" };
+function kwNatStat(w){ w=w.toLowerCase().replace(/\s+/g," ");
+  if(/damage/.test(w)) return "damage"; if(w==="affinity") return "affinity"; if(/^armou?r$/.test(w)) return "armor"; if(/resist/.test(w)) return "magic_resist";
+  if(w==="health"||w==="hp") return "health"; if(w==="mana") return "mana"; if(/attack speed/.test(w)) return "attack_speed"; if(/speed/.test(w)) return "move_speed"; if(w==="growth") return "growth"; return null; }
+const kwEsc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function kwCustom(){ return ((S.config&&S.config.keywords)||[]).filter(k=>k&&String(k.word||"").trim()); }
+function kwList(){   // custom first, longest first, so "Void Health" wins over "void"
+  const cu=kwCustom().map(k=>({id:"c:"+k.word, label:k.word, color:k.color||"#c0602a", num:true, def:k.def||"",
+    pat:kwEsc(String(k.word).trim()).replace(/\s+/g,"\\s+")+"(?:s|es)?", custom:true})).sort((a,b)=>b.label.length-a.label.length);
+  return cu.concat(KW_BUILTIN);
+}
+// colour the keywords in already-built tooltip html; tags, coloured runs and scaling are left alone
+function kwHighlight(html, mode){
+  const saved=[]; const keep=m=>{ saved.push(m); return String.fromCharCode(0xE000+saved.length-1); };
+  const protect=t=>t.replace(/<font\b[^>]*>[\s\S]*?<\/font>|<span class="(?:scl|kw)[^"]*"[^>]*>[\s\S]*?<\/span>|<h1>[\s\S]*?<\/h1>|<img\b[^>]*>|<i class="sic[^"]*"[^>]*><\/i>|<[^>]+>/g,
+    m=>/^<\/?(b|br|i)\b/i.test(m)?m:keep(m));
+  let out=protect(String(html||""));
+  if(mode!=="card") out=out.replace(KW_PERTOT,(m,pre,whole,n,npct,step,spct,qual,stat)=>{   // cards show the rule, the preview a total
+    const st=kwNatStat(stat); if(!st) return m;
+    const t=kwPerTotal(n,step,spct,qual,st,kwTestStat); if(t===null) return m;
+    return pre+whole+" "+keep(`<span class="kwtot" title="With the test stats">(<b>${gtFmt(t)}${npct}</b>)</span>`);
+  });
+  // scaling written in words, "20% of your total Armor", "25% bonus magic resistance": the stat word becomes its icon
+  out=out.replace(KW_NAT,(m,pre,pct,of,qual,stat)=>{
+    const st=kwNatStat(stat); if(!st) return m;
+    if(st==="damage" && !of && !qual && !/attack/i.test(stat)) return m;   // "20% damage" alone is too vague
+    const q=qual&&!/^total$/i.test(qual)?" "+qual.toLowerCase().replace(/^maximum$/,"max"):"";
+    const c=KW_NAT_COLOR[st];
+    return pre+keep(mode==="card"
+      ? `<span class="kw" style="--kc:${c}" title="${SCALE_LABEL[st]}">${pct}${q} <i class="sic sic-${st}"></i></span>`
+      : `<span class="kw" style="--kc:${c}">${pct}${q} <i class="sic sic-${st}" title="${SCALE_LABEL[st]}"></i></span>`);
+  });
+  out=out.replace(KW_PER,(m,pre,per,qual,stat)=>{
+    const st=kwNatStat(stat); if(!st) return m;
+    if(st==="damage" && !qual && !/attack/i.test(stat)) return m;   // "per 100 damage dealt" isn't the Damage stat
+    const q=qual&&!/^total$/i.test(qual)?" "+qual.toLowerCase().replace(/^maximum$/,"max"):"";
+    return pre+keep(`<span class="kw" style="--kc:${KW_NAT_COLOR[st]}" title="${SCALE_LABEL[st]}">${per}${q} <i class="sic sic-${st}"></i></span>`);
+  });
+  out=out.replace(KW_GAIN,(m,pre,g)=>{
+    const st=kwNatStat(g.replace(/^.*?\d(?:<\/b>)?%?\s+(?:bonus\s+)?/i,"")); if(!st) return m;
+    if(st==="damage" && !/^(?:<b>)?[+-]|bonus/i.test(g) && !/attack/i.test(g)) return m;   // "100 damage dealt" isn't a Damage gain
+    return pre+keep(`<span class="kw" style="--kc:${KW_NAT_COLOR[st]}">${g}</span>`);
+  });
+  for(const k of kwList()){
+    const re=new RegExp("(^|[^\\w\\uE000-\\uF8FF])("+(k.num?KW_NUM:"")+"(?:"+k.pat+"))(?![\\w])","gi");
+    out=out.replace(re,(m,pre,word)=>pre+keep(mode==="card"
+      ? `<span class="kw" style="--kc:${k.color}"${k.def?` title="${esc(k.label+": "+k.def)}"`:""}>${word}</span>`
+      : `<font color='${k.color}'>${word}</font>`));
+  }
+  for(let n=0;n<8&&/[\uE000-\uF8FF]/.test(out);n++) out=out.replace(/[\uE000-\uF8FF]/g,c=>saved[c.charCodeAt(0)-0xE000]);
+  return out;
+}
+// ---------- keyword typos ----------
+const KW_TYPO_TARGETS = ["physical","magical","damage","silence","silenced","stunned","stunning","shield","shields","pinned","rooted","healing","knockup"];
+const KW_TYPO_OK = new Set(["damages","damaged","shielded","healthy","health","healer","silenced","stunt","stunts","rooster","manage","mania","golden","avoid","voided","slowly","pinch","magic","magically","physically","field","fields","yield","yields","wield","wields","sealing","heading","dealing","feeling","reading","leading","heating","hearing","heaping","pinnacle","printed","pointed","rotted","routed","rooter","shells","stunner","sunned","spinned","dammage"]);
+function kwLev(a,b){ if(Math.abs(a.length-b.length)>2) return 9; const d=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t; } } return d[b.length]; }
+function kwTypos(text){
+  const plain=String(text||"").replace(/\{\{[\s\S]*?\}\}/g," ").replace(/<[^>]+>/g," ").replace(/%\w+%/g," ");
+  const custom=kwCustom().map(k=>String(k.word).trim()).filter(w=>w.length>=4 && !/\s/.test(w));
+  const targets=KW_TYPO_TARGETS.concat(custom.map(w=>w.toLowerCase()));
+  const valid=new RegExp("^(?:"+kwList().map(k=>k.pat).join("|")+")$","i");
+  const found=[], seen=new Set();
+  for(const w of plain.match(/[A-Za-z][A-Za-z'-]{3,}/g)||[]){
+    const lw=w.toLowerCase(); if(seen.has(lw)||KW_TYPO_OK.has(lw)||valid.test(w)||targets.includes(lw)) continue;
+    let best=null;
+    for(const t of targets){ const lim=t.length>=8?2:1; if(lw.length<4||(lw.length<5&&t.length>5)) continue; const d=kwLev(lw,t); if(d<=lim&&(!best||d<best.d)) best={d,t}; }
+    if(best){ seen.add(lw); const c=custom.find(x=>x.toLowerCase()===best.t); let good=c||best.t; if(!c&&/^[A-Z]/.test(w)) good=good[0].toUpperCase()+good.slice(1); found.push({bad:w,good}); }
+  }
+  return found;
+}
+function kwFixText(text, bad, good){ return String(text).replace(new RegExp("(^|[^\\w])"+kwEsc(bad)+"(?![\\w])","g"),(m,p)=>p+good); }
+// under each description field in the side panel: "Possible typo: Fevr → Fever"
+function refreshTypos(){
+  document.querySelectorAll('#insp textarea[data-pas="desc"], #insp #f-adesc').forEach(ta=>{
+    const bar=ta.nextElementSibling&&ta.nextElementSibling.classList.contains("fmtbar")?ta.nextElementSibling:ta;
+    let box=bar.nextElementSibling; if(!box||!box.classList.contains("kwtypo")){ box=document.createElement("div"); box.className="kwtypo"; bar.after(box); }
+    const ty=kwTypos(ta.value);
+    box.innerHTML=ty.length?`Possible typo${ty.length>1?"s":""}: ${ty.map(t=>`<b>${esc(t.bad)}</b> → <button type="button" class="btn sm" data-kwfix="${esc(t.bad)}" data-good="${esc(t.good)}">${esc(t.good)}</button>`).join(" ")}`:"";
+    box.hidden=!ty.length;
+  });
+}
+document.addEventListener("click",e=>{ const b=e.target.closest(".kwtypo [data-kwfix]"); if(!b) return;
+  const box=b.closest(".kwtypo"); let ta=box.previousElementSibling; if(ta&&ta.classList.contains("fmtbar")) ta=ta.previousElementSibling;
+  if(!ta||ta.tagName!=="TEXTAREA") return; ta.value=kwFixText(ta.value,b.dataset.kwfix,b.dataset.good); ta.dispatchEvent(new Event("input",{bubbles:true})); refreshTypos(); });
+// every description of every item, for the dialog's typo list and the clean-up
+function kwDescs(it){ const out=[]; passivesOf(it).forEach((pa,i)=>out.push({where:"passive "+(pa.name||i+1), get:()=>pa.desc||"", key:["p",i]}));
+  if(it.active&&it.active.on) out.push({where:"active "+(it.active.name||""), get:()=>it.active.desc||"", key:["a"]}); return out; }
+function kwSetDesc(it, key, text){
+  if(key[0]==="a") return {active:Object.assign({},it.active,{desc:text})};
+  const pas=passivesOf(it).map(p=>Object.assign({},p)); pas[key[1]].desc=text; return {passives:pas, passive:pas[0]};
+}
+// old hand-picked colours that the automatic highlighting now covers
+function kwCleanText(text){
+  let n=0; const valid=new RegExp("^\\s*"+KW_NUM+"(?:"+kwList().map(k=>k.pat).join("|")+")\\s*$","i");
+  const out=String(text).replace(/<font color=['"]#[0-9a-fA-F]{3,8}['"]>([\s\S]*?)<\/font>/g,(m,inner)=>valid.test(inner.replace(/<\/?b>/g,""))?(n++,inner):m);
+  return {text:out,n};
+}
+// ---------- Keywords dialog ----------
+function openKeywords(){
+  closeDialog(); dlgKind="kw";
+  dlg=document.createElement("div"); dlg.className="scrim"; dlg.addEventListener("click",e=>{ if(e.target===dlg) closeDialog(); });
+  document.body.appendChild(dlg); drawKeywords();
+}
+function drawKeywords(){
+  if(!dlg) return;
+  const ro=!canEdit()?"disabled":"", kws=(S.config.keywords||[]);
+  const typos=[]; let cleanN=0;
+  allItems().forEach(it=>kwDescs(it).forEach(d=>{ kwTypos(d.get()).forEach(t=>typos.push({it,d,t})); cleanN+=kwCleanText(d.get()).n; }));
+  dlg.innerHTML=`<div class="dlg kwdlg" role="dialog" aria-label="Keywords">
+    <header><h2>Keywords</h2><button class="btn" data-x="close">Close</button></header>
+    <div class="body">
+      <p class="note" style="margin:0;max-width:64ch">These words are coloured automatically in every description, in the Forge and in game. A number right before one is coloured with it ("20% physical damage"). Plurals and other forms count (stun, stuns, stunned).</p>
+      <h4 class="sub-h">Built in</h4>
+      <div class="kwb">${KW_BUILTIN.map(k=>`<div class="kwrow"><span class="kwsw" style="background:${k.color}"></span><b>${k.label}</b><span class="muted">${esc(k.ex)}</span></div>`).join("")}</div>
+      <h4 class="sub-h">Your keywords</h4>
+      <div class="kwc">${kws.map((k,i)=>`<div class="kwedit"><input class="field" data-kw="word" data-i="${i}" value="${esc(k.word||"")}" placeholder="Word, e.g. Fever" aria-label="Keyword" ${ro}>
+        <input type="color" data-kw="color" data-i="${i}" value="${esc(k.color||"#c0602a")}" aria-label="Colour" ${ro}>
+        <input class="field" data-kw="def" data-i="${i}" value="${esc(k.def||"")}" placeholder="What it means (optional)" aria-label="Definition" ${ro}>
+        <button class="x" data-kwrm="${i}" aria-label="Remove ${esc(k.word||"keyword")}" ${ro}>×</button></div>`).join("")||`<p class="note" style="margin:0">None yet. Add the mechanics your items share, like Fever or Valor.</p>`}
+      ${canEdit()?`<button class="btn sm" data-kwadd>+ Add keyword</button>`:""}</div>
+      <h4 class="sub-h">Possible typos</h4>
+      ${typos.length?`<div class="kwty">${typos.map(({it,d,t},n)=>`<div class="kwtyrow"><span>${esc(it.name||"Unnamed")} <span class="muted">· ${esc(d.where)}</span></span><span><b>${esc(t.bad)}</b> → ${canEdit()?`<button class="btn sm" data-kwtyfix="${n}">${esc(t.good)}</button>`:esc(t.good)}</span></div>`).join("")}</div>`
+        :`<p class="note" style="margin:0">None found.</p>`}
+      <h4 class="sub-h">Old colours</h4>
+      <p class="note" style="margin:0">${cleanN?`${cleanN} hand-picked colour${cleanN>1?"s":""} in descriptions ${cleanN>1?"are":"is"} now covered by the keywords. Removing them keeps the look and lets later colour changes apply.`:"No hand-picked colours left that the keywords cover."}</p>
+      ${cleanN&&canEdit()?`<button class="btn sm" data-kwclean>Remove ${cleanN} old colour${cleanN>1?"s":""}</button>`:""}
+    </div></div>`;
+  const d=dlg.querySelector(".dlg");
+  d.addEventListener("click",e=>{
+    if(e.target.closest('[data-x="close"]')){ closeDialog(); return; }
+    if(!canEdit()) return;
+    const t=e.target.closest("button"); if(!t) return;
+    if(t.dataset.kwadd!==undefined){ saveConfig({keywords:(S.config.keywords||[]).concat([{word:"",color:"#c0602a",def:""}])}); drawKeywords(); dlg.querySelector('.kwedit:last-of-type [data-kw="word"]')?.focus(); return; }
+    if(t.dataset.kwrm!==undefined){ const k=(S.config.keywords||[]).slice(); k.splice(num(t.dataset.kwrm),1); saveConfig({keywords:k}); }
+    if(t.dataset.kwtyfix!==undefined){ const {it,d:dd,t:ty}=typos[num(t.dataset.kwtyfix)]; sealHistory(); patch(it.id,kwSetDesc(it,dd.key,kwFixText(dd.get(),ty.bad,ty.good)),0); }
+    if(t.dataset.kwclean!==undefined){ sealHistory(); let total=0;
+      allItems().forEach(it=>{ let cur=it, ch=null; kwDescs(it).forEach(dd=>{ const r=kwCleanText(dd.get()); if(r.n){ total+=r.n; ch=Object.assign(ch||{},kwSetDesc(cur,dd.key,r.text)); cur=Object.assign({},cur,ch); } }); if(ch) patch(it.id,ch,0); });
+      toast(`Removed ${total} old colour${total===1?"":"s"}. Ctrl+Z puts them back.`); }
+    inspFor=null; render(); setTimeout(drawKeywords,0);
+  });
+  d.addEventListener("change",e=>{ const t=e.target; if(!canEdit()||!t.dataset.kw) return;
+    const k=(S.config.keywords||[]).map(x=>Object.assign({},x)); const i=num(t.dataset.i); if(!k[i]) return;
+    k[i][t.dataset.kw]=t.dataset.kw==="word"?t.value.trim():t.value; saveConfig({keywords:k}); inspFor=null; render(); drawKeywords(); });
 }
 
 // ---------- in-game tooltip preview ----------
@@ -1371,8 +1566,9 @@ function tipSections(desc, activeCost){
     s=s.replace(/(<br>)*<font color='#9b97b2'>Cooldown: ([^<]*)<\/font>$/,(m,br,t)=>{ cd=t; return ""; });
     return s.replace(/^<h1>\s*(Unique Passive|Passive|Active)(?::\s*(.*?))?\s*<\/h1>(<br>)*/,(m,kind,title)=>{
         const cost=kind==="Active"?(activeCost||""):cd;
-        const head=title&&title!==kind?`<font color='#8794a4'>${kind} –</font> <font color='#1d4f88'><b>${title}</b></font>`:`<font color='#1d4f88'><b>${kind}</b></font>`;
-        return `${head}${cost?` <font color='#64738a'>(${cost})</font>`:""}<font color='#1d4f88'><b>:</b></font> `; })
+        const nc=kind==="Active"?"#0b98a8":"#3b8ad8";   // passives light blue, actives cyan; text on the next line
+        const head=title&&title!==kind?`<font color='#8794a4'>${kind} –</font> <font color='${nc}'><b>${title}</b></font>`:`<font color='${nc}'><b>${kind}</b></font>`;
+        return `${head}${cost?` <font color='#64738a'>(${cost})</font>`:""}<br>`; })
       .replace(/<h1>(.*?)<\/h1>/g,"<b>$1</b> ");
   }).filter(Boolean);
 }
@@ -1384,7 +1580,7 @@ function drawGameTip(it){
   const ac=it.active&&it.active.on?it.active:null;
   const activeCost=ac?[num(ac.cooldown)?gtFmt(num(ac.cooldown))+"s":"", num(ac.mana)?gtFmt(num(ac.mana))+" mana":""].filter(Boolean).join(", "):"";
   const descHtml = tipSections(desc, activeCost).map(s=>`<div class="gt-pas">${scaleHtml(richText(s), vals, true)
-      .replace(/%([A-Za-z0-9_]+)%/g,(m,k)=>`<b>${esc(k in vals?gtFmt(num(vals[k])):"0")}</b>`).replace(/%%/g,"%")}</div>`).join("");
+      .replace(/%([A-Za-z0-9_]+)%/g,(m,k)=>`<b>${esc(k in vals?gtFmt(num(vals[k])):"0")}</b>`).replace(/%%/g,"%").replace(/[\s\S]*/,h=>kwHighlight(h,"tip"))}</div>`).join("");
   const a=it.active&&it.active.on?it.active:null, src=iconSrc(it);
   const rows=Object.entries(it.stats||{}).filter(([k,v])=>STAT[k]&&num(v)).map(([k,v])=>{ const s=STAT[k], c=GT_STAT_COLORS[k]||"#16202c";
     return `<div class="gt-stat"><span style="color:${c}"><b>${signed(gtFmt(num(v)))}${s.pct?"%":""}</b></span> ${esc(s.label)}${isUStat(it,k)?" (Unique)":""}</div>`; }).join("");
@@ -1397,9 +1593,9 @@ function drawGameTip(it){
     ${it.lore?`<div class="gt-lore">${richText(it.lore).replace(/\n/g,"<br>")}</div>`:""}
   </div>`;
   const tst=$("#d-gtest");
-  if(tst && !tst.contains(document.activeElement)){ SCALE_RE.lastIndex=0; const uses=SCALE_RE.test(desc); SCALE_RE.lastIndex=0;
+  if(tst && !tst.contains(document.activeElement)){ SCALE_RE.lastIndex=0; KW_PERTOT.lastIndex=0; const uses=SCALE_RE.test(desc)||KW_PERTOT.test(desc); SCALE_RE.lastIndex=0; KW_PERTOT.lastIndex=0;
     tst.innerHTML=uses?`<div class="teststats" title="Stats of the contender the preview works the scaling out for">Preview as: ${Object.keys(SCALE_LABEL).map(k=>`<label>${sic(k)}<input type="number" step="any" data-teststat="${k}" value="${testStats[k]}" aria-label="Test ${SCALE_LABEL[k]}"></label>`).join("")}</div>`:""; }
-  const tip=box.firstElementChild; tip.style.zoom=""; const w=box.clientWidth-6; if(w>0&&w<424) tip.style.zoom=(w/424).toFixed(3);
+  const tip=box.firstElementChild; tip.style.zoom=""; const w=box.clientWidth; if(w>0&&w<444) tip.style.zoom=((w-4)/444).toFixed(3);   // 420 wide + margins + glow
 }
 // colour / bold the selected words of a description field
 function applyFmt(bar, what){
@@ -2882,7 +3078,7 @@ function drawExport(){
 }
 function closeDialog(){ if(dlg){ dlg.remove(); dlg=null; dlgKind=null; } }
 let dlgKind=null;
-function redrawDialog(){ if(!dlg) return; if(dlgKind==="gold") drawGold(); else if(dlgKind==="updates") drawUpdates(); else if(dlgKind==="publish") drawPublish(); else if(dlgKind==="ghpublish"){ if(!ghBusy) drawGhPublish(); } else drawExport(); }
+function redrawDialog(){ if(!dlg) return; if(dlgKind==="gold") drawGold(); else if(dlgKind==="kw") drawKeywords(); else if(dlgKind==="updates") drawUpdates(); else if(dlgKind==="publish") drawPublish(); else if(dlgKind==="ghpublish"){ if(!ghBusy) drawGhPublish(); } else drawExport(); }
 function openGold(){
   closeDialog(); dlgKind="gold";
   dlg=document.createElement("div"); dlg.className="scrim"; dlg.addEventListener("click",e=>{ if(e.target===dlg) closeDialog(); });
@@ -2983,6 +3179,7 @@ $("#btnExample").onclick=async()=>{ await loadExample(); clearHistory(); };
 $("#btnUndo").onclick=undo; $("#btnRedo").onclick=redo;
 $("#btnExport").onclick=openExport;
 $("#btnGold").onclick=()=>openGold();
+$("#btnKw").onclick=()=>openKeywords();
 if(window.matchMedia("(max-width:820px)").matches) $("#side").hidden=true;
 window.addEventListener("resize",()=>{ if(!window.matchMedia("(max-width:820px)").matches) $("#side").hidden=false; render(); });
 
