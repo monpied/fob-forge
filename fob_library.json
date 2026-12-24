@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 98,
- "publishedAt": 1798151936254,
+ "version": 99,
+ "publishedAt": 1798156288218,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -110,6 +110,46 @@
    "updatedAt": 1798049919939,
    "dotaId": 8120,
    "layout": null
+  },
+  {
+   "id": "818ea89adf6a4989",
+   "name": "Barouette's folly",
+   "key": "barouettes_folly",
+   "keyEdited": false,
+   "tier": "component",
+   "category": "",
+   "categories": [],
+   "cost": 1000,
+   "iconId": "",
+   "stats": {
+    "growth": -75
+   },
+   "components": [],
+   "passives": [
+    {
+     "name": "Gold rush",
+     "desc": "Gives 5 gold per minutes.",
+     "unique": false
+    }
+   ],
+   "passive": {
+    "name": "Gold rush",
+    "desc": "Gives 5 gold per minutes."
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "I swear guys, i found it, i found my golden nugget. I will be rich and richer until i stomp you all. It is a nice investment.\n-Barouette Lighter before going 2/45 at anime nexus",
+   "createdAt": 1798155661574,
+   "updatedAt": 1798155661574,
+   "dotaId": 8124
   },
   {
    "id": "def981e4c2704334",
@@ -1917,7 +1957,9 @@
    "stats": {
     "growth": -50
    },
-   "components": [],
+   "components": [
+    "818ea89adf6a4989"
+   ],
    "passive": {
     "name": "Stonks",
     "desc": "Gain +5 Affinity and +5 Damage per 1998 Gold owned."
@@ -1944,7 +1986,7 @@
     },
     {
      "name": "Fool's Gold",
-     "desc": "Lose 999 Gold per minute.",
+     "desc": "Gain 10 Gold per minute.",
      "unique": false
     }
    ],
@@ -2451,6 +2493,27 @@
   }
  ],
  "releases": [
+  {
+   "version": 99,
+   "publishedAt": 1798156288218,
+   "by": "monpied",
+   "notes": "balanced jokester's mask to be more lore accurate and added a component",
+   "changes": {
+    "added": [
+     "Barouette's folly"
+    ],
+    "removed": [],
+    "changed": [
+     {
+      "name": "The Jokester Mask",
+      "lines": [
+       "recipe: bought outright → Barouette's folly",
+       "Fool's Gold reworked"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 98,
    "publishedAt": 1798151936254,
