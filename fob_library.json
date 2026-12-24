@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 91,
- "publishedAt": 1798070172066,
+ "version": 92,
+ "publishedAt": 1798071662014,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -542,14 +542,18 @@
    "categories": [
     "Deadeye"
    ],
-   "cost": 3500,
+   "cost": 4125,
    "iconId": "",
    "stats": {
-    "damage": 40,
+    "damage": 60,
     "crit_chance": 25,
     "crit_mult": 25
    },
-   "components": [],
+   "components": [
+    "9076ab3b19f2461a",
+    "db3b2bc3c5304cb0",
+    "d541e7bab080407b"
+   ],
    "passives": [
     {
      "name": "Feverish",
@@ -580,7 +584,40 @@
    "createdAt": 1798047819434,
    "updatedAt": 1798047819434,
    "dotaId": 8116,
-   "layout": null
+   "layout": {
+    "n": {
+     "r.0": {
+      "x": -227,
+      "y": 139
+     },
+     "r.2": {
+      "x": 70,
+      "y": 106
+     },
+     "r.1": {
+      "x": 0,
+      "y": 165
+     }
+    },
+    "pos": {
+     "r": [
+      0,
+      0
+     ],
+     "r.0": [
+      -2.051,
+      2.958
+     ],
+     "r.1": [
+      0,
+      3.079
+     ],
+     "r.2": [
+      1.324,
+      2.806
+     ]
+    }
+   }
   },
   {
    "id": "c92f43f61d8044c0",
@@ -2320,6 +2357,26 @@
   }
  ],
  "releases": [
+  {
+   "version": 92,
+   "publishedAt": 1798071662014,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Crystalpowder Cannon",
+      "lines": [
+       "cost 3,500 → 4,125",
+       "Damage 40 → 60",
+       "recipe: bought outright → Handy Whetstone, Malonian Scalpel, Withered Blade"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 91,
    "publishedAt": 1798070172066,
