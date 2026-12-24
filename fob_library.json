@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 93,
- "publishedAt": 1798079914888,
+ "version": 94,
+ "publishedAt": 1798086232949,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -17,18 +17,26 @@
    "cdr": "ced8bccf53e6423e",
    "mana": "manual",
    "mana_regen": "fd3b85afccdd4e98",
-   "crit_mult": "manual"
+   "crit_mult": "manual",
+   "armor_pen": "manual",
+   "magic_pen": "manual",
+   "magic_pen_pct": "manual",
+   "armor_pen_pct": "manual"
   },
   "goldManual": {
    "affinity": 20,
    "damage": 30,
    "health": 1,
-   "armor": 80,
-   "magic_resist": 40,
+   "armor": 20,
+   "magic_resist": 20,
    "attack_speed": 25,
    "mana": 1,
    "mana_regen": 55,
-   "crit_mult": 30
+   "crit_mult": 30,
+   "armor_pen": 50,
+   "magic_pen": 60,
+   "magic_pen_pct": 50,
+   "armor_pen_pct": 60
   },
   "bands": {
    "advanced": [
@@ -54,7 +62,8 @@
    "Boots",
    "Consumable",
    "Deadeye"
-  ]
+  ],
+  "resScale": 100
  },
  "items": [
   {
@@ -68,7 +77,7 @@
    "cost": 3600,
    "iconId": "",
    "stats": {
-    "armor": 40
+    "armor": 160
    },
    "components": [
     "19c10af55ebc4d60",
@@ -685,7 +694,7 @@
    "cost": 975,
    "iconId": "",
    "stats": {
-    "magic_resist": 22
+    "magic_resist": 45
    },
    "components": [
     "1d4bfcba3dad4c9b",
@@ -894,7 +903,7 @@
    "stats": {
     "affinity": 60,
     "health": 800,
-    "magic_resist": 25
+    "magic_resist": 50
    },
    "components": [
     "aa76f80ceeca48c1",
@@ -1014,8 +1023,8 @@
    "stats": {
     "health": 1200,
     "hp_regen": 15,
-    "armor": 30,
-    "magic_resist": 30
+    "armor": 120,
+    "magic_resist": 60
    },
    "components": [
     "d4e0e8cc72e64cad",
@@ -1064,7 +1073,7 @@
    "stats": {
     "damage": 50,
     "health": 700,
-    "armor": 15
+    "armor": 60
    },
    "components": [
     "19c10af55ebc4d60",
@@ -1110,7 +1119,7 @@
    "stats": {
     "damage": 110,
     "attack_speed": 30,
-    "armor": 18,
+    "armor": 70,
     "lifesteal": 30,
     "health": 850
    },
@@ -1160,7 +1169,7 @@
    "stats": {
     "affinity": 140,
     "spell_lifesteal": 40,
-    "magic_resist": 25,
+    "magic_resist": 50,
     "health": 1500
    },
    "components": [
@@ -1288,7 +1297,7 @@
    "cost": 900,
    "iconId": "",
    "stats": {
-    "armor": 12
+    "armor": 50
    },
    "components": [
     "fbf0b51ab9c04856",
@@ -1471,7 +1480,7 @@
    "cost": 320,
    "iconId": "",
    "stats": {
-    "magic_resist": 8
+    "magic_resist": 16
    },
    "components": [],
    "passive": {
@@ -1638,10 +1647,10 @@
    "keyEdited": false,
    "tier": "component",
    "category": "Tank",
-   "cost": 240,
+   "cost": 400,
    "iconId": "",
    "stats": {
-    "armor": 3
+    "armor": 20
    },
    "components": [],
    "passive": {
@@ -1877,8 +1886,8 @@
    "cost": 3450,
    "iconId": "",
    "stats": {
-    "armor": 20,
-    "magic_resist": 25,
+    "armor": 80,
+    "magic_resist": 50,
     "health": 345
    },
    "components": [
@@ -2097,7 +2106,7 @@
    "iconId": "",
    "stats": {
     "health": 1400,
-    "armor": 20,
+    "armor": 80,
     "affinity": 100
    },
    "components": [
@@ -2141,7 +2150,7 @@
    "cost": 3000,
    "iconId": "",
    "stats": {
-    "armor": 20,
+    "armor": 80,
     "affinity": 50
    },
    "components": [
@@ -2186,7 +2195,7 @@
    "iconId": "",
    "stats": {
     "health": 2000,
-    "armor": 60
+    "armor": 240
    },
    "components": [
     "6cd0c711a8644c51",
@@ -2365,6 +2374,105 @@
   }
  ],
  "releases": [
+  {
+   "version": 94,
+   "publishedAt": 1798086232949,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Armor of Faith",
+      "lines": [
+       "Armor 40 → 160"
+      ]
+     },
+     {
+      "name": "Enchanted Cloak",
+      "lines": [
+       "Magic Resistance 22 → 45"
+      ]
+     },
+     {
+      "name": "Growing Darkness",
+      "lines": [
+       "Magic Resistance 25 → 50"
+      ]
+     },
+     {
+      "name": "Heart of a Legend",
+      "lines": [
+       "Armor 30 → 120",
+       "Magic Resistance 30 → 60"
+      ]
+     },
+     {
+      "name": "Hope",
+      "lines": [
+       "Armor 15 → 60"
+      ]
+     },
+     {
+      "name": "Hope & Despair",
+      "lines": [
+       "Armor 18 → 70"
+      ]
+     },
+     {
+      "name": "Infinite Gloom",
+      "lines": [
+       "Magic Resistance 25 → 50"
+      ]
+     },
+     {
+      "name": "Mass-Produced Armor",
+      "lines": [
+       "Armor 12 → 50"
+      ]
+     },
+     {
+      "name": "Old Cloak",
+      "lines": [
+       "Magic Resistance 8 → 16"
+      ]
+     },
+     {
+      "name": "Rusty Breastplate",
+      "lines": [
+       "cost 240 → 400",
+       "Armor 3 → 20"
+      ]
+     },
+     {
+      "name": "Their Shield",
+      "lines": [
+       "Armor 20 → 80",
+       "Magic Resistance 25 → 50"
+      ]
+     },
+     {
+      "name": "Void Husk",
+      "lines": [
+       "Armor 20 → 80"
+      ]
+     },
+     {
+      "name": "Void magic",
+      "lines": [
+       "Armor 20 → 80"
+      ]
+     },
+     {
+      "name": "Void Plated-Armor",
+      "lines": [
+       "Armor 60 → 240"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 93,
    "publishedAt": 1798079914888,
