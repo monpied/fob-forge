@@ -74,6 +74,15 @@ button{cursor:pointer}
 .work{display:grid;grid-template-columns:280px 1fr 340px;min-height:0;position:relative}
 .side{border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
 .side .search{padding:10px}
+.sfilt{padding:9px 10px 0}
+.sf-h{display:flex;align-items:center;justify-content:space-between;min-height:22px;margin-bottom:5px;color:var(--muted);font-size:12px}
+.sf-h button{background:none;border:0;padding:2px 4px;margin-right:-4px;color:var(--mana);font:inherit;cursor:pointer}
+.sf-h button:hover{text-decoration:underline}
+.sf-c{display:flex;flex-wrap:wrap;gap:4px}
+.sf-b{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:29px;height:27px;padding:0 6px;box-sizing:border-box;background:var(--panel-2);border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:11px;cursor:pointer}
+.sf-b:hover{border-color:var(--line-2)}
+.sf-b.on{background:var(--mana);border-color:var(--mana);color:#fff;--stat-ic:#fff}
+.sf-b:focus-visible,.sf-h button:focus-visible{outline:2px solid var(--mana);outline-offset:1px}
 .field,.side input[type=search]{width:100%;box-sizing:border-box;background:var(--panel-2);border:1px solid var(--line);border-radius:7px;padding:7px 9px}
 .field:focus,.side input:focus{border-color:var(--mana);outline:none}
 .list{overflow:auto;padding:0 6px 12px;flex:1}
@@ -477,6 +486,7 @@ pre.code{margin:0;font-family:var(--f-mono);font-size:12px;line-height:1.5;backg
   </header>
   <div class="work" id="work">
     <aside class="side" id="side">
+      <div class="sfilt" id="sfilt"></div>
       <div class="search"><input type="search" id="q" placeholder="Search items" aria-label="Search items"></div>
       <div class="list" id="list"></div>
       <div class="side-foot"><button class="btn primary" id="btnCreate">+ Create item</button></div>
@@ -1156,10 +1166,30 @@ function drawCrumbs(){
   const back=S.history.filter(id=>item(id)).slice(-1)[0];
   el.innerHTML=`${back?`<button class="btn sm ghost" data-back="1" aria-label="Back to ${esc(item(back).name)}">← ${esc(item(back).name)}</button>`:""}<span class="crumb-k">Build graph</span><span class="crumb-n tier-${it.tier}">${esc(it.name)}</span>${Object.keys(graphNudges()).length?`<button class="btn sm ghost" data-relayout="1" title="Put every card back in the automatic shop layout">Reset layout</button>`:""}`;
 }
+// Stat filters above the search bar: any number can be on, an item has to have all of them. Only stats that items use are
+// offered. Flat and % penetration share a button.
+const SF_GROUPS = [...STATS.filter(s=>!/_pen(_pct)?$/.test(s.k)).map(s=>({id:s.k,label:s.label,keys:[s.k]})),
+  {id:"armor_pen",label:"Armor Penetration",text:"pen",keys:["armor_pen","armor_pen_pct"]},
+  {id:"magic_pen",label:"Magic Penetration",text:"pen",keys:["magic_pen","magic_pen_pct"]}];
+const statFilter = new Set();
+const sfHas = (it,g) => g.keys.some(k=>num((it.stats||{})[k]));
+const sfMatch = it => SF_GROUPS.every(g=>!statFilter.has(g.id)||sfHas(it,g));
+function drawStatFilter(items){
+  const el=$("#sfilt"), gs=SF_GROUPS.filter(g=>statFilter.has(g.id)||items.some(i=>sfHas(i,g)));
+  el.hidden=!gs.length;
+  const html=`<div class="sf-h"><span>Filter by stat</span>${statFilter.size?`<button type="button" data-sfclear="1">Clear</button>`:""}</div><div class="sf-c" role="group" aria-label="Filter by stat">${gs.map(g=>{
+    const on=statFilter.has(g.id), ic=sic(g.keys[0]);
+    return `<button type="button" class="sf-b${on?" on":""}" data-sf="${g.id}" aria-pressed="${on}" aria-label="${esc(g.label)}" title="${esc(g.label)}">${ic}${g.text||(ic?"":esc(g.label))}</button>`; }).join("")}</div>`;
+  if(el._html===html) return;
+  const a=document.activeElement, back=a&&el.contains(a)?(a.dataset.sf||"clear"):null;
+  el._html=html; el.innerHTML=html;
+  if(back){ const b=el.querySelector(`[data-sf="${back}"]`)||el.querySelector(".sf-b"); if(b) b.focus({preventScroll:true}); }
+}
 function drawList(items){
+  drawStatFilter(items);
   const q = S.q.trim().toLowerCase();
   const html = TIERS.map(([t,label])=>{
-    const rows = items.filter(i=>i.tier===t && (!q || (i.name||"").toLowerCase().includes(q) || catsOf(i).some(c=>c.toLowerCase().includes(q))))
+    const rows = items.filter(i=>i.tier===t && sfMatch(i) && (!q || (i.name||"").toLowerCase().includes(q) || catsOf(i).some(c=>c.toLowerCase().includes(q))))
       .sort((a,b)=>num(a.cost)-num(b.cost)||String(a.name).localeCompare(b.name));
     if(!rows.length) return "";
     return `<div class="group-h"><span>${label}</span><span>${rows.length}</span></div>` + rows.map(i=>{ const parts=(i.components||[]).length;
@@ -3231,6 +3261,12 @@ function setMode(m){
   inspFor=null; render();
 }
 $("#q").addEventListener("input",e=>{ S.q=e.target.value; render(); });
+$("#sfilt").addEventListener("click",e=>{
+  const b=e.target.closest("[data-sf],[data-sfclear]"); if(!b) return;
+  if(b.dataset.sfclear) statFilter.clear();
+  else if(!statFilter.delete(b.dataset.sf)) statFilter.add(b.dataset.sf);
+  render();
+});
 $("#btnList").onclick=()=>{ const s=$("#side"); s.hidden=!s.hidden; };
 $("#btnCreate").onclick=createAndOpen; $("#btnFirst").onclick=createAndOpen;
 $("#btnExample").onclick=async()=>{ await loadExample(); clearHistory(); };
