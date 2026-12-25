@@ -1193,7 +1193,7 @@ function drawList(items){
       .sort((a,b)=>num(a.cost)-num(b.cost)||String(a.name).localeCompare(b.name));
     if(!rows.length) return "";
     return `<div class="group-h"><span>${label}</span><span>${rows.length}</span></div>` + rows.map(i=>{ const parts=(i.components||[]).length;
-      return `<button class="li tier-${i.tier} ${S.open===i.id?"open":""} ${S.selItem===i.id&&S.open!==i.id?"sel":""}" data-pick="${i.id}" title="Open ${esc(i.name)}'s build graph · drag into another graph to use it as a part">${tile(i,26,19,10)}<span class="nm">${esc(i.name)}${parts?`<small>${parts} part${parts===1?"":"s"}</small>`:""}</span>${effPill(efficiency(i))}<span class="gold">${fmt(num(i.cost))}</span></button>`; }).join("");
+      return `<button class="li tier-${i.tier} ${S.open===i.id?"open":""} ${S.selItem===i.id&&S.open!==i.id?"sel":""}" data-pick="${i.id}" title="Open ${esc(i.name)}'s build graph · drag into another graph to use it as a part">${tile(i,26,19,10)}<span class="nm">${esc(i.name)}${parts||i.jicks?`<small>${[parts?`${parts} part${parts===1?"":"s"}`:"",i.jicks?"Jicks only":""].filter(Boolean).join(" · ")}</small>`:""}</span>${effPill(efficiency(i))}<span class="gold">${fmt(num(i.cost))}</span></button>`; }).join("");
   }).join("");
   $("#list").innerHTML = html || `<p class="note" style="padding:8px">${items.length?"No items match.":"Your library is empty."}</p>`;
 }
@@ -1331,6 +1331,7 @@ function drawInspector(){
     <div class="costline" id="d-cost"></div>
     <div><div class="lbl">Shop categories${canEdit()?`<button class="catbtn" id="f-catbtn" aria-haspopup="dialog" aria-expanded="${catMenu&&catMenu.itemId===it.id?"true":"false"}">${catChips(it)}<span class="caret">▾</span></button>`:`<div class="catbtn ro">${catChips(it)}</div>`}</div>
     </div>
+    <label class="toggle" title="The smiths won't sell it. The Jicks do: one per player each visit."><input type="checkbox" id="f-jicks" ${it.jicks?"checked":""} ${ro}> Only sold by the Jicks</label>
   </div>
   ${S.open!==it.id || (S.selPath&&S.selPath!=="r")?`<div class="sec">
     <div class="btnrow">${S.open!==it.id?`<button class="btn sm" data-act="open">Open its build graph ↗</button>`:""}${S.selPath&&S.selPath!=="r"&&canEdit()?`<button class="btn sm danger" data-act="rmpart">Remove from ${esc((item(itemAtPath(parentPath(S.selPath)))||{}).name||"recipe")}</button>`:""}</div>
@@ -1725,6 +1726,7 @@ insp.addEventListener("change", e=>{
   if(t.id==="f-addcomp" && t.value){ addComponent(t.value,id); }
   else if(t.id==="f-addstat" && t.value){ patch(id,{stats:Object.assign({},it.stats,{[t.value]:0})},0); inspFor=null; }
   else if(t.dataset.pas==="unique"){ const list=rawPassives(it).map(x=>Object.assign({},x)); const i=num(t.dataset.i); if(list[i]){ list[i].unique=t.checked; setPassives(id,list); inspFor=null; } }
+  else if(t.id==="f-jicks"){ patch(id,{jicks:t.checked},0); }   // read by forge_sync.py: sold only by the travelling merchants
   else if(t.id==="f-aon"){ patch(id,{active:Object.assign({behavior:"no_target",cooldown:20,mana:0,range:0,name:"",desc:""},it.active,{on:t.checked})},0); inspFor=null; }
   else if(t.id==="f-abeh"){ patch(id,{active:Object.assign({},it.active,{behavior:t.value})},0); }
 });
