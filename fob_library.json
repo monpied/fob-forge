@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 103,
- "publishedAt": 1798162480121,
+ "version": 104,
+ "publishedAt": 1798164171974,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -1519,7 +1519,7 @@
    "tier": "mythic",
    "category": "",
    "categories": [],
-   "cost": 7500,
+   "cost": 7950,
    "iconId": "",
    "stats": {
     "affinity": 140,
@@ -1789,7 +1789,7 @@
    "keyEdited": false,
    "tier": "mythic",
    "category": "Mage",
-   "cost": 5500,
+   "cost": 6025,
    "iconId": "",
    "stats": {
     "attack_speed": 35,
@@ -2855,12 +2855,12 @@
    "tier": "mythic",
    "category": "",
    "categories": [],
-   "cost": 7500,
+   "cost": 7600,
    "iconId": "",
    "stats": {
     "health": 1600,
     "armor": 80,
-    "affinity": 100
+    "affinity": 120
    },
    "components": [
     "6f0960960b81405c",
@@ -3013,12 +3013,12 @@
    "tier": "mythic",
    "category": "",
    "categories": [],
-   "cost": 9500,
+   "cost": 7800,
    "iconId": "",
    "stats": {
-    "health": 2000,
-    "armor": 240,
-    "hp_regen": 20
+    "health": 1600,
+    "armor": 200,
+    "hp_regen": 15
    },
    "components": [
     "6cd0c711a8644c51",
@@ -3028,13 +3028,13 @@
    "passives": [
     {
      "name": "Corrupting touch",
-     "desc": "Attacks have (+7.5% total Armor) added as Void damage.",
+     "desc": "Attacks have (+15% total Armor) added as Void damage.",
      "unique": true
     }
    ],
    "passive": {
     "name": "Corrupting touch",
-    "desc": "Attacks have (+7.5% total Armor) added as Void damage."
+    "desc": "Attacks have (+15% total Armor) added as Void damage."
    },
    "active": {
     "behavior": "no_target",
@@ -3210,6 +3210,47 @@
   }
  ],
  "releases": [
+  {
+   "version": 104,
+   "publishedAt": 1798164171974,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Infinite Gloom",
+      "lines": [
+       "cost 7,500 → 7,950"
+      ]
+     },
+     {
+      "name": "NightSword",
+      "lines": [
+       "cost 5,500 → 6,025"
+      ]
+     },
+     {
+      "name": "Void Husk",
+      "lines": [
+       "cost 7,500 → 7,600",
+       "Affinity 100 → 120"
+      ]
+     },
+     {
+      "name": "Void Plated-Armor",
+      "lines": [
+       "cost 9,500 → 7,800",
+       "Health 2000 → 1600",
+       "Armor 240 → 200",
+       "Life Regeneration 20 → 15",
+       "Corrupting touch reworked"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 103,
    "publishedAt": 1798162480121,
