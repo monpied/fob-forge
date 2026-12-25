@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 100,
- "publishedAt": 1798156847048,
+ "version": 101,
+ "publishedAt": 1798160375893,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -113,7 +113,7 @@
   },
   {
    "id": "818ea89adf6a4989",
-   "name": "Barouette's folly",
+   "name": "Barouette's Folly",
    "key": "barouettes_folly",
    "keyEdited": false,
    "tier": "component",
@@ -1455,17 +1455,16 @@
    "keyEdited": false,
    "tier": "mythic",
    "category": "Mage",
-   "cost": 5750,
+   "cost": 5500,
    "iconId": "",
    "stats": {
     "attack_speed": 35,
     "damage": 30,
-    "affinity": 150,
-    "health": 500
+    "affinity": 150
    },
    "components": [
-    "812c3ebe661c4ce0",
-    "6b9ea36c207945c0"
+    "6b9ea36c207945c0",
+    "b0b389d15c514e78"
    ],
    "passive": {
     "name": "CONSUME EVERYTHING",
@@ -1491,7 +1490,61 @@
      "desc": "Your attacks deal additional Void Damage based on your Affinity (10% Affinity). This damage also steals from the enemy's mana pool.",
      "unique": true
     }
-   ]
+   ],
+   "layout": {
+    "n": {
+     "r.0": {
+      "x": 0,
+      "y": 235
+     },
+     "r.1": {
+      "x": -91,
+      "y": 235
+     }
+    },
+    "pos": {
+     "r": [
+      0,
+      0
+     ],
+     "r.0": [
+      -1.5,
+      2.602
+     ],
+     "r.0.0": [
+      -3.5,
+      4.472
+     ],
+     "r.0.0.0": [
+      -4.5,
+      5.806
+     ],
+     "r.0.0.1": [
+      -3.5,
+      5.806
+     ],
+     "r.0.0.2": [
+      -2.5,
+      5.806
+     ],
+     "r.0.1": [
+      -1.5,
+      4.472
+     ],
+     "r.0.2": [
+      -0.5,
+      4.472
+     ],
+     "r.0.3": [
+      0.5,
+      4.472
+     ],
+     "r.1": [
+      1.079,
+      2.602
+     ]
+    }
+   }
   },
   {
    "id": "a5d632bd4ecc41ee",
@@ -2573,6 +2626,38 @@
   }
  ],
  "releases": [
+  {
+   "version": 101,
+   "publishedAt": 1798160375893,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Barouette's Folly",
+      "lines": [
+       "renamed from Barouette's folly"
+      ]
+     },
+     {
+      "name": "NightSword",
+      "lines": [
+       "cost 5,750 → 5,500",
+       "no longer gives Health",
+       "recipe: Mana-Starved Blade, Orb of Darkness → Mana-Starved Blade, Pristine Crystal"
+      ]
+     },
+     {
+      "name": "The Jokester Mask",
+      "lines": [
+       "recipe: Barouette's folly → Barouette's Folly"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 100,
    "publishedAt": 1798156847048,
