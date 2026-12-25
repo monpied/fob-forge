@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 101,
- "publishedAt": 1798160375893,
+ "version": 102,
+ "publishedAt": 1798162047688,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -791,6 +791,39 @@
      ]
     }
    }
+  },
+  {
+   "id": "2639cdbf2e9f4589",
+   "name": "Dragon Teardrop",
+   "key": "dragon_teardrop",
+   "keyEdited": false,
+   "tier": "component",
+   "category": "",
+   "categories": [],
+   "cost": 950,
+   "iconId": "",
+   "stats": {},
+   "components": [],
+   "passives": [],
+   "passive": {
+    "name": "",
+    "desc": ""
+   },
+   "active": {
+    "on": false,
+    "name": "",
+    "desc": "",
+    "behavior": "no_target",
+    "cooldown": 20,
+    "mana": 0,
+    "range": 0
+   },
+   "values": [],
+   "lore": "",
+   "createdAt": 1798161152338,
+   "updatedAt": 1798161152338,
+   "jicks": true,
+   "dotaId": 8126
   },
   {
    "id": "15d20d7bcead438d",
@@ -2626,6 +2659,19 @@
   }
  ],
  "releases": [
+  {
+   "version": 102,
+   "publishedAt": 1798162047688,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [
+     "Dragon Teardrop"
+    ],
+    "removed": [],
+    "changed": []
+   }
+  },
   {
    "version": 101,
    "publishedAt": 1798160375893,
