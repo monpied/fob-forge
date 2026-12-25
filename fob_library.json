@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 106,
- "publishedAt": 1798239196961,
+ "version": 107,
+ "publishedAt": 1798241591155,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -2430,6 +2430,9 @@
       4.625
      ]
     }
+   },
+   "uniqueStats": {
+    "magic_pen": true
    }
   },
   {
@@ -3048,7 +3051,7 @@
    ],
    "passive": {
     "name": "Current Discharge",
-    "desc": "Hitting an enemy with a spell will hit twice at 12% efficiency, prioritizing striking another nearby enemy unit."
+    "desc": "Hitting an enemy with a spell will hit twice at 30% efficiency, prioritizing striking another nearby enemy unit."
    },
    "active": {
     "on": false,
@@ -3067,9 +3070,9 @@
    "passives": [
     {
      "name": "Current Discharge",
-     "desc": "Hitting an enemy with a spell will hit twice at 12% efficiency, prioritizing striking another nearby enemy unit.",
+     "desc": "Hitting an enemy with a spell will hit twice at 30% efficiency, prioritizing striking another nearby enemy unit.",
      "unique": true,
-     "cd": 30
+     "cd": 20
     }
    ]
   },
@@ -3637,6 +3640,25 @@
   }
  ],
  "releases": [
+  {
+   "version": 107,
+   "publishedAt": 1798241591155,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Unstable Crystal",
+      "lines": [
+       "Current Discharge reworked",
+       "Current Discharge cooldown 30s → 20s"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 106,
    "publishedAt": 1798239196961,
