@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 110,
- "publishedAt": 1798243659463,
+ "version": 111,
+ "publishedAt": 1798244076266,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -3670,10 +3670,10 @@
    "categories": [
     "Boots"
    ],
-   "cost": 600,
+   "cost": 480,
    "iconId": "",
    "stats": {
-    "move_speed": 25
+    "move_speed": 20
    },
    "components": [],
    "passives": [],
@@ -3700,6 +3700,25 @@
   }
  ],
  "releases": [
+  {
+   "version": 111,
+   "publishedAt": 1798244076266,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Worn-Out Socks",
+      "lines": [
+       "cost 600 → 480",
+       "Move Speed 25 → 20"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 110,
    "publishedAt": 1798243659463,
