@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 114,
- "publishedAt": 1798249962827,
+ "version": 115,
+ "publishedAt": 1798250777131,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -484,7 +484,7 @@
     {
      "name": "Cognitive Optimization",
      "desc": "Growth affects Affinity as it affects Damage at 50% value.",
-     "unique": false
+     "unique": true
     }
    ],
    "passive": {
@@ -2366,12 +2366,12 @@
     {
      "name": "Brain Power",
      "desc": "Growth affects Affinity as it affects Damage.",
-     "unique": false
+     "unique": true
     },
     {
      "name": "Neuroplasticity",
      "desc": "Gain 2 Growth when executing an enemy Contender. (max 20)",
-     "unique": false
+     "unique": true
     }
    ],
    "layout": {
@@ -3913,6 +3913,31 @@
   }
  ],
  "releases": [
+  {
+   "version": 115,
+   "publishedAt": 1798250777131,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Brain Network",
+      "lines": [
+       "Cognitive Optimization is now unique"
+      ]
+     },
+     {
+      "name": "Omniscient Brain ",
+      "lines": [
+       "Brain Power is now unique",
+       "Neuroplasticity is now unique"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 114,
    "publishedAt": 1798249962827,
