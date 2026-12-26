@@ -974,7 +974,7 @@ function efficiency(it){
   return {pct, worth, rows, unpriced, state: pct<lo-0.05?"under":pct>hi+0.05?"over":"ok", lo, hi};
 }
 // Auto cost: what the stats are worth at the current gold values, rounded to 5.
-// From the item's own stats, or (for a new item with only a recipe) from the stats its parts give.
+// From the item's own stats, and from its parts: what buying every part costs (their stats don't count here).
 function statWorth(stats){
   let w=0; const rows=[], miss=[];
   for(const [k,v] of Object.entries(stats||{})){ if(!STAT[k]||!num(v)||STAT[k].noPrice) continue;
@@ -982,19 +982,20 @@ function statWorth(stats){
     w+=num(v)*g.v; rows.push({k,v:num(v),per:g.v,w:num(v)*g.v}); }
   return {w, rows, miss, cost:Math.round(w/5)*5};
 }
-function partStats(it){
-  const t={};
-  for(const c of it.components||[]){ const p=item(c); if(!p) continue;
-    for(const [k,v] of Object.entries(p.stats||{})) if(STAT[k]&&num(v)) t[k]=num(t[k])+num(v); }
-  return t;
+function partCosts(it){
+  const n=new Map();
+  for(const c of it.components||[]) if(item(c)) n.set(c,(n.get(c)||0)+1);
+  return [...n].map(([c,x])=>{ const p=item(c); return {name:String(p.name||"").trim(), n:x, w:num(p.cost)*x}; });
 }
+const partsLine = a => a.parts.map(p=>`${p.name}${p.n>1?" × "+p.n:""} ${fmt(p.w)}`).join(" + ");
 function autoCosts(it){
   const own=statWorth(it.stats), out=[];
   if(own.rows.length) out.push(Object.assign({from:"stats", label:"From its stats"}, own));
-  if((it.components||[]).length){ const p=statWorth(partStats(it)); if(p.rows.length) out.push(Object.assign({from:"parts", label:"From its parts' stats"}, p)); }
+  const cc=compCost(it);
+  if(cc>0) out.push({from:"parts", label:"From its parts' cost", cost:cc, w:cc, parts:partCosts(it), rows:[], miss:[]});
   return out;   // first entry is the one the Auto button uses
 }
-const worthLine = a => a.rows.map(r=>`${sic(r.k)}${r.v}${STAT[r.k].pct?"%":""} ${esc(STAT[r.k].label)} × ${+r.per.toFixed(2)}`).join(" + ") + (a.miss.length?` · not priced: ${esc(a.miss.join(", "))}`:"");
+const worthLine = a => a.from==="parts" ? esc(partsLine(a)) : a.rows.map(r=>`${sic(r.k)}${r.v}${STAT[r.k].pct?"%":""} ${esc(STAT[r.k].label)} × ${+r.per.toFixed(2)}`).join(" + ") + (a.miss.length?` · not priced: ${esc(a.miss.join(", "))}`:"");
 const effPill = e => e ? `<span class="eff ${e.state}" title="${e.state==="ok"?"Within":e.state==="over"?"Above":"Below"} the ${e.lo}–${e.hi}% target">${Math.round(e.pct)}%</span>` : "";
 
 // ---------- build graph model ----------
@@ -1399,7 +1400,7 @@ function updateDerived(it){
     : `<span>Bought outright for <b>${fmt(num(it.cost))}</b></span>`;
   const ab=$("#f-autocost"); if(ab){ const a=autoCosts(it)[0];
     ab.disabled=!a; ab.textContent=a?`Auto · ${fmt(a.cost)}`:"Auto";
-    ab.title=a?`Set the cost to what ${a.from==="parts"?"its parts' stats":"its stats"} are worth: ${a.rows.map(r=>`${r.v}${STAT[r.k].pct?"%":""} ${STAT[r.k].label} × ${+r.per.toFixed(2)}`).join(" + ")}`:"Add stats with a gold value first"; }
+    ab.title=a?a.from==="parts"?`Set the cost to what its parts cost: ${partsLine(a)}`:`Set the cost to what its stats are worth: ${a.rows.map(r=>`${r.v}${STAT[r.k].pct?"%":""} ${STAT[r.k].label} × ${+r.per.toFixed(2)}`).join(" + ")}`:"Add stats with a gold value first"; }
   const ef=$("#d-eff"); if(!ef) return;
   const e=efficiency(it);
   const verdict = !e ? "" : e.state==="ok" ? `Within the ${TIER_LABEL[it.tier]} target of ${e.lo}–${e.hi}%.`
@@ -2138,7 +2139,7 @@ function openChoice(field, id, kind, pi){
     cur=num(it.cost); const autos=autoCosts(it);
     el.setAttribute("aria-label","Total cost"); el.classList.add("ch-cost");
     el.innerHTML=`<div class="ch-h">Total cost</div>
-      ${autos.length?`<div class="ch-auto">${autos.map((a,i)=>`<button class="ch-a" data-v="${a.cost}" title="Set the cost to what these stats are worth"><b>Auto${autos.length>1?" · "+(a.from==="parts"?"parts":"own stats"):""}</b><span class="gold">${fmt(a.cost)}</span><small>${worthLine(a)}</small></button>`).join("")}</div>`
+      ${autos.length?`<div class="ch-auto">${autos.map((a,i)=>`<button class="ch-a" data-v="${a.cost}" title="${a.from==="parts"?"Set the cost to what the parts cost, with no combine cost":"Set the cost to what these stats are worth"}"><b>Auto${autos.length>1?" · "+(a.from==="parts"?"parts":"own stats"):""}</b><span class="gold">${fmt(a.cost)}</span><small>${worthLine(a)}</small></button>`).join("")}</div>`
         :`<p class="ch-none">${Object.keys(it.stats||{}).some(k=>num(it.stats[k]))||(it.components||[]).length?"None of these stats have a gold value yet.":"Add stats or parts and Auto prices them here."}</p>`}
       <form class="ch-other"><label>Gold<input class="field" type="number" min="0" step="any" value="${cur}" aria-label="Total cost in gold"></label><button class="btn sm primary" type="submit">Set</button></form>`;
   } else {
