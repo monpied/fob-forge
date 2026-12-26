@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 111,
- "publishedAt": 1798244076266,
+ "version": 112,
+ "publishedAt": 1798245110010,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -78,7 +78,7 @@
    "cost": 3600,
    "iconId": "",
    "stats": {
-    "armor": 160
+    "armor": 165
    },
    "components": [
     "19c10af55ebc4d60",
@@ -87,14 +87,14 @@
    ],
    "passives": [
     {
-     "name": "Believing is saving",
-     "desc": "Reflects 20 damage when hit.",
+     "name": "Believing is Saving",
+     "desc": "Reflects 20 (+5% total Armor) physical damage when hit.",
      "unique": false
     }
    ],
    "passive": {
-    "name": "Believing is saving",
-    "desc": "Reflects 20 damage when hit."
+    "name": "Believing is Saving",
+    "desc": "Reflects 20 (+5% total Armor) physical damage when hit."
    },
    "active": {
     "on": false,
@@ -216,8 +216,9 @@
    },
    "components": [
     "daa2bdd24db04e24",
-    "def981e4c2704334",
-    "daa2bdd24db04e24"
+    "daa2bdd24db04e24",
+    "2639cdbf2e9f4589",
+    "def981e4c2704334"
    ],
    "passive": {
     "name": "BONE MEAL!",
@@ -248,7 +249,97 @@
      "desc": "Enemies hit by attacks have their armor reduced by 25%",
      "unique": true
     }
-   ]
+   ],
+   "layout": {
+    "n": {
+     "r.2": {
+      "x": -162,
+      "y": 97
+     },
+     "r.3": {
+      "x": -214,
+      "y": 0
+     }
+    },
+    "pos": {
+     "r": [
+      0,
+      0
+     ],
+     "r.0": [
+      -4.25,
+      1.509
+     ],
+     "r.0.0": [
+      -5.25,
+      2.995
+     ],
+     "r.0.1": [
+      -4.25,
+      2.995
+     ],
+     "r.0.2": [
+      -3.25,
+      2.995
+     ],
+     "r.1": [
+      -1.25,
+      1.509
+     ],
+     "r.1.0": [
+      -2.25,
+      2.995
+     ],
+     "r.1.1": [
+      -1.25,
+      2.995
+     ],
+     "r.1.2": [
+      -0.25,
+      2.995
+     ],
+     "r.2": [
+      0,
+      1.958
+     ],
+     "r.3": [
+      3.259,
+      1.509
+     ],
+     "r.3.0": [
+      1.759,
+      2.995
+     ],
+     "r.3.0.0": [
+      0.759,
+      4.255
+     ],
+     "r.3.0.1": [
+      1.759,
+      4.255
+     ],
+     "r.3.0.2": [
+      2.759,
+      4.255
+     ],
+     "r.3.1": [
+      4.759,
+      2.995
+     ],
+     "r.3.1.0": [
+      3.759,
+      4.255
+     ],
+     "r.3.1.1": [
+      4.759,
+      4.255
+     ],
+     "r.3.1.2": [
+      5.759,
+      4.255
+     ]
+    }
+   }
   },
   {
    "id": "c8e536b536134258",
@@ -2359,7 +2450,7 @@
     },
     {
      "name": "Live Current",
-     "desc": "Once <font color='#b4560c'>Fever</font> is at maximum stacks, your next basic attack will cause an electric discharge.\n\nThe discharge hits for 60 (+20% Affinity) magical damage, chaining to 5 nearby enemies and applying a decaying  30% Slow. (over 2s).",
+     "desc": "Once <font color='#b4560c'>Fever</font> is at maximum stacks, your next basic attack will cause an electric discharge.\n\nThe discharge hits for 60 (+20% Affinity) magical damage, chaining to 5 nearby enemies and applying a decaying  30% Slow. (over 1s).",
      "unique": true
     }
    ],
@@ -2478,7 +2569,7 @@
    "tier": "legendary",
    "category": "",
    "categories": [],
-   "cost": 3500,
+   "cost": 3150,
    "iconId": "",
    "stats": {
     "damage": 55,
@@ -3316,7 +3407,8 @@
    "stats": {
     "health": 1600,
     "armor": 200,
-    "hp_regen": 15
+    "hp_regen": 15,
+    "poise": 25
    },
    "components": [
     "6cd0c711a8644c51",
@@ -3524,7 +3616,7 @@
    "tier": "advanced",
    "category": "",
    "categories": [],
-   "cost": 1700,
+   "cost": 1550,
    "iconId": "",
    "stats": {
     "damage": 16,
@@ -3700,6 +3792,56 @@
   }
  ],
  "releases": [
+  {
+   "version": 112,
+   "publishedAt": 1798245110010,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Armor of Faith",
+      "lines": [
+       "Armor 160 → 165",
+       "new passive: Believing is Saving",
+       "passive removed: Believing is saving"
+      ]
+     },
+     {
+      "name": "Big Ol'Trusty Mace",
+      "lines": [
+       "recipe: Big Ol'Mace, Ol'Mace ×2 → Big Ol'Mace, Dragon Teardrop, Ol'Mace ×2"
+      ]
+     },
+     {
+      "name": "Piercing Coil",
+      "lines": [
+       "Live Current reworked"
+      ]
+     },
+     {
+      "name": "Rib Cage",
+      "lines": [
+       "cost 3,500 → 3,150"
+      ]
+     },
+     {
+      "name": "Void Plated-Armor",
+      "lines": [
+       "now gives +25% Poise"
+      ]
+     },
+     {
+      "name": "Winged Impaler",
+      "lines": [
+       "cost 1,700 → 1,550"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 111,
    "publishedAt": 1798244076266,
