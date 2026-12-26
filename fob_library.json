@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 115,
- "publishedAt": 1798250777131,
+ "version": 116,
+ "publishedAt": 1798251063928,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -584,8 +584,8 @@
   {
    "id": "6b6b1e1337c04d26",
    "name": "Cloak of Time",
-   "key": "cloak_of_time",
-   "keyEdited": false,
+   "key": "cloak_of_time_ignore",
+   "keyEdited": true,
    "tier": "mythic",
    "category": "Fighter",
    "cost": 10000,
@@ -2331,15 +2331,14 @@
    "keyEdited": false,
    "tier": "mythic",
    "category": "Mage",
-   "cost": 6100,
+   "cost": 6325,
    "iconId": "",
    "stats": {
-    "affinity": 160,
+    "affinity": 110,
     "cdr": 25,
     "growth": 30
    },
    "components": [
-    "b0b389d15c514e78",
     "b0b389d15c514e78",
     "2639cdbf2e9f4589",
     "fcd0f9cff5474a00"
@@ -2376,19 +2375,15 @@
    ],
    "layout": {
     "n": {
-     "r.1": {
-      "x": 54,
-      "y": 150
-     },
      "r.0": {
       "x": 0,
       "y": 150
      },
-     "r.2": {
+     "r.1": {
       "x": 108,
       "y": 150
      },
-     "r.3": {
+     "r.2": {
       "x": -219,
       "y": 150
      }
@@ -2399,49 +2394,46 @@
       0
      ],
      "r.0": [
-      -2.5,
-      2.292
+      -2,
+      2.352
      ],
      "r.1": [
-      -1.25,
-      2.292
+      -0.5,
+      2.352
      ],
      "r.2": [
-      0,
-      2.292
+      0.986,
+      2.352
      ],
-     "r.3": [
-      1.486,
-      2.292
+     "r.2.0": [
+      0.986,
+      3.829
      ],
-     "r.3.0": [
-      1.486,
-      3.704
+     "r.2.0.0": [
+      -1.014,
+      4.875
      ],
-     "r.3.0.0": [
-      -0.514,
-      4.75
+     "r.2.0.1": [
+      -0.014,
+      4.875
      ],
-     "r.3.0.1": [
-      0.486,
-      4.75
+     "r.2.0.2": [
+      0.986,
+      4.875
      ],
-     "r.3.0.2": [
-      1.486,
-      4.75
+     "r.2.0.3": [
+      1.986,
+      4.875
      ],
-     "r.3.0.3": [
-      2.486,
-      4.75
-     ],
-     "r.3.0.4": [
-      3.486,
-      4.75
+     "r.2.0.4": [
+      2.986,
+      4.875
      ]
     }
    },
    "uniqueStats": {
-    "cdr": true
+    "cdr": true,
+    "growth": true
    }
   },
   {
@@ -3913,6 +3905,26 @@
   }
  ],
  "releases": [
+  {
+   "version": 116,
+   "publishedAt": 1798251063928,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Omniscient Brain ",
+      "lines": [
+       "cost 6,100 → 6,325",
+       "Affinity 160 → 110",
+       "recipe: Brain Network, Dragon Teardrop, Pristine Crystal ×2 → Brain Network, Dragon Teardrop, Pristine Crystal"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 115,
    "publishedAt": 1798250777131,
