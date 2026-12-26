@@ -1,8 +1,8 @@
 {
  "format": "fob-library",
  "forge": "fob Item Forge",
- "version": 113,
- "publishedAt": 1798249600130,
+ "version": 114,
+ "publishedAt": 1798249962827,
  "config": {
   "prefix": "item_fob_",
   "idStart": 8000,
@@ -470,11 +470,11 @@
    "tier": "legendary",
    "category": "",
    "categories": [],
-   "cost": 3000,
+   "cost": 4300,
    "iconId": "",
    "stats": {
     "affinity": 50,
-    "cdr": 22,
+    "cdr": 22.5,
     "growth": 20
    },
    "components": [
@@ -543,7 +543,8 @@
     }
    },
    "uniqueStats": {
-    "cdr": true
+    "cdr": true,
+    "growth": true
    },
    "dotaId": 8142
   },
@@ -1384,7 +1385,7 @@
    "iconId": "",
    "stats": {
     "health": 1200,
-    "hp_regen": 15,
+    "hp_regen": 10,
     "armor": 130,
     "magic_resist": 60,
     "poise": 25
@@ -2113,10 +2114,10 @@
    "cost": 6449,
    "iconId": "",
    "stats": {
-    "spell_lifesteal": 35,
-    "mana_regen": 10,
     "affinity": 125,
-    "health": 800
+    "health": 800,
+    "spell_lifesteal": 35,
+    "mana_regen": 8
    },
    "components": [
     "812c3ebe661c4ce0",
@@ -3070,8 +3071,8 @@
   {
    "id": "9d68782d369c42d9",
    "name": "The Jokester Mask",
-   "key": "the_jokester_mask",
-   "keyEdited": false,
+   "key": "the_jokester_mask_jokeignore",
+   "keyEdited": true,
    "tier": "mythic",
    "category": "",
    "categories": [],
@@ -3364,7 +3365,7 @@
    "tier": "mythic",
    "category": "",
    "categories": [],
-   "cost": 7600,
+   "cost": 7300,
    "iconId": "",
    "stats": {
     "health": 1600,
@@ -3912,6 +3913,43 @@
   }
  ],
  "releases": [
+  {
+   "version": 114,
+   "publishedAt": 1798249962827,
+   "by": "monpied",
+   "notes": "",
+   "changes": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "name": "Brain Network",
+      "lines": [
+       "cost 3,000 → 4,300",
+       "Cooldown Reduction 22% → 22.5%"
+      ]
+     },
+     {
+      "name": "Heart of a Legend",
+      "lines": [
+       "Life Regeneration 15 → 10"
+      ]
+     },
+     {
+      "name": "Null Core",
+      "lines": [
+       "Mana Regeneration 10 → 8"
+      ]
+     },
+     {
+      "name": "Void Husk",
+      "lines": [
+       "cost 7,600 → 7,300"
+      ]
+     }
+    ]
+   }
+  },
   {
    "version": 113,
    "publishedAt": 1798249600130,
